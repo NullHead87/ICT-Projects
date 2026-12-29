@@ -3,7 +3,6 @@
 node_modules/
 dist/
 *.csv
-!/Automation/Bash/cars.csv
 *.log
 *.zip
 *.pem
@@ -11,9 +10,11 @@ dist/
 *.pfx
 *.pcap*
 *.nessus
-/Software-Development/Todo-API/data.json
 __pycache__/
 .DS_Store
-
-!/Project-Management/ECSP1/Budget.csv
-!/Cybersecurity/Network-Security/Controls.csv
+ICT-Projects-PRIVATE/
+data.json
+*.bundle
+!/TT00CD76-Scripting-and-Automation/Portfolio/Bash/cars.csv
+!/TT00CD82-Project-Management/core/Budget.csv
+!/TT00CE09-Auditing-and-Penetration-Testing/auditing-and-penetration-testing-tt00ce09/Network-Security/Controls.csv

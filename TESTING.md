@@ -5,7 +5,7 @@ These checks apply to the adapted portfolio examples. Both web applications run 
 | Sample | What was exercised | Result |
 | --- | --- | --- |
 | Fuel Tracker | npm ci, ESLint, Vite production build, Chromium at 390 and 1280 px | Passed. Vite reports a JavaScript chunk over 500 kB before compression. |
-| Fuel Tracker | Demo entry, two cars, zero baseline, lower odometer rejection, reload, consumption, removal, exit | Passed. See the [worked example](Software-Development/Fuel-Tracker/README.md). |
+| Fuel Tracker | Demo entry, two cars, zero baseline, lower odometer rejection, reload, consumption, removal, exit | Passed. See the [worked example](Frontend-Development/Portfolio/Fuel-Tracker/README.md). |
 | Todo API | Node.js on loopback, browser create, complete, reload and delete at both widths | Passed |
 | Todo API | Empty and oversized text, missing records, simulated unavailable server | Passed. The form retains text when saving fails. |
 | Python | Run benchmark, compare lookups by record ID and check repeated deletion | Passed |

@@ -1,57 +1,18 @@
-# Kari Jänkälä · ICT Projects
+# ICT Projects · Kari Jänkälä
 
-**Cybersecurity · Project management · Automation · Software development**
+Selected work from my ICT engineering studies at JAMK. I specialise in cybersecurity, with an interest in audit reporting, risk management and software development.
 
-ICT engineering student at JAMK University of Applied Sciences, Finland
-
-I spent nearly two decades in mining and earthworks, including about ten years leading shifts. When I review a system, I want the next person to know what I checked, which decision is still open and how to verify the fix.
-
-## Reports and working files
-
-| Area | Open a work sample |
-| --- | --- |
-| Windows audit | [WSUS · 11 findings](Cybersecurity/Security-Auditing/WSUS-Audit.pdf) · [SRV01 · 14 findings](Cybersecurity/Security-Auditing/SRV01-Audit.pdf) |
-| Network controls | [Control register](Cybersecurity/Network-Security/Controls.csv) |
-| Research | [TRNG report in Finnish](Cybersecurity/Cryptography/TRNG-Report-FI.pdf) |
-| ECSP1 | [Plan](Project-Management/ECSP1/Project-Plan.pdf) · [Requirements](Project-Management/ECSP1/Requirements.pdf) · [Budget](Project-Management/ECSP1/Budget.pdf) · [Sprint data](Project-Management/ECSP1/Budget.csv) |
-
-
-## Cybersecurity
-
-| Work sample | My contribution | What to look for |
+| Course | Project | Highlights |
 | --- | --- | --- |
-| [Windows security audit](Cybersecurity/Security-Auditing/README.md) | Two server reviews and a shared workstation review | From missing updates to a decision on the update service |
-| [Information security management](Cybersecurity/Security-Management/README.md) | Co-designed an ISMS for a fictional SaaS company | Asset ownership, access control and measurable objectives |
-| [Network security](Cybersecurity/Network-Security/README.md) | Virtual network and monitoring labs | Separating routing, policy and visibility |
-| [Randomness study](Cybersecurity/Cryptography/README.md) | Individual paper in Finnish | Explaining the limits of an observation |
+| [Auditing and Penetration Testing](TT00CE09-Auditing-and-Penetration-Testing/README.md) | [auditing-and-penetration-testing-tt00ce09](TT00CE09-Auditing-and-Penetration-Testing/auditing-and-penetration-testing-tt00ce09/) | [WSUS](TT00CE09-Auditing-and-Penetration-Testing/auditing-and-penetration-testing-tt00ce09/WSUS-Audit.pdf) · [SRV01](TT00CE09-Auditing-and-Penetration-Testing/auditing-and-penetration-testing-tt00ce09/SRV01-Audit.pdf) · [Network controls](TT00CE09-Auditing-and-Penetration-Testing/auditing-and-penetration-testing-tt00ce09/Network-Security/Controls.csv) |
+| [Cyber Security Management](TT00CE07-Cyber-Security-Management/README.md) | [Pilvikeskus-ISMS](TT00CE07-Cyber-Security-Management/Pilvikeskus-ISMS/) | [ISMS overview](TT00CE07-Cyber-Security-Management/Pilvikeskus-ISMS/README.md) |
+| [Cryptography](Cryptography/README.md) | [TRNG](Cryptography/TRNG/) | [Finnish report](Cryptography/TRNG/TRNG-Report-FI.pdf) |
+| [Project Management · ECSP1](TT00CD82-Project-Management/README.md) | [core](TT00CD82-Project-Management/core/) | [Plan](TT00CD82-Project-Management/core/Project-Plan.pdf) · [Requirements](TT00CD82-Project-Management/core/Requirements.pdf) · [Budget](TT00CD82-Project-Management/core/Budget.pdf) |
+| [Scripting and Automation](TT00CD76-Scripting-and-Automation/README.md) | [tt00cd76](TT00CD76-Scripting-and-Automation/tt00cd76/) | [PowerShell](TT00CD76-Scripting-and-Automation/Portfolio/PowerShell/README.md) · [Bash](TT00CD76-Scripting-and-Automation/Portfolio/Bash/README.md) |
+| [Frontend Development](Frontend-Development/README.md) | [frontend-exercises](Frontend-Development/frontend-exercises/) | [Fuel-Tracker](Frontend-Development/Portfolio/Fuel-Tracker/README.md) |
+| [Backend Development](TT00CD85-Backend-Development/README.md) | [backend-tt00cd85-3004](TT00CD85-Backend-Development/backend-tt00cd85-3004/) | [Todo-API](TT00CD85-Backend-Development/Portfolio/Todo-API/README.md) |
+| [Data Structures and Algorithms](TT00CD83-Data-Structures-and-Algorithms/README.md) | [dsa-assignments-spring-2026](TT00CD83-Data-Structures-and-Algorithms/dsa-assignments-spring-2026/) | [Python-DSA](TT00CD83-Data-Structures-and-Algorithms/Portfolio/Python-DSA/README.md) |
 
-**OvasjoChallenge · 30/30**
+The six GitLab projects are curated snapshots. Group evidence, credentials and private records are excluded. The ISMS overview and randomness report are separate coursework.
 
-In an authorized Linux lab, I documented a penetration test from initial observations to impact. The instructor assessed the documentation as professional. The report is available privately on request.
-
-## Project Management
-
-| Work sample | My contribution | What to look for |
-| --- | --- | --- |
-| [ECSP1 project planning](Project-Management/ECSP1/README.md) | Wrote a project plan and requirements specification | Cost controls and a feedback feature traced to acceptance checks |
-
-## Automation
-
-| Project | Entry point |
-| --- | --- |
-| [PowerShell](Automation/PowerShell/README.md) | Export local Windows account information for review |
-| [Bash](Automation/Bash/README.md) | Parse semicolon-delimited records from a sample file |
-
-## Software Development
-
-| Project | Entry point |
-| --- | --- |
-| [Fuel Tracker](Software-Development/Fuel-Tracker/README.md) | React, Redux Toolkit and Recharts in a browser-only demo |
-| [Todo API](Software-Development/Todo-API/README.md) | Express routes and a small same-origin web client |
-| [Python](Software-Development/Python-DSA/README.md) | Compare list and dictionary lookup using synthetic records |
-
-## About the samples
-
-These are academic exercises. The case studies are portfolio summaries, with proposed checks identified separately from observed results. The full team reports, lab screenshots, student numbers and other participants’ names are omitted. The code samples are adapted from my coursework for local use.
-
-[Verification notes](TESTING.md)
+Folders named **Portfolio** contain adapted examples. [Verification notes](TESTING.md) cover those versions only.
