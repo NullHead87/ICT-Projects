@@ -1,5 +1,10 @@
 # ECSP1 · Planning an e-commerce platform
 
+[Project plan](Project-Plan.pdf) · [Requirements specification](Requirements.pdf) · [Cost estimate](Budget.pdf) · [Sprint breakdown](Budget.csv)
+
+The academic estimate covers 1,240 hours and €118,840 before VAT. In the CSV, the first nine data rows describe hours. The last four describe euro allocations.
+
+
 **JAMK · Junior project manager role in a course simulation**
 
 I wrote the project plan and requirements specification for a PrestaShop-based service. I divided the proposed work into sprints and used decision gates to connect scope, staffing and costs.

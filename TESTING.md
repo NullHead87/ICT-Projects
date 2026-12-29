@@ -13,3 +13,7 @@ These checks apply to the adapted portfolio examples. Both web applications run 
 | PowerShell | PowerShell 7.4 on Linux with synthetic Get-LocalUser output, CSV export and overwrite protection | Passed with a test double. Native Windows account enumeration remains unverified. |
 
 Use the per-project instructions for local runs. Do not enter real personal data. These are development samples with no production availability guarantee.
+
+## Additional automation exercises
+
+The directory counter and integer operations were run with Bash. The arithmetic example was also checked for invalid input rejection. The PowerShell extension summary and account-name preview were run on Linux with PowerShell 7.4 using local files and synthetic names, including a duplicate suggestion.

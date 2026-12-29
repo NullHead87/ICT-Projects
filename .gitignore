@@ -14,3 +14,6 @@ dist/
 /Software-Development/Todo-API/data.json
 __pycache__/
 .DS_Store
+
+!/Project-Management/ECSP1/Budget.csv
+!/Cybersecurity/Network-Security/Controls.csv

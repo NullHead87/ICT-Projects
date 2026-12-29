@@ -1,5 +1,10 @@
 # Network segmentation and monitoring
 
+[Network control register](Controls.csv) · [Source audit reports](../Security-Auditing/README.md)
+
+This extract collects three control checks per server from my Windows audit. It is separate from the network exercises below. Audit severity is preserved, and the proposed checks have not been performed as a retest.
+
+
 In virtual labs I worked with VLANs, OSPF, OPNsense, Suricata and event logs. I used separate checks for reachability, policy and visibility.
 
 | Question | Evidence to review | Limit |

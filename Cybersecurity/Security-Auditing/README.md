@@ -1,5 +1,10 @@
 # Windows security audit
 
+[WSUS report](WSUS-Audit.pdf) · [SRV01 report](SRV01-Audit.pdf)
+
+These two reports cover my own server reviews. The portfolio editions omit evidence files, internal references and network addresses. The group assessment below applies to the combined submission.
+
+
 **JAMK · Team assignment · Full marks for the group deliverable**
 
 Our team reviewed a virtual training environment. I audited an update server and a second Windows member server. I shared responsibility for one workstation review. I compared local configuration, policy settings and scanner observations, and documented the limits of each check.

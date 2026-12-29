@@ -1,9 +1,7 @@
-# Communicating uncertainty in a randomness study
+# Physical randomness · Individual course paper
 
-**JAMK · Group assignment · Written report and video**
+[Read the original Finnish report (PDF, 15 pages)](TRNG-Report-FI.pdf)
 
-Our topic was the challenge of establishing whether a process is truly random. The communication challenge was to separate what we observed in a sample from claims about the process that produced it.
-
-The instructor highlighted the difficulty of the topic and the clarity of both formats, and awarded the full 20 points for the assignment. This page summarizes the work without reproducing the group submission.
+This individual paper describes a theoretical Raspberry Pi design, a comparison of entropy measures and a simulation. The design is presented as coursework. The accompanying video and code are outside this edition.
 
 [Back to portfolio](../../README.md)
