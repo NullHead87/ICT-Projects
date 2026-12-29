@@ -1,0 +1,16 @@
+.env
+.env.*
+node_modules/
+dist/
+*.csv
+!/Automation/Bash/cars.csv
+*.log
+*.zip
+*.pem
+*.key
+*.pfx
+*.pcap*
+*.nessus
+/Software-Development/Todo-API/data.json
+__pycache__/
+.DS_Store
