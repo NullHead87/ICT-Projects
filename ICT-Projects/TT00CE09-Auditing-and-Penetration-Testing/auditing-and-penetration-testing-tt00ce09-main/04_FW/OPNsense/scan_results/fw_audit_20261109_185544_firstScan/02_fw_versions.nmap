@@ -1,0 +1,213 @@
+# Nmap 7.99 scan initiated Mon Nov  9 18:57:28 2026 as: /usr/lib/nmap/nmap -sV -sC --reason -oA fw_audit_20261109_185544/02_fw_versions 10.2.0.1
+Nmap scan report for OPNsense.internal (10.2.0.1)
+Host is up, received arp-response (0.00097s latency).
+Not shown: 997 filtered tcp ports (no-response)
+PORT    STATE SERVICE   REASON         VERSION
+53/tcp  open  domain    syn-ack ttl 64 Unbound 1.24.2
+| dns-nsid: 
+|   id.server: OPNsense.internal
+|_  bind.version: unbound 1.24.2
+80/tcp  open  http      syn-ack ttl 64 OPNsense
+|_http-server-header: OPNsense
+|_http-title: Did not follow redirect to https://opnsense.internal/
+| fingerprint-strings: 
+|   DNSVersionBindReqTCP: 
+|     HTTP/1.0 400 Bad Request
+|     Content-Type: text/html
+|     Content-Length: 162
+|     Connection: close
+|     Date: Mon, 09 Nov 2026 16:57:48 GMT
+|     Server: OPNsense
+|     <!DOCTYPE html>
+|     <html lang="en">
+|     <head>
+|     <meta charset="UTF-8" />
+|     <title>400 Bad Request</title>
+|     </head>
+|     <body>
+|     <h1>400 Bad Request</h1>
+|     </body>
+|     </html>
+|   FourOhFourRequest: 
+|     HTTP/1.0 301 Moved Permanently
+|     Location: https:///nice%20ports%2C/Trinity.txt.bak
+|     Content-Length: 0
+|     Connection: close
+|     Date: Mon, 09 Nov 2026 16:57:44 GMT
+|     Server: OPNsense
+|   GenericLines: 
+|     HTTP/1.0 400 Bad Request
+|     Content-Type: text/html
+|     Content-Length: 162
+|     Connection: close
+|     Date: Mon, 09 Nov 2026 16:57:44 GMT
+|     Server: OPNsense
+|     <!DOCTYPE html>
+|     <html lang="en">
+|     <head>
+|     <meta charset="UTF-8" />
+|     <title>400 Bad Request</title>
+|     </head>
+|     <body>
+|     <h1>400 Bad Request</h1>
+|     </body>
+|     </html>
+|   GetRequest, HTTPOptions: 
+|     HTTP/1.0 301 Moved Permanently
+|     Location: https:///
+|     Content-Length: 0
+|     Connection: close
+|     Date: Mon, 09 Nov 2026 16:57:39 GMT
+|     Server: OPNsense
+|   RTSPRequest: 
+|     HTTP/1.0 400 Bad Request
+|     Content-Type: text/html
+|     Content-Length: 162
+|     Connection: close
+|     Date: Mon, 09 Nov 2026 16:57:39 GMT
+|     Server: OPNsense
+|     <!DOCTYPE html>
+|     <html lang="en">
+|     <head>
+|     <meta charset="UTF-8" />
+|     <title>400 Bad Request</title>
+|     </head>
+|     <body>
+|     <h1>400 Bad Request</h1>
+|     </body>
+|_    </html>
+443/tcp open  ssl/https syn-ack ttl 64 OPNsense
+|_ssl-date: TLS randomness does not represent time
+|_http-trane-info: Problem with XML parsing of /evox/about
+| ssl-cert: Subject: commonName=OPNsense.internal/organizationName=OPNsense self-signed web certificate/stateOrProvinceName=Zuid-Holland/countryName=NL
+| Subject Alternative Name: DNS:OPNsense.internal
+| Not valid before: 2026-08-12T06:22:06
+|_Not valid after:  2027-09-13T06:22:06
+|_http-title: Login | OPNsense
+|_http-server-header: OPNsense
+| fingerprint-strings: 
+|   GetRequest: 
+|     HTTP/1.0 200 OK
+|     Set-Cookie: PHPSESSID=031fc34e222bc0bfd3f4c18847d7f23e; path=/; secure; HttpOnly; SameSite=Lax
+|     Set-Cookie: PHPSESSID=031fc34e222bc0bfd3f4c18847d7f23e; path=/; secure; HttpOnly
+|     Expires: Thu, 19 Nov 1981 08:52:00 GMT
+|     Cache-Control: no-store, no-cache, must-revalidate
+|     Pragma: no-cache
+|     Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' 'unsafe-eval';
+|     X-Frame-Options: SAMEORIGIN
+|     X-Content-Type-Options: nosniff
+|     X-XSS-Protection: 1; mode=block
+|     Referrer-Policy: same-origin
+|     Content-type: text/html; charset=UTF-8
+|     Content-Length: 1603
+|     Connection: close
+|     Date: Mon, 09 Nov 2026 16:57:45 GMT
+|     Server: OPNsense
+|     <!doctype html>
+|     <html lang="en-US" class="no-js">
+|     <head>
+|     <meta charset="UTF-8" />
+|     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+|     <meta name="robots" content="noindex,
+|   HTTPOptions: 
+|     HTTP/1.0 403 Forbidden
+|     Set-Cookie: PHPSESSID=8ac4b7b86b8e37f5ba94221b29a2fa98; path=/; secure; HttpOnly; SameSite=Lax
+|     Expires: Thu, 19 Nov 1981 08:52:00 GMT
+|     Cache-Control: no-store, no-cache, must-revalidate
+|     Pragma: no-cache
+|     Content-type: text/html; charset=UTF-8
+|     Content-Length: 553
+|     Connection: close
+|     Date: Mon, 09 Nov 2026 16:57:45 GMT
+|     Server: OPNsense
+|     <html><head><title>CSRF check failed</title>
+|     <script>
+|     document ).ready(function() {
+|     $.ajaxSetup({
+|     'beforeSend': function(xhr) {
+|     xhr.setRequestHeader("X-CSRFToken", "wdzdxRnUGiscZ25tTXuhuw" );
+|     </script>
+|     </head>
+|     <body>
+|_    <p>CSRF check failed. Your form session may have expired, or you may not have cookies enabled.</p>
+2 services unrecognized despite returning data. If you know the service/version, please submit the following fingerprints at https://nmap.org/cgi-bin/submit.cgi?new-service :
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port80-TCP:V=7.99%I=7%D=11/9%Time=6AF1FB83%P=x86_64-pc-linux-gnu%r(GetR
+SF:equest,94,"HTTP/1\.0\x20301\x20Moved\x20Permanently\r\nLocation:\x20htt
+SF:ps:///\r\nContent-Length:\x200\r\nConnection:\x20close\r\nDate:\x20Mon,
+SF:\x2009\x20Nov\x202026\x2016:57:39\x20GMT\r\nServer:\x20OPNsense\r\n\r\n
+SF:")%r(HTTPOptions,94,"HTTP/1\.0\x20301\x20Moved\x20Permanently\r\nLocati
+SF:on:\x20https:///\r\nContent-Length:\x200\r\nConnection:\x20close\r\nDat
+SF:e:\x20Mon,\x2009\x20Nov\x202026\x2016:57:39\x20GMT\r\nServer:\x20OPNsen
+SF:se\r\n\r\n")%r(RTSPRequest,136,"HTTP/1\.0\x20400\x20Bad\x20Request\r\nC
+SF:ontent-Type:\x20text/html\r\nContent-Length:\x20162\r\nConnection:\x20c
+SF:lose\r\nDate:\x20Mon,\x2009\x20Nov\x202026\x2016:57:39\x20GMT\r\nServer
+SF::\x20OPNsense\r\n\r\n<!DOCTYPE\x20html>\n<html\x20lang=\"en\">\n\x20<he
+SF:ad>\n\x20\x20<meta\x20charset=\"UTF-8\"\x20/>\n\x20\x20<title>400\x20Ba
+SF:d\x20Request</title>\n\x20</head>\n\x20<body>\n\x20\x20<h1>400\x20Bad\x
+SF:20Request</h1>\n\x20</body>\n</html>\n")%r(FourOhFourRequest,B3,"HTTP/1
+SF:\.0\x20301\x20Moved\x20Permanently\r\nLocation:\x20https:///nice%20port
+SF:s%2C/Trinity\.txt\.bak\r\nContent-Length:\x200\r\nConnection:\x20close\
+SF:r\nDate:\x20Mon,\x2009\x20Nov\x202026\x2016:57:44\x20GMT\r\nServer:\x20
+SF:OPNsense\r\n\r\n")%r(GenericLines,136,"HTTP/1\.0\x20400\x20Bad\x20Reque
+SF:st\r\nContent-Type:\x20text/html\r\nContent-Length:\x20162\r\nConnectio
+SF:n:\x20close\r\nDate:\x20Mon,\x2009\x20Nov\x202026\x2016:57:44\x20GMT\r\
+SF:nServer:\x20OPNsense\r\n\r\n<!DOCTYPE\x20html>\n<html\x20lang=\"en\">\n
+SF:\x20<head>\n\x20\x20<meta\x20charset=\"UTF-8\"\x20/>\n\x20\x20<title>40
+SF:0\x20Bad\x20Request</title>\n\x20</head>\n\x20<body>\n\x20\x20<h1>400\x
+SF:20Bad\x20Request</h1>\n\x20</body>\n</html>\n")%r(DNSVersionBindReqTCP,
+SF:136,"HTTP/1\.0\x20400\x20Bad\x20Request\r\nContent-Type:\x20text/html\r
+SF:\nContent-Length:\x20162\r\nConnection:\x20close\r\nDate:\x20Mon,\x2009
+SF:\x20Nov\x202026\x2016:57:48\x20GMT\r\nServer:\x20OPNsense\r\n\r\n<!DOCT
+SF:YPE\x20html>\n<html\x20lang=\"en\">\n\x20<head>\n\x20\x20<meta\x20chars
+SF:et=\"UTF-8\"\x20/>\n\x20\x20<title>400\x20Bad\x20Request</title>\n\x20<
+SF:/head>\n\x20<body>\n\x20\x20<h1>400\x20Bad\x20Request</h1>\n\x20</body>
+SF:\n</html>\n");
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port443-TCP:V=7.99%T=SSL%I=7%D=11/9%Time=6AF1FB89%P=x86_64-pc-linux-gnu
+SF:%r(GetRequest,90A,"HTTP/1\.0\x20200\x20OK\r\nSet-Cookie:\x20PHPSESSID=0
+SF:31fc34e222bc0bfd3f4c18847d7f23e;\x20path=/;\x20secure;\x20HttpOnly;\x20
+SF:SameSite=Lax\r\nSet-Cookie:\x20PHPSESSID=031fc34e222bc0bfd3f4c18847d7f2
+SF:3e;\x20path=/;\x20secure;\x20HttpOnly\r\nExpires:\x20Thu,\x2019\x20Nov\
+SF:x201981\x2008:52:00\x20GMT\r\nCache-Control:\x20no-store,\x20no-cache,\
+SF:x20must-revalidate\r\nPragma:\x20no-cache\r\nContent-Security-Policy:\x
+SF:20default-src\x20'self';\x20script-src\x20'self'\x20'unsafe-inline'\x20
+SF:'unsafe-eval';\x20style-src\x20'self'\x20'unsafe-inline'\x20'unsafe-eva
+SF:l';\r\nX-Frame-Options:\x20SAMEORIGIN\r\nX-Content-Type-Options:\x20nos
+SF:niff\r\nX-XSS-Protection:\x201;\x20mode=block\r\nReferrer-Policy:\x20sa
+SF:me-origin\r\nContent-type:\x20text/html;\x20charset=UTF-8\r\nContent-Le
+SF:ngth:\x201603\r\nConnection:\x20close\r\nDate:\x20Mon,\x2009\x20Nov\x20
+SF:2026\x2016:57:45\x20GMT\r\nServer:\x20OPNsense\r\n\r\n<!doctype\x20html
+SF:>\n<html\x20lang=\"en-US\"\x20class=\"no-js\">\n\x20\x20<head>\n\n\x20\
+SF:x20\x20\x20<meta\x20charset=\"UTF-8\"\x20/>\n\x20\x20\x20\x20<meta\x20h
+SF:ttp-equiv=\"X-UA-Compatible\"\x20content=\"IE=edge\">\n\n\x20\x20\x20\x
+SF:20<meta\x20name=\"robots\"\x20content=\"noindex,")%r(HTTPOptions,398,"H
+SF:TTP/1\.0\x20403\x20Forbidden\r\nSet-Cookie:\x20PHPSESSID=8ac4b7b86b8e37
+SF:f5ba94221b29a2fa98;\x20path=/;\x20secure;\x20HttpOnly;\x20SameSite=Lax\
+SF:r\nExpires:\x20Thu,\x2019\x20Nov\x201981\x2008:52:00\x20GMT\r\nCache-Co
+SF:ntrol:\x20no-store,\x20no-cache,\x20must-revalidate\r\nPragma:\x20no-ca
+SF:che\r\nContent-type:\x20text/html;\x20charset=UTF-8\r\nContent-Length:\
+SF:x20553\r\nConnection:\x20close\r\nDate:\x20Mon,\x2009\x20Nov\x202026\x2
+SF:016:57:45\x20GMT\r\nServer:\x20OPNsense\r\n\r\n<html><head><title>CSRF\
+SF:x20check\x20failed</title>\n\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x2
+SF:0\x20<script>\n\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20
+SF:\$\(\x20document\x20\)\.ready\(function\(\)\x20{\n\x20\x20\x20\x20\x20\
+SF:x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\$\.ajaxSetup\({\n\x
+SF:20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20'
+SF:beforeSend':\x20function\(xhr\)\x20{\n\x20\x20\x20\x20\x20\x20\x20\x20\
+SF:x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20xhr\.setRequestH
+SF:eader\(\"X-CSRFToken\",\x20\"wdzdxRnUGiscZ25tTXuhuw\"\x20\);\n\x20\x20\
+SF:x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20}\n\x20\
+SF:x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20}\);\n\x20\x
+SF:20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20}\);\n\x20\x20\x20\x2
+SF:0\x20\x20\x20\x20\x20\x20\x20\x20</script>\n\x20\x20\x20\x20\x20\x20\x2
+SF:0\x20\x20\x20\x20\x20</head>\n\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\
+SF:x20\x20\x20\x20\x20\x20\x20\x20<body>\n\x20\x20\x20\x20\x20\x20\x20\x20
+SF:\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<p>CSRF\x20check\x20failed\.\x2
+SF:0Your\x20form\x20session\x20may\x20have\x20expired,\x20or\x20you\x20may
+SF:\x20not\x20have\x20cookies\x20enabled\.</p>\n\x20\x20\x20\x20\x20\x20\x
+SF:20\x20\x20\x20\x20\x20");
+MAC Address: 00:50:56:88:7C:14 (VMware)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Mon Nov  9 18:58:47 2026 -- 1 IP address (1 host up) scanned in 79.47 seconds

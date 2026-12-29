@@ -1,0 +1,32 @@
+# 1 Audit of own gateway
+
+nmap -sS -p- -T4 <gateway_ip>          # all TCP ports, SYN scan
+nmap -sU --top-ports 100 <gateway_ip>   # common UDP ports
+nmap -sV -sC -p 22,443,80,53... <gw>    # service/version + default scripts
+
+# 2. Test inter-VLAN reachability (the core of the audit)
+
+nmap -sn <other_vlan_subnet>            # ping sweep — which hosts are reachable at all?
+nmap -sS -Pn -p 80,443,445,3389,3306,5432 <other_vlan_subnet>
+
+
+# 3. WAN-side perspective (if the lab gives you access, e.g., a DMZ or outside host)
+
+nmap -sS -p- <wan_ip>                   # what's exposed to the internet?
+
+# 4. Extra checks worth including
+
+nmap --script firewall-bypass rarely works, skip it
+nmap -sS --mtu 24 <target> / -f (fragmentation) — tests basic fragment handling
+nmap -sA <target> (ACK scan) — helps distinguish filtered (dropped by firewall) vs closed (rejected)
+nmap --traceroute --reason — logs exactly why a port is marked filtered
+
+# 5. Non-nmap tools that impress in a report
+
+hping3 — craft packets to test specific rules
+tcpdump/Wireshark — capture and prove traffic is dropped vs rejected (timeouts vs ICMP unreachable)
+Check OPNsense itself: Firewall → Rules, Firewall → Logfiles, and the "default deny" rule. Since it's fictional, screenshots of the ruleset are your main evidence.
+
+
+WAN IP 198.19.52.179
+

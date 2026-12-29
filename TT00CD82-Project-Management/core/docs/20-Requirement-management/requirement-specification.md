@@ -1,23 +1,19 @@
-# ECSP1 · Requirements
-
-**Academic planning exercise · March 2026**
-
-Portfolio edition of the project documentation. Personal identifiers, private links, diagrams and template guidance have been omitted.
+# Requirement Specification V1.0
 
 
 | | |
 |:-:|:-:|
 | Document | Requirement Specification |
 | Specification name: | Requirement Specification ECSP1 eCommerce Platform |
-
-
+| Author: | Kari Jänkälä |
+| Version: | 1.0 |
 | Date: | 23.3.2026 |
 
 ## Introduction
 
-ECSP1 (eCommerce Server Platform V1.0) is a dynamic eCommerce platform built to provide PrestaShop Prestashop as a service. designed to provide businesses with a seamless online selling experience. The platform offers customizable storefronts, secure transactions, and efficient order management. The project aims to develop a functional and user-friendly eCommerce platform system that supports businesses in scaling their online operations effectively. The development team, the project team, is collaboratively working to ensure the robustness and security of the platform.
+ECSP1 (eCommerce Server Platform V1.0) is a dynamic eCommerce platform built to provide PrestaShop [Prestashop](https://prestashop.com) as a service. designed to provide businesses with a seamless online selling experience. The platform offers customizable storefronts, secure transactions, and efficient order management. The project aims to develop a functional and user-friendly eCommerce platform system that supports businesses in scaling their online operations effectively. The development team, Your Team, is collaboratively working to ensure the robustness and security of the platform.
 
-## Primary stakeholders
+## Primary stakeholders 
 
 The primary stakeholders for ECSP1 are online businesses and retailers  (Business owners) looking for a secure, scalable, and easy-to-use eCommerce platform. This solution caters to businesses that require customizable storefronts, reliable order processing, and secure transaction management.
 
@@ -62,18 +58,45 @@ The platform must meet several business requirements to ensure success:
 | BUSINESS-REQ-63 | Integrate testing into the continuous integration/continuous delivery (CI/CD) pipeline  |  Integrating testing into the CI/CD pipeline allows for automated and continuous testing of the system. This helps catch issues early in the development process, reducing the time and cost of fixing bugs and ensuring a higher quality product. |      |
 | BUSINESS-REQ-64 | Generate clear and concise test reports with detailed results and metrics |  Clear and concise test reports provide valuable insights into the system's performance and quality. Detailed results and metrics help stakeholders make informed decisions and prioritize improvements. |                    |
 
-## Service Stakeholder Profiles
+
+## Service Stakeholder Profiles 
+
 
 | **ID**| Stakeholder/Profile | Description | Motivation/Rationale |
 |:-:|:-:|:-:|:-:|
 | PROF1 | Business Owner | A merchant or company representative who wants to use the platform to sell products online | Business growth and revenue |
 | PROF2  |  End User / Customer |  A person who buys products from an online store built on the platform | Easy and secure shopping experience |
-| PROF3 | Administrator | Person responsible for system administration, configuration, and operational support | Reliable service operation |
+| PROF3 | Administrator | Person responsible for system administration, configuration, and operational support | Reliable service operation | 
 | PROF4 | Product Owner | Person responsible for defining priorities and aligning business needs with development | Business value and feature prioritization |
+
 
 ## Service Stakeholder Map
 
-Diagram provides a structured overview of all the stakeholders who are using or benefiting service
+
+Diagram provides a structured overview of all the stakeholders who are using or benefiting service 
+
+
+```plantuml
+@startuml
+left to right direction
+actor "Business Owner" as BO
+actor "End User" as EU
+actor "Administrator" as AD
+actor "Product Owner" as PO
+actor "Payment Provider" as PP
+actor "Hosting Provider" as HP
+
+rectangle "ECSP1 Service" {
+}
+
+BO --> "ECSP1 Service" : operates store
+EU --> "ECSP1 Service" : buys products
+AD --> "ECSP1 Service" : manages system
+PO --> "ECSP1 Service" : defines priorities
+PP --> "ECSP1 Service" : payment integration
+HP --> "ECSP1 Service" : hosting services
+@enduml
+```
 
 ## End User / Customer story's as background information
 
@@ -98,28 +121,75 @@ Understanding potential users helps design the service effectively. Customer sto
 | CUSTOMER-REQ-0007 | As an End User, I want clear order confirmation and delivery tracking. |
 | CUSTOMER-REQ-0008 | As a Business Owner, I want to collect customer feedback to improve the service. |
 
+
 ## Selected Customer's Journey Paths
 
 **Customer journey path as PlantUML Statemachine -diagram**
 
-The following diagram illustrates the typical journey of a end user customer on ECSP1, from browsing products to tracking their order. Each step represents a key phase in the user experience, ensuring a smooth and seamless purchasing process.
+
+The following diagram illustrates the typical journey of a [end user customer]() on ECSP1, from browsing products to tracking their order. Each step represents a key phase in the user experience, ensuring a smooth and seamless purchasing process.
+
+```plantuml
+[*] --> Browsing
+Browsing : End User explores products
+Browsing --> AddingToCart : Selects items
+AddingToCart --> Checkout : Proceeds to payment
+Checkout --> PaymentProcessing : Enters payment details
+PaymentProcessing --> OrderConfirmation : Order successful
+OrderConfirmation --> Tracking : End User follows delivery status
+Tracking --> Feedback : Gives feedback about service
+Feedback --> [*]
+```
 
 This structured document ensures clarity in requirements and stakeholder interactions for ECSP1.
 
-## Selected Use Cases of _Our Service's_
+## Selected Use Cases of _Our Service's_ 
+
 
 **End User's Use Cases**
+
+```plantuml
+left to right direction
+actor "End User" as EU
+actor "Admin User" as AU
+
+package eCommerce {
+usecase "Login to platform" as UC1
+usecase "Register" as UC3
+usecase "Place_Order" as UC2
+usecase "View_Order_Status" as UC4
+usecase "Select_Payment_Status" as UC5
+usecase "Process_Order" as UC11
+usecase "Update_Order_Status" as UC12
+usecase "Cancel_Order" as UC13
+usecase "Generate_Sales_Report" as UC14
+usecase "View_Analytics_Dashboard" as UC15
+usecase "Export_Data" as UC16
+
+EU -> UC1
+EU -> UC2
+EU -> UC3
+EU -> UC4
+EU -> UC5
+AU -> UC11
+AU -> UC12
+AU -> UC13
+AU -> UC14
+AU -> UC15
+
+}
+```
 
 It is useful to record all relevant use cases in one broader Use Case description because it allows you to view the system more easily. Attention! In the larger system as a whole, there may be several hundred different use cases.
 A more detailed description of the use case in the training environment is provided using a use case-specific template file. For every use case, an independent file is created.
 
-## Some Selected Use Case's as a table
+## Some Selected Use Case's as a table 
 
 | Use Case | Domain |
 |:-|:-:|
-| UC1 - Login to platform     | User Management  |
-| UC2 - Place Order  | Buying process |
-| UC3 - New User Register   | User Management |
+| [UC1 - Login to platform](./Use%20Cases/uc001.md)     | User Management  |
+| [UC2 - Place Order](./Use%20Cases/uc002.md)  | Buying process |
+| [UC3 - New User Register](./Use%20Cases/uc003.md)   | User Management |
 
 ## Preliminary MockUp-prototype layouts for solution/service
 
@@ -128,6 +198,7 @@ In web design, these preliminary visual concepts of the user interface layout ar
 Different layouts and visual representations of the service can reveal additional requirements that should be gathered in the requirements specification.
 
 ## Mockup Design Example for FEA048 - Customer Feedback Integration
+
 
 The mockup for the customer feedback feature has been designed using Figma.
 
@@ -139,9 +210,23 @@ It represents the feedback modal that allows users to:
 
 ### Mockup Preview
 
-* Feedback mockup
+* Figma design link [Feedback](https://www.figma.com/make/XeAAuJUemIUeHw2QlUFbzx/eCommerce-UI-Mockup-with-Feedback?t=0RyZ7enZ1WyW1CLd-20&fullscreen=1)
+
+* [Feedback mockup](mockup.png)
+
 
 ## System Requirements
+
+> Commonly System requirements are higher-level requirements on the basis of which the system as a whole is defined.
+> When designing services, from a technical point of view, different requirements arise
+> technologies, equipment, or physical structures of realization. When defining a software service
+> it is advisable to identify purely the technical / production requirements of the system in good time and record them in the requirements specification.
+> Excessive concentration on the recording of technical production / implementation requirements may not be recommended because
+> during design, software / service implementation requirements may still change. A solution that was considered handy during the development phase
+> may prove costly during the commercialization phase of the service.
+> Open in Google Translate
+
+> In this section, it is worth considering, for example, the following
 
 - How is the service produced? As a SAAS / PAAS / IAAS / HOSTED service etc
 - Whether to use Cloud Services as part of the solution or to utilize our own servers
@@ -150,6 +235,13 @@ It represents the feedback modal that allows users to:
 - What kind of SLA is prepared for the service?
 - How much does the production of the service cost?
 - What kind of data storage / archiving needs are related to the service?
+
+> System level requirements look at the software / service as a whole and define it based on it
+> e.g., technical requirements for the execution environment, resources required to maintain the service.
+> System performance environment requirements include, for example, equipment requirements for the production environment or
+> system runtime requirements, which may include requirements for performance, maintenance, certifications, etc
+
+> What kind of execution environments are then used, for example, in commercial solutions? You can explore the examples at [Stack Share] (https://stackshare.io/):
 
 | RequirementsID | Description |
 | :-: |:-: |
@@ -163,7 +255,12 @@ It represents the feedback modal that allows users to:
 
 ### Constraints and standards that affect on service design
 
-* Product Feature MindMap
+> The implementation and use of different software / services is often governed by laws and regulations. The requirements required by these are usually recorded as restrictions
+> and their impact often affects the implementation of the entire software / system. For this reason, they should be identified and clarified in a timely manner because of the impact
+> may be quite decisive in the long run. As an example, the [EU GDPR Act] (https://en.wikipedia.org/wiki/General_Data_Protection_Regulation).
+
+
+* [Product Feature MindMap](./product-mind-map.md)
 
 | ConstReqId  | Description |
 |:-:|:-:|
@@ -176,7 +273,7 @@ It represents the feedback modal that allows users to:
 
 Here is link to outline some of basic features of solution/service as a form of mind-map. As a mindmap form it is useful to prepare a summary (A4 size) together with the client, which will contain the whole product in crystallization, if necessary.
 
-* Product Feature MindMap
+* [Product Feature MindMap](./product-mind-map.md)
 
 It is worth noting that some of the functional requirements are in practice essential functions, i.e. they can be "upgraded" to features.
 As an example, the Online Banking service has the essential function "payment from account", which is an important feature of the service in practice. Over here
@@ -191,31 +288,39 @@ The Finnish word feature may be a bit misleading, because often when presenting 
 - P3 = Required
 - P5 = Nice to have
 
-| Feature | Priority | Description |
+| Feature | Priority | Description | 
 |:-:|:-:|:-:|
-| FEA002 | P1 | Secure payment process |
-| FEA003 | P3 | User registration and authentication |
-| FEA010 | P3 | Security notifications and monitoring |
-| FEA021 | P3 | Deployment and rollback support |
-| FEA031 | P1 | Easy online store setup |
-| FEA181 | P5 | Extended analytics and reporting |
+| [FEA002](./Features/FEA002.md) | P1 | Secure payment process |
+| [FEA003](./Features/FEA003.md) | P3 | User registration and authentication |
+| [FEA010](./Features/FEA010.md) | P3 | Security notifications and monitoring |
+| [FEA021](./Features/FEA021.md) | P3 | Deployment and rollback support |
+| [FEA031](./Features/FEA031.md) | P1 | Easy online store setup |
+| [FEA181](./Features/FEA181.md) | P5 | Extended analytics and reporting | 
 
 ## Functional Requirements (In General level)
 
+
 What are the functional requirements? Functional requirements describe the operation required of a software / system. Functional requirements are the most easily identifiable. Avoid writing multiple claims in the same sentence! Each requirement separately.
+> You can present them in a table or refer to [one] (bases / baseline requirements list.md) for a larger entity
 
 | ReqID  | Description | Feature/Domain |
 |:-:|:-|:-:|
-| FUNC-REQ-C0001 | User is able to pay with VISA | FEA004 |
-| FUNC-REQ-C0002 | User is able to pay with Debit Card | FEA004 |
-| FUNC-REQ-C0003 | User is able to change paying method | FEA004 |
-| FUNC-REQ-C0004 | User is asked to accept payment minimum 2 times before acceptance | FEA004 |
-| FUNC-REQ-C0005 | User is able to reset password securely | FEA003 |
-| FUNC-REQ-C0006 | Business owner is able to manage products and inventory | FEA031 |
-| FUNC-REQ-C0007 | Customer is able to submit service feedback | FEA048 |
-| FUNC-REQ-C0008 | Administrator is able to review collected feedback | FEA048 |
+| FUNC-REQ-C0001 | User is able to pay with VISA | [FEA004](./Features/FEA004.md) | 
+| FUNC-REQ-C0002 | User is able to pay with Debit Card | [FEA004](./Features/FEA004.md) | 
+| FUNC-REQ-C0003 | User is able to change paying method | [FEA004](./Features/FEA004.md) | 
+| FUNC-REQ-C0004 | User is asked to accept payment minimum 2 times before acceptance | [FEA004](./Features/FEA004.md) | 
+| FUNC-REQ-C0005 | User is able to reset password securely | [FEA003](./Features/FEA003.md) |
+| FUNC-REQ-C0006 | Business owner is able to manage products and inventory | [FEA031](./FEA031.md) |
+| FUNC-REQ-C0007 | Customer is able to submit service feedback | [FEA048](./Features/FEA048.md) |
+| FUNC-REQ-C0008 | Administrator is able to review collected feedback | [FEA048](./Features/FEA048.md) |
 
 ## Non-Functional System Requirements (In General)
+
+> What are the non-functional requirements? You can present the different requirements in a separate table or refer here to [one] (bases / baseline requirements list.md) larger table.
+> [Non-Functional Requirements] (https://en.wikipedia.org/wiki/Non-functional_requirement) includes a wide range of different perspectives on a software purchase product. The main author
+> from a perspective are: Performance, accessablitiy, security, and maintainability
+> You can present the different requirements in a separate table or refer here to [one] (bases / baseline requirements list.md) larger table.
+> How well does the service / component or other part of the service perform during the load? What are the bottlenecks. What requirements should the service be able to meet?
 
 | ReqID | Categorey/Domain/Feature | Description |
 |:-:|:-:|:-:|
@@ -227,6 +332,7 @@ What are the functional requirements? Functional requirements describe the opera
 
 ### Performance / Scalability Requirements
 
+
 Performance requirements in a software service context define how well the software system accomplishes certain functions under specific conditions1
 
 | ReqID | Domain/Feature | Description |
@@ -234,11 +340,15 @@ Performance requirements in a software service context define how well the softw
 | PERF-REQ-0000 | **Response Time** | The service should respond to requests within a specified time frame under normal load conditions < 2 s |
 | PERF-REQ-0001 |  **Throughput**   | The gateway service should be able to handle a certain number of requests per second without degradation of performance |
 | PERF-REQ-0002 |  **Scalability**  | The service should be able to scale up to handle increased load, either by adding more resources (vertical scaling) or by distributing the load across multiple instances (horizontal scaling) |
-| PERF-REQ-0003 | **Availability** | The service should achieve at least 99% availability according to the agreed SLA target |
+| PERF-REQ-0003 | **Availability** | The service should achieve at least 99% availability according to the agreed SLA target |                         
 | PERF-REQ-0004 | **Daily User Volume** | The service should support approximately 10 000 daily users in normal business use. |
 | PERF-REQ-0005 | **Concurrent Usage** | The platform should support at least 100 simultaneous users under normal conditions and be designed for future scaling. |
 
 ### Security Requirements
+
+> Security requirements in a software product refer to the standards and specifications that the product must meet to ensure its security. These requirements are often guided by laws and regulations.
+
+
 
 Add some missing requirements
 
@@ -252,7 +362,13 @@ Add some missing requirements
 | SECURITY-REQ-0006 | Vulnerability Management | The service must support regular vulnerability scanning and mitigation tracking. |
 | SECURITY-REQ-0007 | Logging | Security-relevant events must be logged for monitoring and troubleshooting. |
 
+
+
 ### Accessibility Requirements
+
+> Accessibility requirements refer to the standards and specifications that a product, service, or environment must meet to be usable by as many people as possible, including those with disabilities. These requirements are often guided by laws and regulations.
+
+
 
 | ReqID | Domain/Feature  |  Description  |
 |:-:|:-:|:-:|
@@ -265,23 +381,26 @@ Add some missing requirements
 
 ## Quality Assurance
 
-Quality assurance is supported through automated testing, selected manual test cases, code reviews, and sprint-level validation.
+Quality assurance is supported through automated testing, selected manual test cases, code reviews, and sprint-level validation. 
 Testing activities are documented in the Master Test Plan, and relevant acceptance criteria are verified before release.
 
-- Link to Master Test Plan
+- Link to [Master Test Plan](../50-Test-management/master-test-plan.md)
 
 ## Software architecture, placement view, database description, and integrations
 
 Software implementation requirements can be set for pre-defined technologies that must be followed in development. All needed information about service architecture is located at:
 
-* Software architecture
+* [Software architecture](../30-Architecture-and-design/architecture-and-design.md)
 
 ## Preliminary Release Plan for the service
 
-* Release Plan
-* Template of Release Note
+* [Release Plan](../40-Release-management/release-plan.md)
+* [Template of Release Note](../40-Release-management/release-note-v0.md)
 
 ## Standards and sources
+
+> As part of the requirements definition, it is essential to identify important sources that are useful or relevant to the whole. Standards and pre-distributed guidelines are useful sources and as needed
+> clarify the meaning of the requirements.
 
 1. **General Data Protection Regulation (GDPR)**: This regulation protects privacy and gives individuals control over their personal data.
 2. **ePrivacy Directive**: This directive complements the GDPR and provides rules on confidentiality of communications and tracking technologies such as cookies.

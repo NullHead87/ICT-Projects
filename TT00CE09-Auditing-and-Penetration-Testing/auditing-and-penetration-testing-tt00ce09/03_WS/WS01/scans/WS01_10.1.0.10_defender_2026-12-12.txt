@@ -1,0 +1,19 @@
+﻿
+
+AMServiceEnabled              : True
+AntivirusEnabled              : True
+RealTimeProtectionEnabled     : True
+TamperProtectionSource        : UI
+IsTamperProtected             : False
+AntivirusSignatureLastUpdated : 12/12/2026 10:26:39 AM
+AMProductVersion              : 4.18.26100.4
+
+ExclusionPath           : 
+ExclusionProcess        : 
+ExclusionExtension      : 
+PUAProtection           : 0
+EnableNetworkProtection : 0
+
+
+
+

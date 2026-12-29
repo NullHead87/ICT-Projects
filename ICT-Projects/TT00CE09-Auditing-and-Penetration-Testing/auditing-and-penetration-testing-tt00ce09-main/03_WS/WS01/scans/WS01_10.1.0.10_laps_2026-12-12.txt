@@ -1,0 +1,2 @@
+﻿If empty: no LAPS policy found
+

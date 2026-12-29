@@ -1,0 +1,8 @@
+# Nmap 7.99 scan initiated Mon Nov  9 18:59:13 2026 as: /usr/lib/nmap/nmap -sS -Pn -p 22,53,80,88,389,443,445,3389 --reason -oA fw_audit_20261109_185544/04_syn_servers 10.3.0.10 10.3.0.11 10.3.0.12
+Host: 10.3.0.10 ()	Status: Up
+Host: 10.3.0.10 ()	Ports: 22/filtered/tcp//ssh///, 53/open/tcp//domain///, 80/filtered/tcp//http///, 88/open/tcp//kerberos-sec///, 389/open/tcp//ldap///, 443/filtered/tcp//https///, 445/open/tcp//microsoft-ds///, 3389/open/tcp//ms-wbt-server///
+Host: 10.3.0.11 ()	Status: Up
+Host: 10.3.0.11 ()	Ports: 22/filtered/tcp//ssh///, 53/filtered/tcp//domain///, 80/open/tcp//http///, 88/filtered/tcp//kerberos-sec///, 389/filtered/tcp//ldap///, 443/filtered/tcp//https///, 445/open/tcp//microsoft-ds///, 3389/open/tcp//ms-wbt-server///
+Host: 10.3.0.12 ()	Status: Up
+Host: 10.3.0.12 ()	Ports: 22/filtered/tcp//ssh///, 53/filtered/tcp//domain///, 80/open/tcp//http///, 88/filtered/tcp//kerberos-sec///, 389/filtered/tcp//ldap///, 443/filtered/tcp//https///, 445/open/tcp//microsoft-ds///, 3389/open/tcp//ms-wbt-server///
+# Nmap done at Mon Nov  9 18:59:15 2026 -- 3 IP addresses (3 hosts up) scanned in 1.75 seconds

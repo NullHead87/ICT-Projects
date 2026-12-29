@@ -1,0 +1,7 @@
+﻿
+Description              IPAddress   TcpipNetbiosOptions DNSServerSearchOrder
+-----------              ---------   ------------------- --------------------
+vmxnet3 Ethernet Adapter {10.1.0.10}                   0 {10.3.0.10}         
+
+
+

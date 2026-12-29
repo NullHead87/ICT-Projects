@@ -1,0 +1,39 @@
+extends layout
+
+block content
+  .page-header
+    .eyebrow Fleet registry
+    h1.glow #{title}
+    p Näkymä näyttää kaikki ajoneuvot sekä niiden omistajat.
+  .panel
+    .actions
+      a.btn.btn-primary(href="/vehicles/new") Lisää uusi ajoneuvo
+      a.btn.btn-secondary(href="/users") Siirry käyttäjiin
+    if vehicles.length
+      .table-wrap
+        table
+          thead
+            tr
+              th Merkki
+              th Malli
+              th Tyyppi
+              th Rekisterikilpi
+              th Käytössä
+              th Omistaja
+              th Käyttäjätunnus
+          tbody
+            each vehicle in vehicles
+              tr
+                td= vehicle.make
+                td= vehicle.model
+                td= vehicle.type
+                td= vehicle.license_plate
+                td
+                  if vehicle.commissioned
+                    span.badge.badge-true Kyllä
+                  else
+                    span.badge.badge-false Ei
+                td= vehicle.user ? vehicle.user.name : "-"
+                td= vehicle.user ? vehicle.user.username : "-"
+    else
+      p Yhtään ajoneuvoa ei löytynyt vielä.

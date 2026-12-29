@@ -1,8 +1,35 @@
-# WSUS · Windows Server audit
+# WSUS Audit Report
 
-**Individual assessment · JAMK training environment · 2026**
+**Windows Server Update Services · 10.3.0.11 · Servers-net**
 
-Portfolio edition. Host addresses, internal references, screenshots and evidence inventory omitted. Findings reflect the lab at the time of review.
+| | |
+|---|---|
+| **System** | WSUS — Windows Server 2019 Standard member server with the WSUS, IIS and Windows Internal Database roles |
+| **Domain** | ad.ttc60z.vle.fi (computer object in OU=Servers) |
+| **IP address** | 10.3.0.11 |
+| **Auditor** | Kari Jänkälä (AG3021) |
+| **Test dates** | 21 and 26 October 2026 (local review) · 4 November 2026 (network tests and WSUS review) · 11 and 20 November 2026 (version checks, Nessus) · 1 December 2026 (logging, Group Policy, shares) |
+| **Tested from** | Kali-WS, Admin-net (10.2.0.118) and the WSUS console (VMRC) |
+| **Access used** | None (network scans) · local Administrator in the Nessus credentialed scan and on the console (read-only review) |
+| **Tools** | nmap 7.99, sslscan, OpenSSL, Nessus Essentials (credentialed scan), PowerShell, WSUS administration API, netsh, secedit, auditpol, gpresult, nltest |
+
+Scanner results were treated as supporting evidence. Each finding has a **Validation** line that says how the result was confirmed on the host. All checks on WSUS were read-only. The finding IDs in the last column of the table below are the consolidated risk IDs used in the final team report (section 4.2, risks WIN-R01–WIN-R19).
+
+---
+
+## Contents
+
+- [Results at a glance](#results-at-a-glance)
+- [System overview](#system-overview)
+- [Checklist status](#checklist-status)
+- [Findings](#findings)
+- [Items requiring further validation](#items-requiring-further-validation)
+- [Controls found to be compliant](#controls-found-to-be-compliant)
+- [Limitations and checks not performed](#limitations-and-checks-not-performed)
+- [Evidence collected](#evidence-collected)
+- [Summary](#summary)
+
+---
 
 ## Results at a glance
 
@@ -12,17 +39,17 @@ Portfolio edition. Host addresses, internal references, screenshots and evidence
 
 | # | Finding | Risk | Audit area | Final report |
 |:---:|---|:---:|---|:---:|
-| 1 | Windows security updates missing since October 2023 | **High** | Endpoint and System Hardening | WIN-R01 |
-| 2 | WSUS remote code execution vulnerability CVE-2025-59287 not patched | **High** | Endpoint and System Hardening | WIN-R04 |
-| 3 | WSUS update service not operational | Medium | Endpoint and System Hardening | WIN-R05 |
-| 4 | Outdated VMware Tools | Medium | Endpoint and System Hardening | WIN-R02 |
-| 5 | SMB signing not required | Medium | Network Security | WIN-R06 |
-| 6 | Deprecated TLS versions and 3DES on RDP | Medium | Data Security and Privacy | WIN-R08 |
-| 7 | Incomplete audit policy and no central log collection | Medium | Incident Response | WIN-R10 |
-| 8 | No security baseline applied through Group Policy | Medium | Policies and Systems | WIN-R11 |
-| 9 | WinVerifyTrust signature padding check not enabled | Medium | Endpoint and System Hardening | WIN-R12 |
-| 10 | RDP firewall rules allow any source address | Low | Network Security | WIN-R16 |
-| 11 | Self-signed RDP certificate | Low | Data Security and Privacy | WIN-R17 |
+| 1 | [Windows security updates missing since October 2023](#1-windows-security-updates-missing-since-october-2023) | **High** | Endpoint and System Hardening | WIN-R01 |
+| 2 | [WSUS remote code execution vulnerability CVE-2025-59287 not patched](#2-wsus-remote-code-execution-vulnerability-cve-2025-59287-not-patched) | **High** | Endpoint and System Hardening | WIN-R04 |
+| 3 | [WSUS update service not operational](#3-wsus-update-service-not-operational) | Medium | Endpoint and System Hardening | WIN-R05 |
+| 4 | [Outdated VMware Tools](#4-outdated-vmware-tools) | Medium | Endpoint and System Hardening | WIN-R02 |
+| 5 | [SMB signing not required](#5-smb-signing-not-required) | Medium | Network Security | WIN-R06 |
+| 6 | [Deprecated TLS versions and 3DES on RDP](#6-deprecated-tls-versions-and-3des-on-rdp) | Medium | Data Security and Privacy | WIN-R08 |
+| 7 | [Incomplete audit policy and no central log collection](#7-incomplete-audit-policy-and-no-central-log-collection) | Medium | Incident Response | WIN-R10 |
+| 8 | [No security baseline applied through Group Policy](#8-no-security-baseline-applied-through-group-policy) | Medium | Policies and Systems | WIN-R11 |
+| 9 | [WinVerifyTrust signature padding check not enabled](#9-winverifytrust-signature-padding-check-not-enabled) | Medium | Endpoint and System Hardening | WIN-R12 |
+| 10 | [RDP firewall rules allow any source address](#10-rdp-firewall-rules-allow-any-source-address) | Low | Network Security | WIN-R16 |
+| 11 | [Self-signed RDP certificate](#11-self-signed-rdp-certificate) | Low | Data Security and Privacy | WIN-R17 |
 
 *Risk ratings are the auditor's judgement of likelihood and impact in this environment.*
 
@@ -53,15 +80,15 @@ The Custom Auditing Checklist is not in the repository, so this table follows th
 | 1. Identity and Access Management | User account management | Partly | RDP logon limited to Administrators and Remote Desktop Users; local account settings not reviewed on WSUS |
 | | Password policies | **No** | Default Domain Policy applies (gpresult); its values are the weak domain policy (WIN-R03, DC01-R02) |
 | | Multi-Factor Authentication | **No** | Password logon only |
-| 2. Network Security and Firewall Auditing | Firewall configuration and rules | Partly | Host firewall on; RDP rules allow any source (finding 10) |
-| | Network services and protocols | **No** | Findings 2, 5 |
-| | Real-time network monitoring | **No** | Finding 7 |
-| 3. Policies and Systems Auditing | System configuration baselines | **No** | Finding 8 |
-| 4. Data Security and Privacy | Encryption | **No** | Findings 3 (HTTPS), 6, 11 |
-| | Monitoring and alerts | **No** | Finding 7 |
+| 2. Network Security and Firewall Auditing | Firewall configuration and rules | Partly | Host firewall on; RDP rules allow any source (finding [10](#10-rdp-firewall-rules-allow-any-source-address)) |
+| | Network services and protocols | **No** | Findings [2](#2-wsus-remote-code-execution-vulnerability-cve-2025-59287-not-patched), [5](#5-smb-signing-not-required) |
+| | Real-time network monitoring | **No** | Finding [7](#7-incomplete-audit-policy-and-no-central-log-collection) |
+| 3. Policies and Systems Auditing | System configuration baselines | **No** | Finding [8](#8-no-security-baseline-applied-through-group-policy) |
+| 4. Data Security and Privacy | Encryption | **No** | Findings [3](#3-wsus-update-service-not-operational) (HTTPS), [6](#6-deprecated-tls-versions-and-3des-on-rdp), [11](#11-self-signed-rdp-certificate) |
+| | Monitoring and alerts | **No** | Finding [7](#7-incomplete-audit-policy-and-no-central-log-collection) |
 | 5. Web Application Security | All criteria | N/A | IIS hosts only the WSUS web services; no web application in scope |
-| 6. Incident Response and Breach Management | SIEM integration | **No** | Finding 7 |
-| 7. Endpoint and System Hardening | Windows server security | **No** | Findings 1, 2, 4, 9 |
+| 6. Incident Response and Breach Management | SIEM integration | **No** | Finding [7](#7-incomplete-audit-policy-and-no-central-log-collection) |
+| 7. Endpoint and System Hardening | Windows server security | **No** | Findings [1](#1-windows-security-updates-missing-since-october-2023), [2](#2-wsus-remote-code-execution-vulnerability-cve-2025-59287-not-patched), [4](#4-outdated-vmware-tools), [9](#9-winverifytrust-signature-padding-check-not-enabled) |
 
 ---
 
@@ -77,7 +104,9 @@ The Custom Auditing Checklist is not in the repository, so this table follows th
 
 Nessus reported missing cumulative updates from November 2023 (KB5032196) to September 2026 (KB5122876). In every plugin `ntoskrnl.exe` is 10.0.17763.4974, while the fixed version is 10.0.17763.9245. Nessus also reported missing .NET Framework 4.7.2 updates (July 2026, KB5100989) and an outdated `curl.exe` 8.0.1 in `System32` and `SysWOW64`. The curl files are the copies shipped with Windows and are updated by the cumulative updates.
 
-**Validation.** The build number (registry UBR) and `Get-HotFix` agree with the Nessus kernel version. The Windows Update history and the list of downloaded but uninstalled updates come from the Windows Update COM API on the host. The Nessus scan authenticated successfully over SMB (credential status).
+**Evidence.** Screenshots [powershell-hotfix](screenshots/WSUS_10.3.0.11_powershell-hotfix_2026-10-26.png) · [powershell-exact-build](screenshots/WSUS_10.3.0.11_powershell-exact-build_2026-10-26.png) · [powershell-cumulative-update-history](screenshots/WSUS_10.3.0.11_powershell-cumulative-update-history_2026-11-04.png) · [powershell-pending-updates](screenshots/WSUS_10.3.0.11_powershell-pending-updates_2026-11-04.png) · [powershell-update-history](screenshots/WSUS_10.3.0.11_powershell-update-history_2026-11-04.png) · [powershell-update-policy](screenshots/WSUS_10.3.0.11_powershell-update-policy_2026-12-01.png) · Nessus [kb5032196](screenshots/WSUS_10.3.0.11_nessus-kb5032196_2026-11-20.png), [kb5040430](screenshots/WSUS_10.3.0.11_nessus-kb5040430_2026-11-20.png), [kb5041578](screenshots/WSUS_10.3.0.11_nessus-kb5041578_2026-11-20.png), [kb5046615](screenshots/WSUS_10.3.0.11_nessus-kb5046615_2026-11-20.png), [kb5099538](screenshots/WSUS_10.3.0.11_nessus-kb5099538_2026-11-20.png), [kb5122876](screenshots/WSUS_10.3.0.11_nessus-kb5122876_2026-11-20.png), [dotnet-july2026](screenshots/WSUS_10.3.0.11_nessus-dotnet-july2026_2026-11-20.png), [dotnet-kb5100989](screenshots/WSUS_10.3.0.11_nessus-dotnet-kb5100989_2026-11-20.png), [curl](screenshots/WSUS_10.3.0.11_nessus-curl_2026-11-20.png) · [powershell-curl-version](screenshots/WSUS_10.3.0.11_powershell-curl-version_2026-11-11.png) · [powershell-dotnet-version](screenshots/WSUS_10.3.0.11_powershell-dotnet-version_2026-11-11.png)
+
+**Validation.** The build number (registry UBR) and `Get-HotFix` agree with the Nessus kernel version. The Windows Update history and the list of downloaded but uninstalled updates come from the Windows Update COM API on the host. The Nessus scan authenticated successfully over SMB ([credential status](screenshots/WSUS_10.3.0.11_nessus-credential-status_2026-11-20.png)).
 
 **Risk and impact.** Three years of missing cumulative updates leave publicly known Windows vulnerabilities open, including several remote code execution flaws listed by Nessus. Exploitation was not tested.
 
@@ -90,6 +119,8 @@ Nessus reported missing cumulative updates from November 2023 (KB5032196) to Sep
 | **High** | Endpoint and System Hardening (patch management) | WSUS service, TCP 8530/8531 | WIN-R04 |
 
 **Observation.** Nessus reported the WSUS-specific update KB5070883 as missing (CVE-2025-59287, remote code execution in the WSUS service). The newest `Microsoft.UpdateServices.BaseApi.dll` on the host is 10.0.17763.2931, while the fixed version is 10.0.17763.7922. The WSUS web service (IIS on TCP 8530) answered from Admin-net.
+
+**Evidence.** [nessus-kb5070883-wsus-rce](screenshots/WSUS_10.3.0.11_nessus-kb5070883-wsus-rce_2026-11-20.png) · [powershell-wsus-baseapi-version](screenshots/WSUS_10.3.0.11_powershell-wsus-baseapi-version_2026-11-20.png) · [nmap-initial](screenshots/WSUS_10.3.0.11_nmap-initial_2026-11-04.png) · [nmap-fulltcp](screenshots/WSUS_10.3.0.11_nmap-fulltcp_2026-11-04.png)
 
 **Validation.** The DLL versions under `C:\Windows\WinSxS` were listed locally and are all older than the fixed version, which confirms the Nessus result. Exploitation was not attempted.
 
@@ -105,6 +136,8 @@ Nessus reported missing cumulative updates from November 2023 (KB5032196) to Sep
 
 **Observation.** The last successful synchronisation was started manually on 13 October 2023. Automatic synchronisation is off. The server has no registered client computers, although the target groups Servers and Workstations exist. It holds 277 update records, of which 254 are approved. IIS has an HTTPS binding on TCP 8531, but no SSL certificate is bound to it, and TLS negotiation fails.
 
+**Evidence.** [powershell-wsus-last-sync](screenshots/WSUS_10.3.0.11_powershell-wsus-last-sync_2026-11-04.png) · [powershell-wsus-sync-schedule](screenshots/WSUS_10.3.0.11_powershell-wsus-sync-schedule_2026-11-04.png) · [powershell-wsus-clients](screenshots/WSUS_10.3.0.11_powershell-wsus-clients_2026-11-04.png) · [powershell-wsus-update-approvals](screenshots/WSUS_10.3.0.11_powershell-wsus-update-approvals_2026-11-04.png) · [powershell-wsus-target-groups](screenshots/WSUS_10.3.0.11_powershell-wsus-target-groups_2026-11-04.png) · [powershell-wsus-configuration](screenshots/WSUS_10.3.0.11_powershell-wsus-configuration_2026-11-04.png) · [powershell-iis-bindings](screenshots/WSUS_10.3.0.11_powershell-iis-bindings_2026-11-04.png) · [netsh-sslcert](screenshots/WSUS_10.3.0.11_netsh-sslcert_2026-11-04.png) · [sslscan](screenshots/WSUS_10.3.0.11_sslscan_2026-11-04.png) · [openssl-tls12](screenshots/WSUS_10.3.0.11_openssl-tls12_2026-11-04.png)
+
 **Validation.** Read through the WSUS administration API (`Microsoft.UpdateServices.Administration`) on the host. The HTTPS failure was seen from Kali with both sslscan and OpenSSL and explained locally by the empty `netsh http show sslcert` output.
 
 **Risk and impact.** The server does not do its job: no host in the domain takes updates from it. DC01 and SRV01 are years behind on updates, and WS01 bypasses WSUS through its local policy. Clients configured to use the HTTPS endpoint would likely be unable to connect at all, and clients configured for HTTP would communicate with the server without transport encryption.
@@ -118,6 +151,8 @@ Nessus reported missing cumulative updates from November 2023 (KB5032196) to Sep
 | Medium | Endpoint and System Hardening (third-party software) | WSUS, VMware Tools | WIN-R02 |
 
 **Observation.** VMware Tools 11.0.5 is installed (installer version 11.0.5.15389592, installed 27 May 2020; file version 11.0.5.17716 in Nessus). Nessus associated it with VMSA-2021-0013, VMSA-2022-0024, VMSA-2025-0005 (CVE-2025-22230) and VMSA-2025-0015.
+
+**Evidence.** [powershell-vmware-tools-version](screenshots/WSUS_10.3.0.11_powershell-vmware-tools-version_2026-11-11.png) · Nessus [vmware-tools](screenshots/WSUS_10.3.0.11_nessus-vmware-tools_2026-11-20.png), [vmsa-2021-0013](screenshots/WSUS_10.3.0.11_nessus-vmware-vmsa-2021-0013_2026-11-20.png), [vmsa-2022-0024](screenshots/WSUS_10.3.0.11_nessus-vmware-vmsa-2022-0024_2026-11-20.png), [cve-2025-22230](screenshots/WSUS_10.3.0.11_nessus-vmware-cve-2025-22230_2026-11-20.png)
 
 **Validation.** Installed version read from the uninstall registry key. The advisories are local privilege escalation and authentication bypass flaws inside the guest; their conditions were not tested.
 
@@ -133,6 +168,8 @@ Nessus reported missing cumulative updates from November 2023 (KB5032196) to Sep
 
 **Observation.** SMB signing is not required (`RequireSecuritySignature = False`). `EnableSecuritySignature` is also False, but that value has no effect on SMB 2 and 3, which is why nmap reports signing as "enabled but not required". SMBv1 is disabled; SMB 2.0.2–3.1.1 are offered. TCP 445 is reachable from Admin-net. Besides the default shares, WSUS publishes `WsusContent` and `UpdateServicesPackages` (Everyone: Read) and `WSUSTemp`; read access for clients is normal for WSUS.
 
+**Evidence.** [nmap-smb](screenshots/WSUS_10.3.0.11_nmap-smb_2026-11-04.png) · [powershell-smb-config](screenshots/WSUS_10.3.0.11_powershell-smb-config_2026-11-04.png) · [powershell-smb-shares](screenshots/WSUS_10.3.0.11_powershell-smb-shares_2026-12-01.png) · [powershell-smb-share-permissions](screenshots/WSUS_10.3.0.11_powershell-smb-share-permissions_2026-12-01.png)
+
 **Validation.** nmap `smb2-security-mode` from Kali and `Get-SmbServerConfiguration` on the host agree.
 
 **Risk and impact.** Without mandatory signing, SMB sessions can be relayed or tampered with by an attacker who can intercept or redirect traffic.
@@ -146,6 +183,8 @@ Nessus reported missing cumulative updates from November 2023 (KB5032196) to Sep
 | Medium | Data Security and Privacy (encryption) | WSUS, RDP (3389) | WIN-R08 |
 
 **Observation.** Nessus reported that RDP accepts TLS 1.0 and TLS 1.1 and the 3DES suite `DES-CBC3-SHA` (SWEET32). Network Level Authentication is required.
+
+**Evidence.** Nessus [tls10](screenshots/WSUS_10.3.0.11_nessus-tls10_2026-11-20.png), [rdp-tls11](screenshots/WSUS_10.3.0.11_nessus-rdp-tls11_2026-11-20.png), [sweet32](screenshots/WSUS_10.3.0.11_nessus-sweet32_2026-11-20.png)
 
 **Validation.** Nessus only; no SCHANNEL settings are delivered by Group Policy (finding 8), which fits the Windows defaults. A separate sslscan of 3389 was not run.
 
@@ -161,6 +200,8 @@ Nessus reported missing cumulative updates from November 2023 (KB5032196) to Sep
 
 **Observation.** The audit policy is at the Windows default level: logon, account management and policy change are audited, but Process Creation, Sensitive Privilege Use, File Share and Removable Storage are not. The Security log is 20 MB and circular; because the server is quiet it still holds events back to 13 October 2023 (1,145 days). No Windows Event Forwarding policy exists and the Windows Event Collector service is stopped.
 
+**Evidence.** [auditpol-part1](screenshots/WSUS_10.3.0.11_auditpol-part1_2026-12-01.png) · [auditpol-part2](screenshots/WSUS_10.3.0.11_auditpol-part2_2026-12-01.png) · [powershell-security-log-config](screenshots/WSUS_10.3.0.11_powershell-security-log-config_2026-12-01.png) · [powershell-security-log-retention](screenshots/WSUS_10.3.0.11_powershell-security-log-retention_2026-12-01.png) · [powershell-event-forwarding-policy](screenshots/WSUS_10.3.0.11_powershell-event-forwarding-policy_2026-12-01.png) · [powershell-event-forwarding-services](screenshots/WSUS_10.3.0.11_powershell-event-forwarding-services_2026-12-01.png)
+
 **Validation.** `auditpol /get /category:*`, `Get-WinEvent` and the policy registry key on the host. Other central collection methods, such as an agent installed outside the checked services, were not completely ruled out.
 
 **Risk and impact.** Execution of malicious programs and use of privileges would leave little evidence, and the evidence that exists stays on the server. Automated alerting could not be confirmed.
@@ -174,6 +215,8 @@ Nessus reported missing cumulative updates from November 2023 (KB5032196) to Sep
 | Medium | Policies and Systems (system configuration baselines) | WSUS, Group Policy | WIN-R11 |
 
 **Observation.** WSUS is in OU=Servers. gpresult lists only the Default Domain Policy and the Local Group Policy; no server GPO applies. The DC01 review found the Servers-all GPO empty. The settings in findings 5, 6, 7 and 9 are Windows defaults.
+
+**Evidence.** [gpresult-computer](screenshots/WSUS_10.3.0.11_gpresult-computer_2026-12-01.png)
 
 **Validation.** `gpresult /scope computer /r` on the host.
 
@@ -189,6 +232,8 @@ Nessus reported missing cumulative updates from November 2023 (KB5032196) to Sep
 
 **Observation.** `EnableCertPaddingCheck` is missing from both `HKLM\SOFTWARE\Microsoft\Cryptography\Wintrust\Config` and the Wow6432Node equivalent.
 
+**Evidence.** [nessus-winverifytrust](screenshots/WSUS_10.3.0.11_nessus-winverifytrust_2026-11-20.png) · [powershell-winverifytrust](screenshots/WSUS_10.3.0.11_powershell-winverifytrust_2026-11-20.png)
+
 **Validation.** Both registry paths read locally ("Not set").
 
 **Risk and impact.** Microsoft ships the stricter signature check for CVE-2013-3900 as an opt-in setting. Without it, a signed file with extra data added to the signature can still pass verification. Exploitation was not tested.
@@ -203,6 +248,8 @@ Nessus reported missing cumulative updates from November 2023 (KB5032196) to Sep
 
 **Observation.** The three enabled Remote Desktop rules (TCP, UDP and Shadow) apply to all profiles with `RemoteAddress = Any`. RDP listens on all IPv4 and IPv6 addresses and was reachable from Admin-net. The right to log on through RDP is limited to Administrators and Remote Desktop Users, and NLA is required.
 
+**Evidence.** [powershell-rdp-firewall-rules](screenshots/WSUS_10.3.0.11_powershell-rdp-firewall-rules_2026-10-26.png) · [powershell-rdp-firewall-addresses](screenshots/WSUS_10.3.0.11_powershell-rdp-firewall-addresses_2026-10-26.png) · [powershell-rdp-listener](screenshots/WSUS_10.3.0.11_powershell-rdp-listener_2026-10-26.png) · [secedit-rdp-logon-rights](screenshots/WSUS_10.3.0.11_secedit-rdp-logon-rights_2026-10-26.png) · [nmap-initial](screenshots/WSUS_10.3.0.11_nmap-initial_2026-11-04.png)
+
 **Validation.** Firewall address filters read from the ActiveStore; reachability tested only from Admin-net.
 
 **Risk and impact.** The host does not restrict RDP sources, so access control depends on OPNsense, whose inter-VLAN rules are broad (FW-R01).
@@ -215,7 +262,9 @@ Nessus reported missing cumulative updates from November 2023 (KB5032196) to Sep
 |:---:|---|---|:---:|
 | Low | Data Security and Privacy (encryption) | WSUS, RDP (3389) | WIN-R17 |
 
-**Observation.** The RDP certificate `CN=[internal]` is issued by the server to itself.
+**Observation.** The RDP certificate `CN=WSUS.ad.ttc60z.vle.fi` is issued by the server to itself.
+
+**Evidence.** [nessus-rdp-certificate-trust](screenshots/WSUS_10.3.0.11_nessus-rdp-certificate-trust_2026-11-20.png)
 
 **Validation.** Nessus only.
 
@@ -232,7 +281,7 @@ Nessus reported missing cumulative updates from November 2023 (KB5032196) to Sep
 | **Network profile** | On 21 October `Get-NetConnectionProfile` showed the network category **Public**, although the server is domain-joined. If the domain profile is not detected, the firewall applies its Public profile. | Repeat the check; if still Public, investigate Network Location Awareness |
 | **Account policy on WSUS** | gpresult shows the Default Domain Policy, but `net accounts` was not captured on WSUS. | Run `net accounts` to confirm the same values as on SRV01 and WS01 |
 | **Raw scan output** | The nmap scans were run with `-oA` and sslscan/openssl with `tee`, but the `.nmap`/`.xml`/`.gnmap`/`.txt` files are not yet in `scans/`. | Copy the files from Kali-WS |
-| **RDP cipher check** | Finding 6 rests on Nessus only. | sslscan of [address]:3389 |
+| **RDP cipher check** | Finding 6 rests on Nessus only. | sslscan of 10.3.0.11:3389 |
 
 ## Controls found to be compliant
 
@@ -256,7 +305,21 @@ Nessus reported missing cumulative updates from November 2023 (KB5032196) to Sep
 | **No exploitation** | Findings 1, 2 and 4 are based on version numbers |
 | **Local accounts** | Local users, LAPS and the Administrator password age were not reviewed on WSUS (they were on SRV01) |
 | **NLA and SMB console output** | NLA was read on 4 November but no screenshot was saved. The text outputs saved with `tee` on Kali (sslscan, openssl) are not yet in `scans/`. |
-| **Version checks on 11 November** | The curl, .NET and VMware Tools version screenshots show no host name in the prompt; they were taken on the WSUS console and match the Nessus results for [address] |
+| **Version checks on 11 November** | The curl, .NET and VMware Tools version screenshots show no host name in the prompt; they were taken on the WSUS console and match the Nessus results for 10.3.0.11 |
+
+## Evidence collected
+
+All files are in [screenshots/](screenshots/) and follow `WSUS_10.3.0.11_[tool]_[date]`. The original file names and the reason for each rename are listed in [notes/evidence_rename_log.md](notes/evidence_rename_log.md).
+
+| Date | Area | Files |
+|---|---|---|
+| 21.10.2026 | First look, domain and DNS | server-manager-roles, powershell-network-profile, powershell-domain-membership, nltest-dc-discovery, powershell-dns-client |
+| 26.10.2026 | Domain, firewall, RDP, updates | powershell-dc-srv-lookup, powershell-ldap-connectivity, powershell-secure-channel, powershell-firewall-*, powershell-rdp-*, secedit-rdp-logon-rights, powershell-hotfix, powershell-computer-info, powershell-exact-build, powershell-update-policy-au |
+| 04.11.2026 | Network tests from Kali | Kali-WS ip-network, nmap-initial, nmap-fulltcp, nmap-rpc, nmap-smb, sslscan, openssl-tls12, Kali-WS nessusd-status |
+| 04.11.2026 | Windows Update and WSUS | powershell-wu-*, powershell-update-history, powershell-cumulative-update-history, powershell-pending-updates, powershell-reboot-pending, powershell-wsus-*, powershell-iis-bindings, netsh-sslcert, powershell-smb-config |
+| 11.11.2026 | Versions | powershell-curl-version, powershell-dotnet-version, powershell-vmware-tools-version |
+| 20.11.2026 | Nessus credentialed scan | nessus-* (20 plugin screenshots), powershell-winverifytrust, powershell-wsus-baseapi-version |
+| 01.12.2026 | Logging, policy, shares | auditpol-part1/2, gpresult-computer, powershell-security-log-*, powershell-event-forwarding-*, powershell-installed-roles, powershell-smb-shares, powershell-smb-share-permissions, powershell-update-policy |
 
 ## Summary
 

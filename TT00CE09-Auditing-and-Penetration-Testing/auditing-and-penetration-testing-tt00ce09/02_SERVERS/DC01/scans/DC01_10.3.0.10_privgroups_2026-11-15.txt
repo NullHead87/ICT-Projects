@@ -1,0 +1,13 @@
+﻿== Domain Admins
+Administrator
+== Enterprise Admins
+Administrator
+== Schema Admins
+Administrator
+== Administrators
+Administrator
+== Account Operators
+== Backup Operators
+== Server Operators
+== DnsAdmins
+== Protected Users

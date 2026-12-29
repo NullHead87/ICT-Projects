@@ -1,0 +1,12 @@
+﻿
+DisplayName                                         Profile
+-----------                                         -------
+Remote Desktop - Shadow (TCP-In)    Domain, Private, Public
+                                                           
+Remote Desktop - User Mode (TCP-In) Domain, Private, Public
+                                                           
+Remote Desktop - User Mode (UDP-In) Domain, Private, Public
+                                                           
+
+
+

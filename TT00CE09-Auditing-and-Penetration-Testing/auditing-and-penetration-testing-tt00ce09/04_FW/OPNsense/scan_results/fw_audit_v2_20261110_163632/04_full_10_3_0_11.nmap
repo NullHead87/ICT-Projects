@@ -1,0 +1,17 @@
+# Nmap 7.99 scan initiated Tue Nov 10 16:46:03 2026 as: /usr/lib/nmap/nmap -sS -Pn -p- --open --reason -T4 -oA fw_audit_v2_20261110_163632/04_full_10_3_0_11 10.3.0.11
+Nmap scan report for 10.3.0.11
+Host is up, received user-set (0.0015s latency).
+Not shown: 65526 filtered tcp ports (no-response)
+Some closed ports may be reported as filtered due to --defeat-rst-ratelimit
+PORT      STATE SERVICE       REASON
+80/tcp    open  http          syn-ack ttl 127
+135/tcp   open  msrpc         syn-ack ttl 127
+139/tcp   open  netbios-ssn   syn-ack ttl 127
+445/tcp   open  microsoft-ds  syn-ack ttl 127
+3389/tcp  open  ms-wbt-server syn-ack ttl 127
+8530/tcp  open  unknown       syn-ack ttl 127
+8531/tcp  open  unknown       syn-ack ttl 127
+49669/tcp open  unknown       syn-ack ttl 127
+60114/tcp open  unknown       syn-ack ttl 127
+
+# Nmap done at Tue Nov 10 16:47:33 2026 -- 1 IP address (1 host up) scanned in 90.26 seconds

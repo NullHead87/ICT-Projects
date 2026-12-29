@@ -1,0 +1,57 @@
+tcpdump: WARNING: any: That device doesn't support promiscuous mode
+(Promiscuous mode not supported on the "any" device)
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on any, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 262144 bytes
+19:01:26.134410 eth0  Out IP 10.2.0.170.45262 > 10.2.0.1.443: Flags [P.], seq 3778641889:3778641981, ack 2424824902, win 10929, options [nop,nop,TS val 1701978426 ecr 2042577249], length 92
+19:01:26.135002 eth0  In  IP 10.2.0.1.443 > 10.2.0.170.45262: Flags [.], ack 92, win 514, options [nop,nop,TS val 2042578168 ecr 1701978426], length 0
+19:01:26.181270 eth0  In  IP 10.2.0.1.443 > 10.2.0.170.45262: Flags [P.], seq 1:253, ack 92, win 514, options [nop,nop,TS val 2042578209 ecr 1701978426], length 252
+19:01:26.181302 eth0  Out IP 10.2.0.170.45262 > 10.2.0.1.443: Flags [.], ack 253, win 10929, options [nop,nop,TS val 1701978473 ecr 2042578209], length 0
+19:01:26.181359 eth0  In  IP 10.2.0.1.443 > 10.2.0.170.45262: Flags [P.], seq 253:284, ack 92, win 514, options [nop,nop,TS val 2042578209 ecr 1701978426], length 31
+19:01:26.181361 eth0  Out IP 10.2.0.170.45262 > 10.2.0.1.443: Flags [.], ack 284, win 10929, options [nop,nop,TS val 1701978473 ecr 2042578209], length 0
+19:01:26.538699 eth0  Out IP 10.2.0.170.2439 > 10.2.0.1.443: Flags [S], seq 2056102523, win 512, length 0
+19:01:26.539477 eth0  In  IP 10.2.0.1.443 > 10.2.0.170.2439: Flags [S.], seq 3421743050, ack 2056102524, win 65228, options [mss 1460], length 0
+19:01:26.539494 eth0  Out IP 10.2.0.170.2439 > 10.2.0.1.443: Flags [R], seq 2056102524, win 0, length 0
+19:01:27.263003 eth0  Out IP 10.2.0.170.50906 > 10.2.0.1.53: 19894+ A? bolt.dropbox.com. (34)
+19:01:27.263049 eth0  Out IP 10.2.0.170.50906 > 10.2.0.1.53: 23220+ AAAA? bolt.dropbox.com. (34)
+19:01:27.263128 eth0  Out IP 10.2.0.170.45078 > 10.2.0.1.53: 20454+ HTTPS? bolt.dropbox.com. (34)
+19:01:27.271080 eth0  In  IP 10.2.0.1.53 > 10.2.0.170.50906: 23220 1/1/0 CNAME bolt.v.dropbox.com. (136)
+19:01:27.273777 eth0  In  IP 10.2.0.1.53 > 10.2.0.170.50906: 19894 2/0/0 CNAME bolt.v.dropbox.com., A 162.125.21.3 (71)
+19:01:27.276161 eth0  In  IP 10.2.0.1.53 > 10.2.0.170.45078: 20454 1/1/0 CNAME bolt.v.dropbox.com. (136)
+19:01:27.538817 eth0  Out IP 10.2.0.170.2440 > 10.2.0.1.443: Flags [S], seq 1841811227, win 512, length 0
+19:01:27.539295 eth0  In  IP 10.2.0.1.443 > 10.2.0.170.2440: Flags [S.], seq 3125022651, ack 1841811228, win 65228, options [mss 1460], length 0
+19:01:27.539311 eth0  Out IP 10.2.0.170.2440 > 10.2.0.1.443: Flags [R], seq 1841811228, win 0, length 0
+19:01:28.154399 eth0  Out IP 10.2.0.170.45262 > 10.2.0.1.443: Flags [P.], seq 92:177, ack 284, win 10929, options [nop,nop,TS val 1701980446 ecr 2042578209], length 85
+19:01:28.154819 eth0  In  IP 10.2.0.1.443 > 10.2.0.170.45262: Flags [.], ack 177, win 514, options [nop,nop,TS val 2042580188 ecr 1701980446], length 0
+19:01:28.161463 eth0  Out IP 10.2.0.170.45262 > 10.2.0.1.443: Flags [P.], seq 177:262, ack 284, win 10929, options [nop,nop,TS val 1701980453 ecr 2042580188], length 85
+19:01:28.161831 eth0  In  IP 10.2.0.1.443 > 10.2.0.170.45262: Flags [.], ack 262, win 514, options [nop,nop,TS val 2042580189 ecr 1701980453], length 0
+19:01:28.186589 eth0  Out IP 10.2.0.170.2836 > 10.2.0.1.22: Flags [.], ack 1951703947, win 512, length 0
+19:01:28.294437 eth0  In  IP 10.2.0.1.443 > 10.2.0.170.45262: Flags [P.], seq 284:1537, ack 262, win 514, options [nop,nop,TS val 2042580319 ecr 1701980453], length 1253
+19:01:28.294440 eth0  In  IP 10.2.0.1.443 > 10.2.0.170.45262: Flags [P.], seq 1537:1568, ack 262, win 514, options [nop,nop,TS val 2042580319 ecr 1701980453], length 31
+19:01:28.294492 eth0  Out IP 10.2.0.170.45262 > 10.2.0.1.443: Flags [.], ack 1537, win 10929, options [nop,nop,TS val 1701980586 ecr 2042580319], length 0
+19:01:28.294610 eth0  Out IP 10.2.0.170.45262 > 10.2.0.1.443: Flags [.], ack 1568, win 10929, options [nop,nop,TS val 1701980586 ecr 2042580319], length 0
+19:01:28.305945 eth0  In  IP 10.2.0.1.443 > 10.2.0.170.45262: Flags [P.], seq 1568:2820, ack 262, win 514, options [nop,nop,TS val 2042580329 ecr 1701980586], length 1252
+19:01:28.305990 eth0  Out IP 10.2.0.170.45262 > 10.2.0.1.443: Flags [.], ack 2820, win 10929, options [nop,nop,TS val 1701980597 ecr 2042580329], length 0
+19:01:28.306013 eth0  In  IP 10.2.0.1.443 > 10.2.0.170.45262: Flags [P.], seq 2820:2851, ack 262, win 514, options [nop,nop,TS val 2042580329 ecr 1701980586], length 31
+19:01:28.306023 eth0  Out IP 10.2.0.170.45262 > 10.2.0.1.443: Flags [.], ack 2851, win 10929, options [nop,nop,TS val 1701980597 ecr 2042580329], length 0
+19:01:29.176195 eth0  Out IP 10.2.0.170.45262 > 10.2.0.1.443: Flags [P.], seq 262:355, ack 2851, win 10929, options [nop,nop,TS val 1701981467 ecr 2042580329], length 93
+19:01:29.176748 eth0  In  IP 10.2.0.1.443 > 10.2.0.170.45262: Flags [.], ack 355, win 514, options [nop,nop,TS val 2042581209 ecr 1701981467], length 0
+19:01:29.186794 eth0  Out IP 10.2.0.170.2837 > 10.2.0.1.22: Flags [.], ack 710502822, win 512, length 0
+19:01:29.279164 eth0  In  IP 10.2.0.1.443 > 10.2.0.170.45262: Flags [P.], seq 2851:3838, ack 355, win 514, options [nop,nop,TS val 2042581309 ecr 1701981467], length 987
+19:01:29.279166 eth0  In  IP 10.2.0.1.443 > 10.2.0.170.45262: Flags [P.], seq 3838:3869, ack 355, win 514, options [nop,nop,TS val 2042581309 ecr 1701981467], length 31
+19:01:29.279198 eth0  Out IP 10.2.0.170.45262 > 10.2.0.1.443: Flags [.], ack 3838, win 10929, options [nop,nop,TS val 1701981570 ecr 2042581309], length 0
+19:01:29.279236 eth0  Out IP 10.2.0.170.45262 > 10.2.0.1.443: Flags [.], ack 3869, win 10929, options [nop,nop,TS val 1701981571 ecr 2042581309], length 0
+19:01:30.186899 eth0  Out IP 10.2.0.170.2838 > 10.2.0.1.22: Flags [.], ack 540623880, win 512, length 0
+19:01:32.312491 eth0  Out IP 10.2.0.170.45262 > 10.2.0.1.443: Flags [P.], seq 355:446, ack 3869, win 10929, options [nop,nop,TS val 1701984604 ecr 2042581309], length 91
+19:01:32.313256 eth0  In  IP 10.2.0.1.443 > 10.2.0.170.45262: Flags [.], ack 446, win 514, options [nop,nop,TS val 2042584346 ecr 1701984604], length 0
+19:01:32.349754 eth0  In  IP 10.2.0.1.443 > 10.2.0.170.45262: Flags [.], seq 3869:5317, ack 446, win 514, options [nop,nop,TS val 2042584379 ecr 1701984604], length 1448
+19:01:32.349789 eth0  Out IP 10.2.0.170.45262 > 10.2.0.1.443: Flags [.], ack 5317, win 10929, options [nop,nop,TS val 1701984641 ecr 2042584379], length 0
+19:01:32.349839 eth0  In  IP 10.2.0.1.443 > 10.2.0.170.45262: Flags [P.], seq 5317:7604, ack 446, win 514, options [nop,nop,TS val 2042584379 ecr 1701984604], length 2287
+19:01:32.349840 eth0  In  IP 10.2.0.1.443 > 10.2.0.170.45262: Flags [P.], seq 7604:7635, ack 446, win 514, options [nop,nop,TS val 2042584379 ecr 1701984604], length 31
+19:01:32.349855 eth0  Out IP 10.2.0.170.45262 > 10.2.0.1.443: Flags [.], ack 7604, win 10925, options [nop,nop,TS val 1701984641 ecr 2042584379], length 0
+19:01:32.349858 eth0  Out IP 10.2.0.170.45262 > 10.2.0.1.443: Flags [.], ack 7635, win 10925, options [nop,nop,TS val 1701984641 ecr 2042584379], length 0
+19:01:33.315485 eth0  Out IP 10.2.0.170.45262 > 10.2.0.1.443: Flags [P.], seq 446:537, ack 7635, win 10929, options [nop,nop,TS val 1701985607 ecr 2042584379], length 91
+19:01:33.316913 eth0  In  IP 10.2.0.1.443 > 10.2.0.170.45262: Flags [.], ack 537, win 514, options [nop,nop,TS val 2042585349 ecr 1701985607], length 0
+19:01:33.350437 eth0  In  IP 10.2.0.1.443 > 10.2.0.170.45262: Flags [P.], seq 7635:11371, ack 537, win 514, options [nop,nop,TS val 2042585379 ecr 1701985607], length 3736
+50 packets captured
+53 packets received by filter
+0 packets dropped by kernel

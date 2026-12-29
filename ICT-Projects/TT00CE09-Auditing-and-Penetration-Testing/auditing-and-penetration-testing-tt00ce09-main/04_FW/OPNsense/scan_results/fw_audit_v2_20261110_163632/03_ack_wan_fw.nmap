@@ -1,0 +1,12 @@
+# Nmap 7.99 scan initiated Tue Nov 10 16:39:47 2026 as: /usr/lib/nmap/nmap -sA -p 22,80,443,3389,8080 --reason -oA fw_audit_v2_20261110_163632/03_ack_wan_fw 198.19.52.179
+Nmap scan report for 198.19.52.179
+Host is up, received echo-reply ttl 64 (0.00052s latency).
+
+PORT     STATE    SERVICE       REASON
+22/tcp   filtered ssh           no-response
+80/tcp   filtered http          no-response
+443/tcp  filtered https         no-response
+3389/tcp filtered ms-wbt-server no-response
+8080/tcp filtered http-proxy    no-response
+
+# Nmap done at Tue Nov 10 16:39:49 2026 -- 1 IP address (1 host up) scanned in 1.80 seconds

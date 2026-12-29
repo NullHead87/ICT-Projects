@@ -1,0 +1,31 @@
+NAME                      FSTYPE      MOUNTPOINT
+loop0                     squashfs    /snap/bare/5
+loop1                     squashfs    /snap/core24/1643
+loop2                     squashfs    /snap/firefox/9057
+loop3                     squashfs    /snap/firmware-updater/258
+loop4                     squashfs    /snap/snapd/27738
+loop5                     squashfs    /snap/gnome-46-2404/164
+loop6                     squashfs    /snap/mesa-2404/1165
+loop7                     squashfs    /snap/gtk-common-themes/1535
+loop8                     squashfs    /snap/gnome-42-2204/247
+loop9                     squashfs    /snap/thunderbird/1274
+loop11                    squashfs    /snap/snap-store/1468
+loop12                    squashfs    /snap/snapd-desktop-integration/343
+loop13                    squashfs    /snap/core24/2124
+loop14                    squashfs    /snap/firmware-updater/262
+loop15                    squashfs    /snap/core22/2437
+loop16                    squashfs    /snap/gnome-42-2204/263
+loop17                    squashfs    /snap/snapd/28254
+loop18                    squashfs    /snap/gnome-46-2404/168
+loop19                    squashfs    /snap/thunderbird/1282
+loop20                    squashfs    /snap/snap-store/1447
+loop21                    squashfs    /snap/mesa-2404/1839
+loop22                    squashfs    /snap/snapd-desktop-integration/391
+loop23                    squashfs    /snap/core22/2955
+loop24                    squashfs    /snap/firefox/9113
+sda                                   
+├─sda1                                
+├─sda2                    ext4        /boot
+└─sda3                    LVM2_member 
+  └─ubuntu--vg-ubuntu--lv ext4        /
+sr0                                   

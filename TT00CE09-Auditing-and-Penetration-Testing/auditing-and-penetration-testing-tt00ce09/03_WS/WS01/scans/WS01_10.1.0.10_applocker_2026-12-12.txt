@@ -1,0 +1,8 @@
+﻿<AppLockerPolicy Version="1" />
+
+ Status StartType
+ ------ ---------
+Stopped    Manual
+
+
+

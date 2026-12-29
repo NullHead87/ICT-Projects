@@ -4,9 +4,9 @@ const app = express();
 const PORT = 3000;
 
 const users = [
-  { id: 1, name: "Leslie Parks", email: "sample@example.org" },
-  { id: 2, name: "Sherlock Holmes", email: "sample@example.org" },
-  { id: 3, name: "Michael Scott", email: "sample@example.org" }
+  { id: 1, name: "Leslie Parks", email: "leslie.parks@cityplanning.gov" },
+  { id: 2, name: "Sherlock Holmes", email: "sherlock@221b.co.uk" },
+  { id: 3, name: "Michael Scott", email: "worldsbestboss@dundermifflin.com" }
 ];
 
 // Middleware JSON-datan käsittelyyn

@@ -1,0 +1,48 @@
+﻿
+Host Name:                 DC01
+OS Name:                   Microsoft Windows Server 2019 Standard
+OS Version:                10.0.17763 N/A Build 17763
+OS Manufacturer:           Microsoft Corporation
+OS Configuration:          Primary Domain Controller
+OS Build Type:             Multiprocessor Free
+Registered Owner:          Windows User
+Registered Organization:   
+Product ID:                00429-70000-00000-AA894
+Original Install Date:     3.8.2022, 14.46.53
+System Boot Time:          2.9.2026, 10.31.28
+System Manufacturer:       VMware, Inc.
+System Model:              VMware7,1
+System Type:               x64-based PC
+Processor(s):              1 Processor(s) Installed.
+                           [01]: AMD64 Family 23 Model 49 Stepping 0 AuthenticAMD ~1996 Mhz
+BIOS Version:              VMware, Inc. VMW71.00V.24265429.B64.2409051419, 5.9.2024
+Windows Directory:         C:\Windows
+System Directory:          C:\Windows\system32
+Boot Device:               \Device\HarddiskVolume2
+System Locale:             fi;Finnish
+Input Locale:              fi;Finnish
+Time Zone:                 (UTC+02:00) Helsinki, Kyiv, Riga, Sofia, Tallinn, Vilnius
+Total Physical Memory:     4 095 MB
+Available Physical Memory: 1 940 MB
+Virtual Memory: Max Size:  4 799 MB
+Virtual Memory: Available: 2 598 MB
+Virtual Memory: In Use:    2 201 MB
+Page File Location(s):     C:\pagefile.sys
+Domain:                    ad.ttc60z.vle.fi
+Logon Server:              \\DC01
+Hotfix(s):                 7 Hotfix(s) Installed.
+                           [01]: KB4552924
+                           [02]: KB4462930
+                           [03]: KB4494174
+                           [04]: KB4512577
+                           [05]: KB4537759
+                           [06]: KB4549947
+                           [07]: KB4551853
+Network Card(s):           1 NIC(s) Installed.
+                           [01]: vmxnet3 Ethernet Adapter
+                                 Connection Name: Ethernet0
+                                 DHCP Enabled:    No
+                                 IP address(es)
+                                 [01]: 10.3.0.10
+                                 [02]: fe80::e1eb:ce58:a1a7:3ff2
+Hyper-V Requirements:      A hypervisor has been detected. Features required for Hyper-V will not be displayed.

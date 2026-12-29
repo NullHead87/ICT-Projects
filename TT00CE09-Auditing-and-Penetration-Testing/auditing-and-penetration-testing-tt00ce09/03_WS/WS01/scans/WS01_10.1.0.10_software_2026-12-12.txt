@@ -1,0 +1,45 @@
+﻿
+DisplayName                                                        DisplayVersion  Publisher                  InstallDate
+-----------                                                        --------------  ---------                  -----------
+7-Zip 22.00 (x64)                                                  22.00           Igor Pavlov                           
+Copilot                                                            159.0.4402.55   Microsoft Corporation      20261212   
+LibreOffice 7.3.4.2                                                7.3.4.2         The Document Foundation    20220713   
+Microsoft Edge                                                     159.0.4402.55   Microsoft Corporation      20261212   
+Microsoft Edge WebView2 Runtime                                    158.0.4370.61   Microsoft Corporation      20261205   
+Microsoft Update Health Tools                                      5.72.0.0        Microsoft Corporation      20260902   
+Microsoft Visual C++ 2015-2019 Redistributable (x64) - 14.28.29913 14.28.29913.0   Microsoft Corporation                 
+Microsoft Visual C++ 2015-2019 Redistributable (x86) - 14.28.29913 14.28.29913.0   Microsoft Corporation                 
+Microsoft Visual C++ 2019 X64 Additional Runtime - 14.28.29913     14.28.29913     Microsoft Corporation      20220519   
+Microsoft Visual C++ 2019 X64 Minimum Runtime - 14.28.29913        14.28.29913     Microsoft Corporation      20220519   
+Microsoft Visual C++ 2019 X86 Additional Runtime - 14.28.29913     14.28.29913     Microsoft Corporation      20220519   
+Microsoft Visual C++ 2019 X86 Minimum Runtime - 14.28.29913        14.28.29913     Microsoft Corporation      20220519   
+Microsoft Visual Studio Code                                       1.69.1          Microsoft Corporation      20220713   
+Microsoft Windows Application Compatibility Fix Database                                                                 
+Mozilla Firefox (x64 en-US)                                        127.0           Mozilla                               
+Mozilla Maintenance Service                                        102.0.1         Mozilla                               
+Notepad++ (32-bit x86)                                             8.4.3           Notepad++ Team                        
+PuTTY release 0.77 (64-bit)                                        0.77.0.0        Simon Tatham               20220713   
+Python 3.10.5 Core Interpreter (32-bit)                            3.10.5150.0     Python Software Foundation 20220713   
+Python 3.10.5 Core Interpreter (64-bit)                            3.10.5150.0     Python Software Foundation 20220713   
+Python 3.10.5 Development Libraries (32-bit)                       3.10.5150.0     Python Software Foundation 20220713   
+Python 3.10.5 Development Libraries (64-bit)                       3.10.5150.0     Python Software Foundation 20220713   
+Python 3.10.5 Documentation (32-bit)                               3.10.5150.0     Python Software Foundation 20220713   
+Python 3.10.5 Documentation (64-bit)                               3.10.5150.0     Python Software Foundation 20220713   
+Python 3.10.5 Executables (32-bit)                                 3.10.5150.0     Python Software Foundation 20220713   
+Python 3.10.5 Executables (64-bit)                                 3.10.5150.0     Python Software Foundation 20220713   
+Python 3.10.5 pip Bootstrap (32-bit)                               3.10.5150.0     Python Software Foundation 20220713   
+Python 3.10.5 pip Bootstrap (64-bit)                               3.10.5150.0     Python Software Foundation 20220713   
+Python 3.10.5 Standard Library (32-bit)                            3.10.5150.0     Python Software Foundation 20220713   
+Python 3.10.5 Standard Library (64-bit)                            3.10.5150.0     Python Software Foundation 20220713   
+Python 3.10.5 Tcl/Tk Support (32-bit)                              3.10.5150.0     Python Software Foundation 20220713   
+Python 3.10.5 Tcl/Tk Support (64-bit)                              3.10.5150.0     Python Software Foundation 20220713   
+Python 3.10.5 Test Suite (32-bit)                                  3.10.5150.0     Python Software Foundation 20220713   
+Python 3.10.5 Test Suite (64-bit)                                  3.10.5150.0     Python Software Foundation 20220713   
+Python 3.10.5 Utility Scripts (32-bit)                             3.10.5150.0     Python Software Foundation 20220713   
+Python 3.10.5 Utility Scripts (64-bit)                             3.10.5150.0     Python Software Foundation 20220713   
+Python Launcher                                                    3.10.7826.0     Python Software Foundation 20220713   
+VMware Tools                                                       11.3.5.18557794 VMware, Inc.               20220519   
+WinSCP 5.21.1                                                      5.21.1          Martin Prikryl             20220713   
+
+
+

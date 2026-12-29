@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.99 scan initiated Sat Nov  7 00:22:31 2026 as: /usr/lib/nmap/nmap -Pn -sV -sC -p 53,88,135,139,389,445,464,593,636,3268,3269,3389,9389,49666,49674,49675,49677,49687,49700 -oN DC01_10.3.0.10_nmap_2026-11-07.txt -oX DC01_10.3.0.10_nmap_2026-11-07.xml 10.3.0.10 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -Pn -sV -sC -p 53,88,135,139,389,445,464,593,636,3268,3269,3389,9389,49666,49674,49675,49677,49687,49700 -oN DC01_10.3.0.10_nmap_2026-11-07.txt -oX DC01_10.3.0.10_nmap_2026-11-07.xml 10.3.0.10" start="1794003751" startstr="Sat Nov  7 00:22:31 2026" version="7.99" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="19" services="53,88,135,139,389,445,464,593,636,3268-3269,3389,9389,49666,49674-49675,49677,49687,49700"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1794003752" endtime="1794003846"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="10.3.0.10" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="tcp" portid="53"><state state="open" reason="syn-ack" reason_ttl="127"/><service name="domain" product="Simple DNS Plus" ostype="Windows" method="probed" conf="10"><cpe>cpe:/a:jh_software:simple_dns_plus</cpe><cpe>cpe:/o:microsoft:windows</cpe></service></port>
+<port protocol="tcp" portid="88"><state state="open" reason="syn-ack" reason_ttl="127"/><service name="kerberos-sec" product="Microsoft Windows Kerberos" extrainfo="server time: 2026-11-06 22:21:53Z" ostype="Windows" method="probed" conf="10"><cpe>cpe:/a:microsoft:kerberos</cpe><cpe>cpe:/o:microsoft:windows</cpe></service></port>
+<port protocol="tcp" portid="135"><state state="open" reason="syn-ack" reason_ttl="127"/><service name="msrpc" product="Microsoft Windows RPC" ostype="Windows" method="probed" conf="10"><cpe>cpe:/o:microsoft:windows</cpe></service></port>
+<port protocol="tcp" portid="139"><state state="open" reason="syn-ack" reason_ttl="127"/><service name="netbios-ssn" product="Microsoft Windows netbios-ssn" ostype="Windows" method="probed" conf="10"><cpe>cpe:/o:microsoft:windows</cpe></service></port>
+<port protocol="tcp" portid="389"><state state="open" reason="syn-ack" reason_ttl="127"/><service name="ldap" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="445"><state state="open" reason="syn-ack" reason_ttl="127"/><service name="microsoft-ds" method="table" conf="3"/></port>
+<port protocol="tcp" portid="464"><state state="open" reason="syn-ack" reason_ttl="127"/><service name="kpasswd5" method="table" conf="3"/></port>
+<port protocol="tcp" portid="593"><state state="open" reason="syn-ack" reason_ttl="127"/><service name="ncacn_http" product="Microsoft Windows RPC over HTTP" version="1.0" ostype="Windows" method="probed" conf="10"><cpe>cpe:/o:microsoft:windows</cpe></service></port>
+<port protocol="tcp" portid="636"><state state="open" reason="syn-ack" reason_ttl="127"/><service name="tcpwrapped" method="probed" conf="8"/></port>
+<port protocol="tcp" portid="3268"><state state="open" reason="syn-ack" reason_ttl="127"/><service name="ldap" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="3269"><state state="open" reason="syn-ack" reason_ttl="127"/><service name="tcpwrapped" method="probed" conf="8"/></port>
+<port protocol="tcp" portid="3389"><state state="open" reason="syn-ack" reason_ttl="127"/><service name="ms-wbt-server" product="Microsoft Terminal Services" ostype="Windows" method="probed" conf="10"><cpe>cpe:/o:microsoft:windows</cpe></service><script id="rdp-ntlm-info" output="&#xa;  Target_Name: AD-TTC60Z&#xa;  NetBIOS_Domain_Name: AD-TTC60Z&#xa;  NetBIOS_Computer_Name: DC01&#xa;  DNS_Domain_Name: ad.ttc60z.vle.fi&#xa;  DNS_Computer_Name: DC01.ad.ttc60z.vle.fi&#xa;  DNS_Tree_Name: ad.ttc60z.vle.fi&#xa;  Product_Version: 10.0.17763&#xa;  System_Time: 2026-11-06T22:22:41+00:00"><elem key="Target_Name">AD-TTC60Z</elem>
+<elem key="NetBIOS_Domain_Name">AD-TTC60Z</elem>
+<elem key="NetBIOS_Computer_Name">DC01</elem>
+<elem key="DNS_Domain_Name">ad.ttc60z.vle.fi</elem>
+<elem key="DNS_Computer_Name">DC01.ad.ttc60z.vle.fi</elem>
+<elem key="DNS_Tree_Name">ad.ttc60z.vle.fi</elem>
+<elem key="Product_Version">10.0.17763</elem>
+<elem key="System_Time">2026-11-06T22:22:41+00:00</elem>
+</script><script id="ssl-cert" output="Subject: commonName=DC01.ad.ttc60z.vle.fi&#xa;Not valid before: 2026-09-01T07:31:39&#xa;Not valid after:  2027-03-03T07:31:39"><table key="subject">
+<elem key="commonName">DC01.ad.ttc60z.vle.fi</elem>
+</table>
+<table key="issuer">
+<elem key="commonName">DC01.ad.ttc60z.vle.fi</elem>
+</table>
+<table key="pubkey">
+<elem key="type">rsa</elem>
+<elem key="bits">2048</elem>
+<elem key="modulus">B126F464C3F215530E429CD82173F0E407BD3CE71895441B8865ED0246BEF08E08ABB91A61F0EFF4728761998395D186F9DB2A1590E46F53812F8E3ECA0775A9E94E49552D9BF93218B08ABEFE4F6D7DC6708B3CF2E6812EA2CE5683667FC503309384FDE2EA5BFD7B86FCFCD3279D94387CA3BA0474919AACDA5C1981F6CA610ECAFA3EC10E49284EBAAC39F223275A22E6F5F00246E111EC06B03156D349DA7E5904CB6F59C7F0BFDC0EC0E34D653BA17D425E071EB793C369E743C1982D66618A59245AE8F961FFA1FA45BC06124CA6ED288F239B86801F30138309B36417358D86A39BE9580074D959DFCB6BA5DAF732E99D7BBF23711AA59CD400271279</elem>
+<elem key="exponent">65537</elem>
+</table>
+<table key="extensions">
+<table>
+<elem key="name">X509v3 Extended Key Usage</elem>
+<elem key="value">TLS Web Server Authentication</elem>
+</table>
+<table>
+<elem key="name">X509v3 Key Usage</elem>
+<elem key="value">Key Encipherment, Data Encipherment</elem>
+</table>
+</table>
+<elem key="sig_algo">sha256WithRSAEncryption</elem>
+<table key="validity">
+<elem key="notBefore">2026-09-01T07:31:39</elem>
+<elem key="notAfter">2027-03-03T07:31:39</elem>
+</table>
+<elem key="md5">6085a8d3318417e9dedca0daaf690ede</elem>
+<elem key="sha1">e0289e3ce480b6a446d362a96d412f17f1557bef</elem>
+<elem key="sha256">88f24d9dafe8dc9e0806df64f7b083cc82151998058a70c9c87cbfbca354b1c2</elem>
+<elem key="pem">-&#45;&#45;&#45;&#45;BEGIN CERTIFICATE-&#45;&#45;&#45;&#45;&#xa;MIIC7jCCAdagAwIBAgIQWlrTugEpsZlI9EGr8zoo+zANBgkqhkiG9w0BAQsFADAg&#xa;MR4wHAYDVQQDExVEQzAxLmFkLnR0YzYwei52bGUuZmkwHhcNMjYwOTAxMDczMTM5&#xa;WhcNMjcwMzAzMDczMTM5WjAgMR4wHAYDVQQDExVEQzAxLmFkLnR0YzYwei52bGUu&#xa;ZmkwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCxJvRkw/IVUw5CnNgh&#xa;c/DkB7085xiVRBuIZe0CRr7wjgiruRph8O/0codhmYOV0Yb52yoVkORvU4Evjj7K&#xa;B3Wp6U5JVS2b+TIYsIq+/k9tfcZwizzy5oEuos5Wg2Z/xQMwk4T94upb/XuG/PzT&#xa;J52UOHyjugR0kZqs2lwZgfbKYQ7K+j7BDkkoTrqsOfIjJ1oi5vXwAkbhEewGsDFW&#xa;00naflkEy29Zx/C/3A7A401lO6F9Ql4HHreTw2nnQ8GYLWZhilkkWuj5Yf+h+kW8&#xa;BhJMpu0ojyObhoAfMBODCbNkFzWNhqOb6VgAdNlZ38trpdr3Mumde78jcRqlnNQA&#xa;JxJ5AgMBAAGjJDAiMBMGA1UdJQQMMAoGCCsGAQUFBwMBMAsGA1UdDwQEAwIEMDAN&#xa;BgkqhkiG9w0BAQsFAAOCAQEAp5T1lNVb8RtjNXWX7z9Akxvi1rZhlBDCHCs1a+Sq&#xa;rY3uKb/c6lQp9SS4NPREy1w9ig0XjcKMSnehlPBUr4oZWhy8u41LwepDjSEW+RM3&#xa;2wUjCEphy8sZIUBmKEALIx5X4wik5jEyIt7JSjlXzkQHZHjgRKQFITgAG+Aa5AFp&#xa;e+AbMKBj/E4qw+54amG6FF+LRiUuyazeJqHRpVNuI5tMuYOLt+yMBqktEWq1HA+6&#xa;64C8kf+Gz3zANyhx2c946qMhFEX4UAnYcdKs9QXwYD6okfQb62ow29Aa7b7k1D9T&#xa;nsWMKw+RpDK6/aXFoyHLJi1hm5XSa7LaLuY+n4UTnRxzGw==&#xa;-&#45;&#45;&#45;&#45;END CERTIFICATE-&#45;&#45;&#45;&#45;&#xa;</elem>
+</script><script id="ssl-date" output="2026-11-06T22:23:21+00:00; -45s from scanner time."><elem key="date">2026-11-06T22:23:21+00:00</elem>
+<elem key="delta">-45.0</elem>
+</script></port>
+<port protocol="tcp" portid="9389"><state state="open" reason="syn-ack" reason_ttl="127"/><service name="mc-nmf" product=".NET Message Framing" ostype="Windows" method="probed" conf="10"><cpe>cpe:/o:microsoft:windows</cpe></service></port>
+<port protocol="tcp" portid="49666"><state state="open" reason="syn-ack" reason_ttl="127"/><service name="msrpc" product="Microsoft Windows RPC" ostype="Windows" method="probed" conf="10"><cpe>cpe:/o:microsoft:windows</cpe></service></port>
+<port protocol="tcp" portid="49674"><state state="open" reason="syn-ack" reason_ttl="127"/><service name="ncacn_http" product="Microsoft Windows RPC over HTTP" version="1.0" ostype="Windows" method="probed" conf="10"><cpe>cpe:/o:microsoft:windows</cpe></service></port>
+<port protocol="tcp" portid="49675"><state state="open" reason="syn-ack" reason_ttl="127"/><service name="msrpc" product="Microsoft Windows RPC" ostype="Windows" method="probed" conf="10"><cpe>cpe:/o:microsoft:windows</cpe></service></port>
+<port protocol="tcp" portid="49677"><state state="open" reason="syn-ack" reason_ttl="127"/><service name="msrpc" product="Microsoft Windows RPC" ostype="Windows" method="probed" conf="10"><cpe>cpe:/o:microsoft:windows</cpe></service></port>
+<port protocol="tcp" portid="49687"><state state="open" reason="syn-ack" reason_ttl="127"/><service name="msrpc" product="Microsoft Windows RPC" ostype="Windows" method="probed" conf="10"><cpe>cpe:/o:microsoft:windows</cpe></service></port>
+<port protocol="tcp" portid="49700"><state state="open" reason="syn-ack" reason_ttl="127"/><service name="msrpc" product="Microsoft Windows RPC" ostype="Windows" method="probed" conf="10"><cpe>cpe:/o:microsoft:windows</cpe></service></port>
+</ports>
+<hostscript><script id="clock-skew" output="mean: -45s, deviation: 0s, median: -45s"><elem key="stddev">0</elem>
+<elem key="median">-45</elem>
+<elem key="count">3</elem>
+<elem key="mean">-45</elem>
+</script><script id="smb2-security-mode" output="&#xa;  3.1.1: &#xa;    Message signing enabled and required"><table key="3.1.1">
+<elem>Message signing enabled and required</elem>
+</table>
+</script><script id="smb2-time" output="&#xa;  date: 2026-11-06T22:22:46&#xa;  start_date: N/A"><elem key="date">2026-11-06T22:22:46</elem>
+<elem key="start_date">N/A</elem>
+</script></hostscript><times srtt="900" rttvar="490" to="100000"/>
+</host>
+<runstats><finished time="1794003846" timestr="Sat Nov  7 00:24:06 2026" summary="Nmap done at Sat Nov  7 00:24:06 2026; 1 IP address (1 host up) scanned in 94.98 seconds" elapsed="94.98" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

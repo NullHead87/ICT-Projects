@@ -1,0 +1,12 @@
+# Nmap 7.99 scan initiated Mon Nov  9 19:01:24 2026 as: /usr/lib/nmap/nmap -sS -f --data-length 16 --max-rate 20 -p 22,80,443,8080 -oA fw_audit_20261109_185544/05_frag_gw 10.2.0.1
+Nmap scan report for OPNsense.internal (10.2.0.1)
+Host is up (0.00038s latency).
+
+PORT     STATE    SERVICE
+22/tcp   filtered ssh
+80/tcp   open     http
+443/tcp  open     https
+8080/tcp filtered http-proxy
+MAC Address: 00:50:56:88:7C:14 (VMware)
+
+# Nmap done at Mon Nov  9 19:01:25 2026 -- 1 IP address (1 host up) scanned in 1.48 seconds

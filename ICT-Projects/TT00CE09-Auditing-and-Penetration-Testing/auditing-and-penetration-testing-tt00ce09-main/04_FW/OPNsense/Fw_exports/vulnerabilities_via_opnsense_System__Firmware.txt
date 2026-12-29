@@ -1,0 +1,355 @@
+***GOT REQUEST TO AUDIT SECURITY***
+Currently running OPNsense 25.7.11_2 (amd64) at Mon Nov  9 17:45:46 UTC 2026
+Fetching vuln.xml.xz: ......... done
+unbound-1.24.2 is vulnerable:
+  Unbound -- Multiple vulnerabilities
+  CVE: CVE-2026-35501
+  CVE: CVE-2026-109125
+  CVE: CVE-2026-96405
+  CVE: CVE-2026-50106
+  CVE: CVE-2026-97206
+  WWW: https://vuxml.FreeBSD.org/freebsd/0be28489-cd2f-11f1-8135-8447094a420f.html
+
+  Unbound -- multiple vulnerabilities
+  CVE: CVE-2026-77860
+  CVE: CVE-2026-85501
+  CVE: CVE-2026-82720
+  CVE: CVE-2026-80225
+  CVE: CVE-2026-78227
+  CVE: CVE-2026-77955
+  CVE: CVE-2026-82717
+  CVE: CVE-2026-81634
+  CVE: CVE-2026-81642
+  WWW: https://vuxml.FreeBSD.org/freebsd/3f4d285d-b1f6-11f1-8f5e-3c7c3fba4204.html
+
+  Unbound -- Multiple vulnerabilities
+  CVE: CVE-2026-44608
+  CVE: CVE-2026-44390
+  CVE: CVE-2026-42960
+  CVE: CVE-2026-42959
+  CVE: CVE-2026-42944
+  CVE: CVE-2026-42923
+  CVE: CVE-2026-42534
+  CVE: CVE-2026-41292
+  CVE: CVE-2026-40622
+  CVE: CVE-2026-33278
+  CVE: CVE-2026-32792
+  WWW: https://vuxml.FreeBSD.org/freebsd/72e5b334-6365-11f1-8c57-000af7b98cf6.html
+
+  unbound -- multiple vulnerabilities
+  CVE: CVE-2026-56444
+  CVE: CVE-2026-56416
+  CVE: CVE-2026-55991
+  CVE: CVE-2026-55990
+  CVE: CVE-2026-55973
+  CVE: CVE-2026-55717
+  CVE: CVE-2026-55708
+  CVE: CVE-2026-54478
+  CVE: CVE-2026-52863
+  CVE: CVE-2026-50252
+  CVE: CVE-2026-50251
+  CVE: CVE-2026-50248
+  CVE: CVE-2026-50243
+  CVE: CVE-2026-50046
+  CVE: CVE-2026-50045
+  CVE: CVE-2026-46582
+  CVE: CVE-2026-44690
+  CVE: CVE-2026-44687
+  CVE: CVE-2026-44621
+  CVE: CVE-2026-42955
+  CVE: CVE-2026-41637
+  CVE: CVE-2026-40691
+  CVE: CVE-2026-32665
+  CVE: CVE-2026-14586
+  WWW: https://vuxml.FreeBSD.org/freebsd/f63b4b88-6901-4c12-b13d-5a821e25e9bf.html
+
+openssl-3.0.18,1 is vulnerable:
+  OpenSSL -- Multiple vulnerabilities
+  CVE: CVE-2026-84784
+  CVE: CVE-2026-77696
+  CVE: CVE-2026-75806
+  CVE: CVE-2026-75805
+  CVE: CVE-2026-75804
+  CVE: CVE-2026-72897
+  CVE: CVE-2026-54875
+  CVE: CVE-2026-54873
+  CVE: CVE-2026-54872
+  CVE: CVE-2026-42772
+  CVE: CVE-2026-35191
+  CVE: CVE-2026-35189
+  CVE: CVE-2026-84783
+  CVE: CVE-2026-84782
+  WWW: https://vuxml.FreeBSD.org/freebsd/0d183075-bcb5-11f1-b09d-8447094a420f.html
+
+  OpenSSL -- Multiple vulnerabilities
+  CVE: CVE-2026-75803
+  CVE: CVE-2026-63075
+  CVE: CVE-2026-63074
+  CVE: CVE-2026-63073
+  CVE: CVE-2026-54874
+  CVE: CVE-2026-14457
+  CVE: CVE-2026-63076
+  CVE: CVE-2026-63072
+  WWW: https://vuxml.FreeBSD.org/freebsd/9008d14d-a0af-11f1-8144-8447094a420f.html
+
+  OpenSSL -- Multiple vulnerabilities
+  CVE: CVE-2026-22796
+  CVE: CVE-2026-22795
+  CVE: CVE-2025-69421
+  CVE: CVE-2025-69420
+  CVE: CVE-2025-69419
+  CVE: CVE-2025-69418
+  CVE: CVE-2025-68160
+  CVE: CVE-2025-66199
+  CVE: CVE-2025-15469
+  CVE: CVE-2025-15468
+  CVE: CVE-2025-15467
+  CVE: CVE-2025-11187
+  WWW: https://vuxml.FreeBSD.org/freebsd/4b824428-fb93-11f0-b194-8447094a420f.html
+
+  OpenSSL -- Multiple vulnerabilities
+  CVE: CVE-2026-45446
+  CVE: CVE-2026-42771
+  CVE: CVE-2026-42770
+  CVE: CVE-2026-42769
+  CVE: CVE-2026-42768
+  CVE: CVE-2026-42767
+  CVE: CVE-2026-42766
+  CVE: CVE-2026-42765
+  CVE: CVE-2026-34181
+  CVE: CVE-2026-34180
+  CVE: CVE-2026-9076
+  CVE: CVE-2026-7383
+  CVE: CVE-2026-45445
+  CVE: CVE-2026-42764
+  CVE: CVE-2026-35188
+  CVE: CVE-2026-34183
+  CVE: CVE-2026-34182
+  CVE: CVE-2026-45447
+  WWW: https://vuxml.FreeBSD.org/freebsd/259b562f-64ab-11f1-8607-8447094a420f.html
+
+  OpenSSL -- Multiple vulnerabilities
+  CVE: CVE-2026-31789
+  CVE: CVE-2026-28390
+  CVE: CVE-2026-28389
+  CVE: CVE-2026-28388
+  CVE: CVE-2026-28387
+  CVE: CVE-2026-28386
+  CVE: CVE-2026-2637
+  CVE: CVE-2026-31790
+  WWW: https://vuxml.FreeBSD.org/freebsd/c7a52cee-32ab-11f1-9839-8447094a420f.html
+
+ldns-1.8.4 is vulnerable:
+  ldns -- CWE-346 Origin Validation Error
+  CVE: CVE-2026-10846
+  WWW: https://vuxml.FreeBSD.org/freebsd/71a85f96-6f18-11f1-8569-3c7c3fba4204.html
+
+openvpn-2.6.17 is vulnerable:
+  openvpn -- multiple vulnerabilities
+  CVE: CVE-2026-13698
+  CVE: CVE-2026-13122
+  CVE: CVE-2026-13117
+  CVE: CVE-2026-12996
+  CVE: CVE-2026-12932
+  CVE: CVE-2026-11771
+  WWW: https://vuxml.FreeBSD.org/freebsd/ffa897a0-756f-11f1-b291-a74de6bb0320.html
+
+  OpenVPN: denial of service
+  CVE: CVE-2026-84732
+  WWW: https://vuxml.FreeBSD.org/freebsd/25012057-a886-11f1-a836-b42e991fc52e.html
+
+  OpenVPN -- server DOS and data leak in TLS handshake vulnerabilities
+  CVE: CVE-2026-40215
+  CVE: CVE-2026-35058
+  WWW: https://vuxml.FreeBSD.org/freebsd/549313db-3e93-11f1-8d38-7fbbe0285610.html
+
+libnghttp2-1.68.0 is vulnerable:
+  nghttp2 -- CWE-617: Reachable Assertion
+  CVE: CVE-2026-27135
+  WWW: https://vuxml.FreeBSD.org/freebsd/c08273b5-30e5-11f1-b9f2-b42e991fc52e.html
+
+dnsmasq-2.91_1,1 is vulnerable:
+  dnsmasq -- multiple vulnerabilities
+  CVE: CVE-2026-5172
+  CVE: CVE-2026-4893
+  CVE: CVE-2026-4892
+  CVE: CVE-2026-4891
+  CVE: CVE-2026-4890
+  CVE: CVE-2026-2291
+  WWW: https://vuxml.FreeBSD.org/freebsd/eeb4d69a-4d74-11f1-9a9c-994b98c88011.html
+
+ca_root_nss-3.117_2 is vulnerable:
+  ca_root_nss -- trusted root certificate from compromised CA eMudhra
+  WWW: https://vuxml.FreeBSD.org/freebsd/b755b277-cf12-11f1-bae2-3497f65b111b.html
+
+python311-3.11.14 is vulnerable:
+  Python -- HTTP proxy CONNECT tunnel does not sanitize CR/LF
+  CVE: CVE-2026-1502
+  WWW: https://vuxml.FreeBSD.org/freebsd/30bda1c3-369b-11f1-b51c-6dd25bec137b.html
+
+  Python -- use-after-free vulnerability in decompressors under memory pressure
+  CVE: CVE-2026-6100
+  WWW: https://vuxml.FreeBSD.org/freebsd/b8e9f33c-375d-11f1-a119-e36228bfe7d4.html
+
+  Python -- The webbrowser.open() API allows leading dashes
+  CVE: CVE-2026-4519
+  WWW: https://vuxml.FreeBSD.org/freebsd/9fdad262-2e0f-11f1-88c7-00a098b42aeb.html
+
+  Python -- poplib module, when passed a user-controlled command, can have additional commands injected using newlines
+  CVE: CVE-2025-15367
+  WWW: https://vuxml.FreeBSD.org/freebsd/6d3488ae-2e0f-11f1-88c7-00a098b42aeb.html
+
+  Python -- imaplib module, when passed a user-controlled command, can have additional commands injected using newlines
+  CVE: CVE-2025-15366
+  WWW: https://vuxml.FreeBSD.org/freebsd/0be929a5-2e0f-11f1-88c7-00a098b42aeb.html
+
+  python -- more webbrowser.open() command injection vulnerabilities
+  CVE: CVE-2026-4786
+  WWW: https://vuxml.FreeBSD.org/freebsd/cf75f572-378a-11f1-a119-e36228bfe7d4.html
+
+  python -- several vulnerabilities
+  CVE: CVE-2025-13836
+  CVE: CVE-2025-12084
+  WWW: https://vuxml.FreeBSD.org/freebsd/613d0f9e-d477-11f0-9e85-03ddfea11990.html
+
+  python -- several security vulnerabilities
+  CVE: CVE-2026-0865
+  CVE: CVE-2026-1299
+  WWW: https://vuxml.FreeBSD.org/freebsd/bfe9adc8-0224-11f1-8790-c5fb948922ad.html
+
+  Python -- configparser vulnerable to excessive CPU use
+  WWW: https://vuxml.FreeBSD.org/freebsd/5ec4dcf6-3588-11f1-b51c-6dd25bec137b.html
+
+kea-3.0.2 is vulnerable:
+  ISC KEA -- Stack overflow in Kea daemons
+  CVE: CVE-2026-3608
+  WWW: https://vuxml.FreeBSD.org/freebsd/38d8dd83-285c-11f1-9f7b-001b217e4ee5.html
+
+brotli-1.2.0,1 is vulnerable:
+  brotli -- out-of-bounds write permits remote code execution
+  CVE: CVE-2026-111497
+  WWW: https://vuxml.FreeBSD.org/freebsd/f1e61d76-cdb6-11f1-b15e-589cfc104230.html
+
+curl-8.17.0 is vulnerable:
+  curl -- Multiple vulnerabilties
+  CVE: CVE-2026-1965
+  CVE: CVE-2026-3783
+  CVE: CVE-2026-3784
+  CVE: CVE-2026-3805
+  WWW: https://vuxml.FreeBSD.org/freebsd/1933737d-1d46-11f1-81da-8447094a420f.html
+
+  curl -- Multiple vulnerabilities
+  CVE: CVE-2025-13034
+  CVE: CVE-2025-14017
+  CVE: CVE-2025-14524
+  CVE: CVE-2025-14819
+  CVE: CVE-2025-15079
+  CVE: CVE-2025-15224
+  WWW: https://vuxml.FreeBSD.org/freebsd/086d53fa-1d47-11f1-81da-8447094a420f.html
+
+  Curl -- Multiple vulnerabilities
+  CVE: CVE-2026-87866
+  CVE: CVE-2026-87865
+  CVE: CVE-2026-87863
+  CVE: CVE-2026-87862
+  CVE: CVE-2026-87861
+  CVE: CVE-2026-86415
+  CVE: CVE-2026-86414
+  CVE: CVE-2026-86413
+  CVE: CVE-2026-86412
+  CVE: CVE-2026-86410
+  CVE: CVE-2026-92392
+  CVE: CVE-2026-92391
+  CVE: CVE-2026-92390
+  CVE: CVE-2026-92389
+  CVE: CVE-2026-92388
+  CVE: CVE-2026-92387
+  CVE: CVE-2026-92386
+  CVE: CVE-2026-94265
+  CVE: CVE-2026-94266
+  CVE: CVE-2026-107928
+  CVE: CVE-2026-107929
+  WWW: https://vuxml.FreeBSD.org/freebsd/14dab969-c797-11f1-a6ea-8447094a420f.html
+
+php83-8.3.28 is vulnerable:
+  PHP -- Multiple vulnerabilities
+  CVE: CVE-2026-109619
+  CVE: CVE-2026-109618
+  WWW: https://vuxml.FreeBSD.org/freebsd/d8e16d08-cd2f-11f1-8135-8447094a420f.html
+
+openssh-portable-10.2.p1_1,1 is vulnerable:
+  OpenSSH -- Multiple vulnerabilities
+  WWW: https://vuxml.FreeBSD.org/freebsd/26fd839c-c338-11f1-a6ea-8447094a420f.html
+
+  OpenSSH -- Multiple vulnerbilities
+  WWW: https://vuxml.FreeBSD.org/freebsd/20655058-9565-11f1-8144-8447094a420f.html
+
+sqlite3-3.50.4_2,1 is vulnerable:
+  sqlite3 -- multiple vulnerabilities
+  CVE: CVE-2026-119591
+  CVE: CVE-2026-119379
+  CVE: CVE-2026-119378
+  CVE: CVE-2026-119377
+  CVE: CVE-2026-119376
+  CVE: CVE-2026-119375
+  CVE: CVE-2026-119374
+  CVE: CVE-2026-119373
+  CVE: CVE-2026-119372
+  CVE: CVE-2026-119371
+  WWW: https://vuxml.FreeBSD.org/freebsd/84cd82e1-d49f-11f1-bae2-3497f65b111b.html
+
+strongswan-6.0.3_1 is vulnerable:
+  strongSwan -- multiple vulnerabilities
+  CVE: CVE-2026-78135
+  CVE: CVE-2026-78134
+  CVE: CVE-2026-78133
+  CVE: CVE-2026-78132
+  CVE: CVE-2026-78131
+  CVE: CVE-2026-78130
+  CVE: CVE-2026-78129
+  CVE: CVE-2026-78127
+  CVE: CVE-2026-78126
+  CVE: CVE-2026-78124
+  CVE: CVE-2026-78123
+  WWW: https://vuxml.FreeBSD.org/freebsd/e627950e-ad4f-11f1-8656-000af7b98cf6.html
+
+  strongSwan -- Double-free when destroying certain cloned identities that can lead to remote code execution
+  CVE: CVE-2026-47895
+  WWW: https://vuxml.FreeBSD.org/freebsd/a207a367-6359-11f1-8c57-000af7b98cf6.html
+
+expat-2.7.3 is vulnerable:
+  expat -- multiple vulnerabilities
+  CVE: CVE-2026-25210
+  CVE: CVE-2026-24515
+  WWW: https://vuxml.FreeBSD.org/freebsd/027c6c07-065b-11f1-baae-589cfc023192.html
+
+  libexpat -- Improper Handling of Unicode Encoding
+  CVE: CVE-2026-93990
+  WWW: https://vuxml.FreeBSD.org/freebsd/7fed71c4-be3a-11f1-ab8d-00a0980083d7.html
+
+  (lib)expat -- Insufficient entropy
+  CVE: CVE-2026-41080
+  WWW: https://vuxml.FreeBSD.org/freebsd/88440f1d-4168-11f1-95f7-00a098b42aeb.html
+
+  Multiple vulnerability found in Expat
+  CVE: CVE-2026-56412
+  CVE: CVE-2026-56411
+  CVE: CVE-2026-56410
+  CVE: CVE-2026-56409
+  CVE: CVE-2026-56408
+  CVE: CVE-2026-56407
+  CVE: CVE-2026-56406
+  CVE: CVE-2026-56405
+  CVE: CVE-2026-56404
+  CVE: CVE-2026-56403
+  CVE: CVE-2026-56132
+  CVE: CVE-2026-56131
+  CVE: CVE-2026-50219
+  WWW: https://vuxml.FreeBSD.org/freebsd/d06b1fa2-731f-11f1-a0d2-589cfc10a551.html
+
+  Vulnerability found in Expat
+  CVE: CVE-2026-45186
+  WWW: https://vuxml.FreeBSD.org/freebsd/bacc1417-4d82-11f1-87f3-18dbf25a98c6.html
+
+41 problem(s) in 16 package(s) found.
+***DONE***

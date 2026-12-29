@@ -1,0 +1,14 @@
+extends layout
+
+block content
+  h1 Sign In
+  p You must be logged in to view this page.
+  form(action="/login" method="POST")
+    div
+      label(for="username") Username
+      input(type="text" name="username" required)
+    div
+      label(for="password") Password
+      input(type="password" name="password" required)
+    div
+      button(type="submit") Sign in

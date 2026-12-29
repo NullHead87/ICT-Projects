@@ -4,9 +4,9 @@ const app = express();
 const PORT = 3000;
 
 const users = [
-  { id: 1, name: "Leslie Parks", email: "sample@example.org" },
-  { id: 2, name: "Sherlock Holmes", email: "sample@example.org" },
-  { id: 3, name: "Michael Scott", email: "sample@example.org" }
+  { id: 1, name: "Leslie Parks", email: "leslie.parks@cityplanning.gov" },
+  { id: 2, name: "Sherlock Holmes", email: "sherlock@221b.co.uk" },
+  { id: 3, name: "Michael Scott", email: "worldsbestboss@dundermifflin.com" }
 ];
 
 app.get("/", (req, res) => {
@@ -44,7 +44,7 @@ app.get("/contact", (req, res) => {
   res.send(`
     <h1>Contact</h1>
     <p>Name: Kari Jänkälä</p>
-    <p>Email: sample@example.org</p>
+    <p>Email: kari@example.com</p>
   `);
 });
 

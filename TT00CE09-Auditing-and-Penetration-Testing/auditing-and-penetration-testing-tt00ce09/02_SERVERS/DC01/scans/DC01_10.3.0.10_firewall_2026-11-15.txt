@@ -1,0 +1,25 @@
+﻿
+
+Name                  : Domain
+Enabled               : True
+DefaultInboundAction  : Block
+DefaultOutboundAction : Allow
+LogBlocked            : False
+LogFileName           : %systemroot%\system32\LogFiles\Firewall\pfirewall.log
+
+Name                  : Private
+Enabled               : True
+DefaultInboundAction  : Block
+DefaultOutboundAction : Allow
+LogBlocked            : False
+LogFileName           : %systemroot%\system32\LogFiles\Firewall\pfirewall.log
+
+Name                  : Public
+Enabled               : True
+DefaultInboundAction  : Block
+DefaultOutboundAction : Allow
+LogBlocked            : False
+LogFileName           : %systemroot%\system32\LogFiles\Firewall\pfirewall.log
+
+
+

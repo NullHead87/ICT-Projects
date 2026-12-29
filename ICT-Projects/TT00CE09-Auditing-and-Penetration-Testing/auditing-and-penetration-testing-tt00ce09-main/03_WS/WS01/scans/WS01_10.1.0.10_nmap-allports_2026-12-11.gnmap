@@ -1,0 +1,4 @@
+# Nmap 7.99 scan initiated Fri Dec 11 20:44:09 2026 as: /usr/lib/nmap/nmap -Pn -p- -T4 --reason -oA WS01_10.1.0.10_nmap-allports_2026-12-10 10.1.0.10
+Host: 10.1.0.10 ()	Status: Up
+Host: 10.1.0.10 ()	Ports: 135/open/tcp//msrpc///, 3389/open/tcp//ms-wbt-server///, 5040/open/tcp/////, 7680/open/tcp//pando-pub///	Ignored State: filtered (65531)
+# Nmap done at Fri Dec 11 20:45:37 2026 -- 1 IP address (1 host up) scanned in 88.05 seconds

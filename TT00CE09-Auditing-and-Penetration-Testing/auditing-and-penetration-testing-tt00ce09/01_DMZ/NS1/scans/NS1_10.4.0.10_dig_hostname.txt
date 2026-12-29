@@ -1,0 +1,26 @@
+$ dig @10.4.0.10 hostname.bind chaos txt
+
+; <<>> DiG 9.20.22-1-Debian <<>> @10.4.0.10 hostname.bind chaos txt
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 50703
+;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 1, ADDITIONAL: 1
+;; WARNING: recursion requested but not available
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 25f783d3e4993ebfe439cd0b6af34e5993906a7307058c86 (good)
+;; QUESTION SECTION:
+;hostname.bind.                 CH      TXT
+
+;; ANSWER SECTION:
+hostname.bind.          0       CH      TXT     "ns1.group1.kyberaudit.vle.fi"
+
+;; AUTHORITY SECTION:
+hostname.bind.          0       CH      NS      hostname.bind.
+
+;; Query time: 8 msec
+;; SERVER: 10.4.0.10#53(10.4.0.10) (UDP)
+;; WHEN: Tue Nov 10 19:03:21 EET 2026
+;; MSG SIZE  rcvd: 125

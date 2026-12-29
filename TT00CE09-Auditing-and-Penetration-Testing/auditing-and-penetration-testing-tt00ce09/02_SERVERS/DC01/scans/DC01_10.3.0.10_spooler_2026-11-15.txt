@@ -1,0 +1,8 @@
+﻿
+
+Name      : Spooler
+Status    : Running
+StartType : Automatic
+
+
+

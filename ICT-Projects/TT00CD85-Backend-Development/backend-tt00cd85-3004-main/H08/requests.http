@@ -1,0 +1,222 @@
+### GET ALL ALBUMS
+GET http://localhost:3000/albums
+
+### GET ALBUM BY ID
+GET http://localhost:3000/albums/69e5da9ec1ffd2abceacb588
+
+### GET BY GENRE (H04T04)
+GET http://localhost:3000/albums/genre/Rock
+
+### H05T01
+
+### GET all albums
+GET http://localhost:3000/albums
+
+### SORT BY ARTIST ASC
+GET http://localhost:3000/albums?sort=artist
+
+### SORT BY YEAR ASC
+GET http://localhost:3000/albums?sort=year
+
+### SORT BY YEAR DESC
+GET http://localhost:3000/albums?sort=-year
+
+### SORT BY GENRE
+GET http://localhost:3000/albums?sort=genre
+
+### H05T02
+
+### FILTER BY YEAR 2000
+GET http://localhost:3000/albums?year=2000
+
+### FILTER BY YEAR + SORT
+GET http://localhost:3000/albums?year=2000&sort=artist
+
+### HO5T03
+
+### GET ONLY ARTIST + TITLE
+GET http://localhost:3000/albums?fields=artist,title
+
+### FILTER + FIELDS
+GET http://localhost:3000/albums?year=2000&fields=artist,title
+
+### SORT + FIELDS
+GET http://localhost:3000/albums?sort=year&fields=title,year
+
+### ALL COMBINED
+GET http://localhost:3000/albums?year=2000&sort=artist&fields=artist,title
+
+### H05T04
+
+### SEARCH BY ARTIST OR TITLE
+GET http://localhost:3000/albums?search=link
+
+### SEARCH partial match
+GET http://localhost:3000/albums?search=tot
+
+### SEARCH + FIELDS
+GET http://localhost:3000/albums?search=link&fields=artist,title,year
+### SEARCH + YEAR FILTER
+
+GET http://localhost:3000/albums?search=link&year=2000
+
+### H05T05
+
+### YEAR RANGE 1980–2000
+GET http://localhost:3000/albums?startYear=1980&endYear=2000
+
+### RANGE + SEARCH
+GET http://localhost:3000/albums?startYear=1980&endYear=2000&search=met
+
+### H05T06
+
+### PAGE 1 LIMIT 2
+GET http://localhost:3000/albums?page=1&limit=2
+
+### PAGE 2 LIMIT 2
+GET http://localhost:3000/albums?page=2&limit=2
+
+### PAGE 3 LIMIT 2
+GET http://localhost:3000/albums?page=3&limit=2
+
+### PAGINATION + YEAR RANGE
+GET http://localhost:3000/albums?page=1&limit=2&startYear=1980&endYear=2005
+
+### PAGINATION + SEARCH
+GET http://localhost:3000/albums?page=1&limit=2&search=link
+
+### POST VALID ALBUM (OK)
+POST http://localhost:3000/albums
+Content-Type: application/json
+
+{
+  "artist": "Metallica",
+  "title": "Master of Puppets",
+  "trackCount": 8,
+  "year": 1986,
+  "genre": "Metal"
+}
+
+### POST VALID ALBUM 2 (OK)
+POST http://localhost:3000/albums
+Content-Type: application/json
+
+{
+  "artist": "Linkin Park",
+  "title": "Meteora",
+  "trackCount": 13,
+  "year": 2003,
+  "genre": "Rock"
+}
+
+### POST INVALID ARTIST (too short)
+POST http://localhost:3000/albums
+Content-Type: application/json
+
+{
+  "artist": "LP",
+  "title": "Test Album",
+  "trackCount": 10,
+  "year": 2000,
+  "genre": "Rock"
+}
+
+### POST INVALID TITLE (too short)
+POST http://localhost:3000/albums
+Content-Type: application/json
+
+{
+  "artist": "Linkin Park",
+  "title": "AB",
+  "trackCount": 10,
+  "year": 2000,
+  "genre": "Rock"
+}
+
+### POST INVALID TRACKCOUNT (0)
+POST http://localhost:3000/albums
+Content-Type: application/json
+
+{
+  "artist": "Linkin Park",
+  "title": "Test Album",
+  "trackCount": 0,
+  "year": 2000,
+  "genre": "Rock"
+}
+
+### POST INVALID TRACKCOUNT (>100)
+POST http://localhost:3000/albums
+Content-Type: application/json
+
+{
+  "artist": "Linkin Park",
+  "title": "Test Album",
+  "trackCount": 150,
+  "year": 2000,
+  "genre": "Rock"
+}
+
+### POST INVALID YEAR (future) – H04T03
+POST http://localhost:3000/albums
+Content-Type: application/json
+
+{
+  "artist": "Linkin Park",
+  "title": "Future Album",
+  "trackCount": 10,
+  "year": 2100,
+  "genre": "Rock"
+}
+
+### POST INVALID YEAR (too old)
+POST http://localhost:3000/albums
+Content-Type: application/json
+
+{
+  "artist": "Linkin Park",
+  "title": "Very Old",
+  "trackCount": 10,
+  "year": 1800,
+  "genre": "Rock"
+}
+
+### POST INVALID GENRE
+POST http://localhost:3000/albums
+Content-Type: application/json
+
+{
+  "artist": "Linkin Park",
+  "title": "Test Album",
+  "trackCount": 10,
+  "year": 2000,
+  "genre": "UnknownGenre"
+}
+
+### POST DUPLICATE (H04T05)
+POST http://localhost:3000/albums
+Content-Type: application/json
+
+{
+  "artist": "Linkin Park",
+  "title": "Hybrid Theory",
+  "trackCount": 12,
+  "year": 2000,
+  "genre": "Rock"
+}
+
+
+### UPDATE ALBUM (PUT)
+PUT http://localhost:3000/albums/id
+Content-Type: application/json
+
+{
+  "artist": "Linkin Park",
+  "title": "Hybrid Theory Updated",
+  "trackCount": 12,
+  "year": 2000,
+  "genre": "Rock"
+}
+
+### DELETE ALBUM
+DELETE http://localhost:3000/albums/69e5dae21db220049fe1825b

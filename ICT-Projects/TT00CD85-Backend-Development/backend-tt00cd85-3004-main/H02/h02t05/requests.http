@@ -1,0 +1,43 @@
+### GET all albums
+GET http://localhost:3000/albums
+
+###
+
+### GET album by ID
+GET http://localhost:3000/albums/1
+
+###
+
+### POST new album
+POST http://localhost:3000/albums
+Content-Type: application/json
+
+{
+  "title": "Meteora",
+  "artist": "Linkin Park",
+  "year": 2003,
+  "genre": "Nu Metal"
+}
+
+###
+
+### PUT update album
+PUT http://localhost:3000/albums/1
+Content-Type: application/json
+
+{
+  "title": "Hybrid Theory",
+  "artist": "Linkin Park",
+  "year": 2000,
+  "genre": "Alternative Rock"
+}
+
+###
+
+### DELETE without debug
+DELETE http://localhost:3000/albums/2
+
+###
+
+### DELETE with debug
+DELETE http://localhost:3000/albums/2?debug=true

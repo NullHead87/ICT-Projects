@@ -1,0 +1,16 @@
+﻿
+
+UseWUServer  : 0
+PSPath       : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU
+PSParentPath : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate
+PSChildName  : AU
+PSDrive      : HKLM
+PSProvider   : Microsoft.PowerShell.Core\Registry
+
+Last WU install:
+LastSearchSuccessDate       : 12/12/2026 11:11:23 AM
+LastInstallationSuccessDate : 12/12/2026 11:11:48 AM
+
+
+
+

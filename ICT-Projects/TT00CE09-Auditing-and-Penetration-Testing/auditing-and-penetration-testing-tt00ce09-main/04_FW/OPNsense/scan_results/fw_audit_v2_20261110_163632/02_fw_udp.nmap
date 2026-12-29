@@ -1,0 +1,10 @@
+# Nmap 7.99 scan initiated Tue Nov 10 16:38:09 2026 as: /usr/lib/nmap/nmap -sU --top-ports 200 --reason -oA fw_audit_v2_20261110_163632/02_fw_udp 10.2.0.1
+Nmap scan report for OPNsense.internal (10.2.0.1)
+Host is up, received arp-response (0.00024s latency).
+Not shown: 198 open|filtered udp ports (no-response)
+PORT    STATE SERVICE REASON
+53/udp  open  domain  udp-response ttl 64
+123/udp open  ntp     udp-response ttl 64
+MAC Address: 00:50:56:88:7C:14 (VMware)
+
+# Nmap done at Tue Nov 10 16:38:13 2026 -- 1 IP address (1 host up) scanned in 3.22 seconds

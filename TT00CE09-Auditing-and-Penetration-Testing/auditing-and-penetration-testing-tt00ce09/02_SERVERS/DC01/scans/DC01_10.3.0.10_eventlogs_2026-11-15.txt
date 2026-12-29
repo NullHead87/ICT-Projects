@@ -1,0 +1,9 @@
+﻿
+LogName           IsEnabled  LogMode MaximumSizeInBytes RecordCount
+-------           ---------  ------- ------------------ -----------
+Security               True Circular          134217728      191677
+System                 True Circular           20971520       14040
+Directory Service      True Circular            1052672        1140
+DNS Server             True Circular          104857600         139
+
+

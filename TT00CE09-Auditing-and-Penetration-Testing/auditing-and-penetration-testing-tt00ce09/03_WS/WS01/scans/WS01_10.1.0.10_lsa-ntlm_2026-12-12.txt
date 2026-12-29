@@ -1,0 +1,16 @@
+﻿
+
+LmCompatibilityLevel : 
+NoLmHash             : 1
+RunAsPPL             : 2
+restrictanonymous    : 0
+restrictanonymoussam : 1
+LsaCfgFlags          : 
+
+SecurityServicesConfigured        : {0}
+SecurityServicesRunning           : {1}
+VirtualizationBasedSecurityStatus : 2
+
+
+
+

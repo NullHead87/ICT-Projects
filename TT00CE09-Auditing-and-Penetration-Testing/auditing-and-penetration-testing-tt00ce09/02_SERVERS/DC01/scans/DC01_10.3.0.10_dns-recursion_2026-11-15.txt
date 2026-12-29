@@ -1,0 +1,10 @@
+﻿
+
+Enable               : True
+AdditionalTimeout(s) : 4
+RetryInterval(s)     : 3
+Timeout(s)           : 8
+SecureResponse       : True
+
+
+

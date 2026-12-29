@@ -1,0 +1,6 @@
+﻿
+TaskPath TaskName                            State
+-------- --------                            -----
+\        CreateExplorerShellUnelevatedTask Running
+
+

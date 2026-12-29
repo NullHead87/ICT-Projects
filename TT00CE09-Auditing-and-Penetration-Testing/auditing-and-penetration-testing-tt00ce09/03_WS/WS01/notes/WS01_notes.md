@@ -1,0 +1,121 @@
+# WS01 (10.1.0.10) audit notes
+
+## Test setup
+
+- Target: WS01, 10.1.0.10, WS-net (10.1.0.0/24)
+- OS: Windows 11 Education (DC01 AD computer export, 2026-11-15; last logon 2026-11-12)
+- Auditors: Yan Shevchenko (AE6030), Kari Jänkälä (AG3021)
+- Tested from: Kali-WS (kali-vle) in Admin-net; evidence folder on Kali: ~/ws01-evidence
+- Rules: read-only checks only. No password guessing, exploitation, hash cracking or configuration changes.
+- Earlier data: Petra's firewall scan on 2026-11-09 (04_FW/fw_audit_20261109_185544_firstScan/04_syn_wsnet.nmap) found 3389/tcp open (syn-ack, ttl 127) and 22, 80, 443, 445/tcp filtered
+
+## Done
+
+- Evidence files are the original Kali outputs. On Kali they were named with 2026-12-10 because the date variable was not updated; here they are renamed to the date each scan actually ran (from the nmap timestamps). The nmap command lines inside the files still show the old names.
+
+- 2026-12-11: ping -c 4 10.1.0.10 from Kali: 4 sent, 0 received, 100% packet loss
+  - WS01 does not answer ICMP echo from Admin-net
+  - The host is not down: it answered on 3389 in the 2026-11-09 scan with ping skipped (-Pn)
+  - Cause not confirmed yet: either the Windows firewall default (echo blocked) or OPNsense dropping ICMP to WS-net
+  - Evidence: WS01_10.1.0.10_ping_2026-12-11.txt, WS01_10.1.0.10_ping_2026-12-11.png
+- 2026-12-11: traceroute -n 10.1.0.10 from Kali (default UDP probes)
+  - Hop 1: 10.2.0.1 (OPNsense, Admin-net interface), about 0.6 ms
+  - Hops 2-30: no reply (* * *); WS01 itself never answers
+  - Traffic to WS-net goes through OPNsense, which forwards it (no ICMP unreachable from the firewall)
+  - WS01 sends neither ping replies nor ICMP port unreachable for the UDP probes, which fits the Windows firewall dropping unsolicited ICMP/UDP; to confirm with a TCP traceroute to 3389 and the local firewall rules in Phase 3
+  - Evidence: WS01_10.1.0.10_traceroute_2026-12-11.txt, WS01_10.1.0.10_traceroute_2026-12-11.png
+- 2026-12-11 20:44: full TCP scan, sudo nmap -Pn -p- -T4 --reason 10.1.0.10 (Nmap 7.99), 88 s
+  - 4 open ports, 65531 filtered (no response); TTL 127 = Windows host one routed hop away
+  - 135/tcp msrpc: RPC endpoint mapper reachable from Admin-net (not seen in the 2026-11-09 scan, which only tested 22, 80, 443, 445, 3389)
+  - 3389/tcp ms-wbt-server: RDP, same as 2026-11-09
+  - 5040/tcp unknown: on Windows 10/11 normally the Connected Devices Platform service (CDPSvc); to confirm with the listening-port check in Phase 3
+  - 7680/tcp pando-pub: on Windows normally Delivery Optimization (peer-to-peer update sharing); to confirm in Phase 3
+  - 445/tcp still filtered: SMB not reachable from Admin-net, so the authenticated SMB checks (Phase 2) cannot be run over the network
+  - The filtered result with an "allow any" Admin-net rule on OPNsense points to the Windows firewall doing the filtering
+  - Evidence: WS01_10.1.0.10_nmap-allports_2026-12-11.nmap/.xml/.gnmap, WS01_10.1.0.10_nmap-allports_2026-12-11.png
+- 2026-12-11 20:49: UDP scan, sudo nmap -Pn -sU --top-ports 50 --reason 10.1.0.10, 11.7 s
+  - All 50 ports open|filtered (no response): no UDP service answered, and no ICMP port unreachable came back for any port
+  - The scan cannot tell open from filtered here; together with the silent ping and traceroute this fits the Windows firewall dropping inbound UDP from Admin-net
+  - No sign of NetBIOS (137), SNMP (161), SSDP (1900) or LLMNR (5355) answering from Admin-net; whether they run locally is checked in Phase 3 (listening, llmnr-nbns)
+  - Evidence: WS01_10.1.0.10_nmap-udp_2026-12-11.txt, WS01_10.1.0.10_nmap-udp_2026-12-11.png
+- 2026-12-11 20:51: version and default scripts on 3389 only, sudo nmap -Pn -sV -sC -p 3389 10.1.0.10 (ports 135, 5040, 7680 still to run)
+  - rdp-ntlm-info (no credentials needed): domain AD-TTC60Z / ad.ttc60z.vle.fi, computer WS01.ad.ttc60z.vle.fi
+  - WS01 is joined to the AD domain on DC01
+  - Product_Version 10.0.26100 reported over RDP; the local registry on 2026-12-12 shows build 26300.10251 (version 26H2), see Phase 3
+  - RDP certificate: CN=WS01.ad.ttc60z.vle.fi, valid 2026-09-01 to 2027-03-03 (6 months, the pattern of the self-signed certificate Windows creates for RDP; issuer to confirm with openssl)
+  - Clock skew -14 s compared with Kali (System_Time is UTC)
+  - Unauthenticated users can read the host and domain names from the RDP NTLM challenge (normal for RDP with NLA; low-impact information disclosure)
+  - Evidence: WS01_10.1.0.10_nmap-3389_2026-12-11.nmap/.xml/.gnmap (from a repeat run at 20:53 with the same result; the screenshot is from the 20:51 run). The XML also records the certificate issuer CN=WS01.ad.ttc60z.vle.fi, EKU Server Authentication, SHA-256 fingerprint 13d9c496...87cc, WS01_10.1.0.10_nmap-3389_2026-12-11.png
+- 2026-12-12 00:44: RDP security layer, nmap -Pn -p 3389 --script rdp-enum-encryption,rdp-ntlm-info 10.1.0.10
+  - Only CredSSP (NLA), CredSSP with Early User Auth and RDSTLS succeed; the legacy "Native RDP" and plain SSL layers are not offered, so Network Level Authentication is required
+  - Same host and domain names as the 3389 scan above
+  - Evidence: WS01_10.1.0.10_nmap-rdp_2026-12-12.txt, WS01_10.1.0.10_nmap-rdp_2026-12-12.png
+- 2026-12-12: RDP TLS, sslscan --rdp 10.1.0.10:3389 (sslscan 2.1.5)
+  - TLS 1.0 and 1.1 enabled (also 1.2, 1.3); SSLv2/v3 disabled
+  - No TLS Fallback SCSV, so a downgrade to TLS 1.0 is not blocked
+  - No 3DES (unlike DC01 and SRV01) and no RC4; Heartbleed not vulnerable; compression disabled
+  - Weaker TLS 1.2 ciphers accepted: static RSA key exchange (AES*-SHA, AES*-GCM without ECDHE, no forward secrecy) and CBC with SHA-1; the static-RSA AES256-GCM-SHA384 is the preferred TLS 1.2 cipher
+  - Certificate RSA 2048, sha256WithRSA
+  - Evidence: WS01_10.1.0.10_sslscan-rdp_2026-12-12.txt (colour codes removed), WS01_10.1.0.10_sslscan-rdp-ciphers_2026-12-12.png (converted from webp), WS01_10.1.0.10_sslscan-rdp-cert_2026-12-12.png
+- 2026-12-12: RDP certificate, openssl s_client -connect 10.1.0.10:3389 | openssl x509 -subject -issuer -dates
+  - Subject and issuer both CN=WS01.ad.ttc60z.vle.fi: self-signed (Windows' own RDP certificate), not issued by an internal CA
+  - Valid 2026-09-01 to 2027-03-03
+  - Evidence: WS01_10.1.0.10_rdp-cert_2026-12-12.txt, WS01_10.1.0.10_rdp-cert_2026-12-12.png
+- 2026-12-12 00:51: version and default scripts, sudo nmap -Pn -sV -sC -p 135,5040,7680 10.1.0.10
+  - 135/tcp: Microsoft Windows RPC (endpoint mapper)
+  - 5040/tcp: not identified by nmap (no banner); Windows 11 normally uses it for the Connected Devices Platform service (CDPSvc)
+  - 7680/tcp: "pando-pub?" (guess from the port number only); Windows uses it for Delivery Optimization
+  - The owning processes of 5040 and 7680 are confirmed in Phase 3 (listening ports)
+  - Phase 1 done. 445/tcp is filtered, so Phase 2 (SMB checks as user1) cannot run over the network and is replaced by the local checks in Phase 3
+  - Evidence: WS01_10.1.0.10_nmap-other_2026-12-12.nmap/.xml/.gnmap, WS01_10.1.0.10_nmap-other_2026-12-12.png
+- 2026-12-12 17:10-17:59: Phase 3, local read-only collection on the WS01 console (PowerShell as administrator)
+  - Logged on as the local account WS01\User (member of Administrators); gpresult data collected 17:59
+  - 27 files; on WS01 they were named with 2026-12-10 (guide date not changed) and are renamed to 2026-12-12 here
+  - OS: Windows 11 Education 26H2, build 26300.10251 (registry ProductName still says "Windows 10 Education", a known Windows quirk); last boot 2026-12-12 17:09
+  - Updates current: newest security update KB5143579 installed 2026-12-10; Windows Update last installed 2026-12-12 11:11
+  - Windows Update goes directly to Microsoft: UseWUServer 0, and the local GPO sets "Specify intranet Microsoft update service location" to Disabled, so WSUS is not used
+  - Group Policy: only Default Domain Policy and the local GPO apply; no user policy settings
+  - Password policy (net accounts and gpresult, from Default Domain Policy): min length 7, no lockout, no history, no max age; same as DC01
+  - Local accounts: Administrator, Guest, DefaultAccount, WDAGUtilityAccount disabled; "User" enabled, local admin, PasswordRequired False, password last set 2022-05-19, last logon 2026-12-12 17:37 (audit logon)
+  - Local Administrators: AD-TTC60Z\Domain Admins, WS01\Administrator (disabled), WS01\User; Remote Desktop Users empty
+  - LAPS: no policy found
+  - Defender: real-time on, signatures 2026-12-12 10:26; tamper protection off, PUA protection off, network protection off; no exclusions
+  - Firewall: all three profiles enabled, default actions not configured (Windows default: block inbound, allow outbound); logging of allowed and blocked traffic off; many default app rules; RDP rules enabled on all profiles
+  - BitLocker: C: fully decrypted, protection off, although TPM present and ready and Secure Boot on
+  - SMB: SMBv1 off; server signing not required (RequireSecuritySignature and EnableSecuritySignature False); client signing enabled but not required; only ADMIN$, C$, IPC$ shares
+  - LSA: RunAsPPL 2 (LSA protection on), NoLMHash 1, RestrictAnonymousSAM 1, RestrictAnonymous 0, LmCompatibilityLevel not set (default); VBS running, Credential Guard running (SecurityServicesRunning 1)
+  - UAC: EnableLUA 1, ConsentPromptBehaviorAdmin 5, secure desktop on
+  - Audit policy: default-level only; Credential Validation, Process Creation, Kerberos, File Share, Removable Storage not audited
+  - Event logs: Security, System, Application 20 MB circular; PowerShell/Operational 15 MB; no event forwarding subscription; no PowerShell script block logging policy
+  - USB storage allowed (USBSTOR Start 3), no removable storage policy; AppLocker empty, AppIDSvc stopped
+  - Services: Spooler running (Automatic), SSDP running, DiagTrack running; RemoteRegistry disabled, WinRM and UPnP stopped
+  - Listening: 135, 139, 445, 3389, 5040 (CDPSvc), 7680 (Delivery Optimization) TCP; UDP 123, 137, 138, 1900, 3389, 5050, 5353, 5355 (LLMNR); NetBIOS over TCP/IP default (enabled), no LLMNR policy
+  - Ports 5040 and 7680 confirmed as CDPSvc and Delivery Optimization (services and firewall rules)
+  - Software (2022 installs, not updated): 7-Zip 22.00, LibreOffice 7.3.4.2, VS Code 1.69.1, Firefox 127.0, Notepad++ 8.4.3, PuTTY 0.77, Python 3.10.5, WinSCP 5.21.1, VMware Tools 11.3.5; Edge and Copilot current (2026-12-12)
+  - Scheduled tasks: only Edge, Google, Firefox and OneDrive updater tasks; OneDrive tasks exist for "User", user1 and an unresolved SID S-1-5-21-913888919-734266397-3567599469-1103 (not the AD-TTC60Z domain SID)
+  - Time synced to DC01 (stratum 2), secure channel to DC01 in good condition
+  - Not captured because of PowerShell table formatting: RDP-Tcp registry values, oldest Security event time, remote addresses of the RDP firewall rules, PowerShell v2 state; NLA is confirmed by the nmap scan instead
+  - Evidence: WS01_10.1.0.10_[check]_2026-12-12.txt for each check and WS01_10.1.0.10_gpresult_2026-12-12.html
+- 2026-12-12 about 18:00-18:11: guide step 3.2 screenshots on the WS01 console (taken in a separate Claude session); Format-Table added so both results show
+  - build-updates: 26H2, build 26300.10251, newest hotfixes KB5143579 (2026-12-10), KB5135565, KB5137299 (2026-12-09)
+  - defender-firewall: real-time on, signatures 2026-12-12 10:26; all profiles enabled, DefaultInboundAction NotConfigured (Windows default block)
+  - bitlocker-passwordpolicy: C: fully decrypted, protection off; net accounts as above (7, no lockout)
+  - localadmins-smb: Domain Admins, WS01\Administrator, WS01\User; SMBv1 False, RequireSecuritySignature False
+  - Same values as the text collection; files were first named 2026-12-10 and renamed to 2026-12-12
+  - Evidence: WS01_10.1.0.10_build-updates_2026-12-12.png, WS01_10.1.0.10_defender-firewall_2026-12-12.png, WS01_10.1.0.10_bitlocker-passwordpolicy_2026-12-12.png, WS01_10.1.0.10_localadmins-smb_2026-12-12.png
+- 2026-12-12 about 18:37: Phase 4 started, CIS-CAT Lite Assessor 4.67.0 (the teacher's copy, CIS-CAT Pro Assessor built 2026-09-30) on the WS01 console
+  - Data integrity check passed (217 files); assessment connecting to the local target
+  - Benchmark and profile selection to be recorded from the next screenshots
+  - Evidence: WS01_10.1.0.10_cis-cat-start_2026-12-12.png
+- 2026-12-12 (report file timestamp 20261212T183905Z): CIS-CAT assessment finished
+  - Benchmark: CIS Microsoft Windows 11 Enterprise Benchmark, Level 1; session basic-WS01, target Local
+  - "Finished Assessment 1/1", exit code 0 (no platform mismatch error shown, unlike DC01)
+  - Report: C:\Users\User\Downloads\CIS-CAT Lite Assessor v4.67.0\Assessor\reports\WS01-CIS_Microsoft_Windows_11_Enterprise_Benchmark-20261212T183905Z.html (still on WS01)
+  - Score not yet recorded
+  - Evidence: WS01_10.1.0.10_cis-cat-complete_2026-12-12.png
+  - Result (from the HTML report): CIS Microsoft Windows 11 Enterprise Benchmark v5.1.0, Level 1; run 2026-12-12 18:36:45, 2 min 12 s
+  - 87 / 371 passed (23%): 87 Pass, 284 Fail, 0 Error, 0 Unknown, 2 Manual
+  - Weakest sections: Administrative Templates (Computer) 1/192, Firewall 0/23, Advanced Audit Policy 9/27, Account Policies 4/10
+  - Many failures are secure defaults not set by policy (firewall inbound block, VBS/Credential Guard running but not configured)
+  - Failed rules match the report findings: password/lockout 1.1.x, 1.2.2; SMB signing 2.3.8.1, 2.3.9.2; LLMNR 18.6.4.4; audit 17.1.1, 17.3.2, 17.6.4; Print Spooler 18.7.1; AutoPlay 18.10.8.x
+  - Evidence: WS01_10.1.0.10_cis-cat-win11-enterprise_2026-12-12.html (renamed from WS01-CIS_Microsoft_Windows_11_Enterprise_Benchmark-20261212T183905Z.html, contents unchanged)

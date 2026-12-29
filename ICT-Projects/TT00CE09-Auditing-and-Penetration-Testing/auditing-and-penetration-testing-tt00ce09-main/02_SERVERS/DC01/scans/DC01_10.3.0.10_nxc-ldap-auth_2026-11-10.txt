@@ -1,0 +1,17 @@
+LDAP                     10.3.0.10       389    DC01             [*] Windows 10 / Server 2019 Build 17763 (name:DC01) (domain:ad.ttc60z.vle.fi) (signing:None) (channel binding:No TLS cert) 
+LDAP                     10.3.0.10       389    DC01             [+] ad.ttc60z.vle.fi\user1:******** 
+MAQ                      10.3.0.10       389    DC01             [*] Getting the MachineAccountQuota
+MAQ                      10.3.0.10       389    DC01             MachineAccountQuota: 10
+LDAP                     10.3.0.10       389    DC01             [*] Windows 10 / Server 2019 Build 17763 (name:DC01) (domain:ad.ttc60z.vle.fi) (signing:None) (channel binding:No TLS cert) 
+LDAP                     10.3.0.10       389    DC01             [+] ad.ttc60z.vle.fi\user1:******** 
+ADCS                     10.3.0.10       389    DC01             [*] Starting LDAP search with search filter '(objectClass=pKIEnrollmentService)'
+LDAP                     10.3.0.10       389    DC01             [*] Windows 10 / Server 2019 Build 17763 (name:DC01) (domain:ad.ttc60z.vle.fi) (signing:None) (channel binding:No TLS cert) 
+LDAP                     10.3.0.10       389    DC01             [+] ad.ttc60z.vle.fi\user1:******** 
+LDAP                     10.3.0.10       389    DC01             Administrator
+LDAP                     10.3.0.10       389    DC01             krbtgt
+LDAP                     10.3.0.10       389    DC01             [*] Windows 10 / Server 2019 Build 17763 (name:DC01) (domain:ad.ttc60z.vle.fi) (signing:None) (channel binding:No TLS cert) 
+LDAP                     10.3.0.10       389    DC01             [+] ad.ttc60z.vle.fi\user1:******** 
+LDAP                     10.3.0.10       389    DC01             User: Guest Status: disabled
+LDAP                     10.3.0.10       389    DC01             [*] Windows 10 / Server 2019 Build 17763 (name:DC01) (domain:ad.ttc60z.vle.fi) (signing:None) (channel binding:No TLS cert) 
+LDAP                     10.3.0.10       389    DC01             [+] ad.ttc60z.vle.fi\user1:******** 
+LDAP                     10.3.0.10       389    DC01             DC01$

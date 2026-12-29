@@ -1,0 +1,12 @@
+﻿
+Name  OperatingSystem              LastLogonDate      
+----  ---------------              -------------      
+DC01  Windows Server 2019 Standard 6.11.2026 17.31.49 
+WS01  Windows 11 Education         12.11.2026 12.29.35
+SRV01 Windows Server 2019 Standard 11.11.2026 13.49.00
+WSUS  Windows Server 2019 Standard 11.11.2026 21.22.58
+WS02  Windows 11 Education         15.8.2022 14.31.02 
+WS03  Windows 11 Education         15.8.2022 14.42.28 
+WS04  Windows 11 Education         15.8.2022 14.45.35 
+
+

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.99 scan initiated Mon Nov  9 18:58:48 2026 as: /usr/lib/nmap/nmap -sA -p 1-1024 -&#45;reason -oA fw_audit_20261109_185544/03_ack_gw 10.2.0.1 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -sA -p 1-1024 -&#45;reason -oA fw_audit_20261109_185544/03_ack_gw 10.2.0.1" start="1794243528" startstr="Mon Nov  9 18:58:48 2026" version="7.99" xmloutputversion="1.05">
+<scaninfo type="ack" protocol="tcp" numservices="1024" services="1-1024"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.1" addrtype="ipv4"/>
+<address addr="00:50:56:88:7C:14" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<host starttime="1794243528" endtime="1794243549"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.1" addrtype="ipv4"/>
+<address addr="00:50:56:88:7C:14" addrtype="mac" vendor="VMware"/>
+<hostnames>
+<hostname name="OPNsense.internal" type="PTR"/>
+</hostnames>
+<ports><extraports state="filtered" count="1024">
+<extrareasons reason="no-response" count="1024" proto="tcp" ports="1-1024"/>
+</extraports>
+</ports>
+<times srtt="121" rttvar="5000" to="100000"/>
+</host>
+<runstats><finished time="1794243549" timestr="Mon Nov  9 18:59:09 2026" summary="Nmap done at Mon Nov  9 18:59:09 2026; 1 IP address (1 host up) scanned in 21.75 seconds" elapsed="21.75" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

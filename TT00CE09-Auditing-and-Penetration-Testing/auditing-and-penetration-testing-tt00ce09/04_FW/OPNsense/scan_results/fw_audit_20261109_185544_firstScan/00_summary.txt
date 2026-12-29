@@ -1,0 +1,20 @@
+
+==== 0. Local position ====
+[18:55:44] Saved local interface/route info
+
+==== 1. Host discovery ====
+[18:55:58] Discovery done - check *.gnmap/.xml for live hosts per subnet
+
+==== 2. Firewall port scan (full TCP + top UDP on your gateway) ====
+[18:58:48] Gateway scan done - grep .nmap files for 'open'
+
+==== 3. ACK scans (stateful firewall behaviour) ====
+[18:59:13] ACK scans done - 'unfiltered' = stateful filtering in path
+
+==== 4. Segmentation tests (VLAN-to-VLAN reachability) ====
+[19:01:24] Segmentation scans done - any 'open' here = inter-VLAN rule too broad
+
+==== 5. Evasion / filtering behaviour ====
+[19:01:33] Evasion tests done - RST responses = reject rules, silence = drop rules
+
+==== 6. Versions & vulns on confirmed-open services ====

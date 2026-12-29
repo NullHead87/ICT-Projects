@@ -1,0 +1,4 @@
+# Nmap 7.99 scan initiated Sat Dec 12 00:51:05 2026 as: /usr/lib/nmap/nmap -Pn -sV -sC -p 135,5040,7680 -oA WS01_10.1.0.10_nmap-other_2026-12-10 10.1.0.10
+Host: 10.1.0.10 ()	Status: Up
+Host: 10.1.0.10 ()	Ports: 135/open/tcp//msrpc//Microsoft Windows RPC/, 5040/open/tcp/////, 7680/open/tcp//pando-pub?///
+# Nmap done at Sat Dec 12 00:51:55 2026 -- 1 IP address (1 host up) scanned in 49.38 seconds

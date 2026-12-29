@@ -1,0 +1,11 @@
+﻿
+DisplayName                                GpoStatus ModificationTime 
+-----------                                --------- ---------------- 
+DCs                               AllSettingsEnabled 4.8.2022 12.17.10
+Default Domain Controllers Policy AllSettingsEnabled 3.8.2022 13.55.52
+Default Domain Policy             AllSettingsEnabled 5.1.2023 9.49.22 
+Servers-all                       AllSettingsEnabled 4.8.2022 12.16.32
+Test1                             AllSettingsEnabled 4.8.2022 12.17.28
+WS-all                            AllSettingsEnabled 4.8.2022 12.16.40
+
+

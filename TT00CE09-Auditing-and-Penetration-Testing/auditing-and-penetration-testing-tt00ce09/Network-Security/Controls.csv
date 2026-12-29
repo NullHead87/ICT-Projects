@@ -1,7 +1,0 @@
-Server,Finding ID,Control,Severity,Proposed follow-up
-WSUS,5,SMB signing not required,Medium,Review effective client and server signing requirements.
-WSUS,6,Deprecated TLS versions and 3DES on RDP,Medium,Confirm that only approved protocol versions and cipher suites remain.
-WSUS,10,RDP firewall rules allow any source address,Low,Compare approved management networks with each enabled rule scope.
-SRV01,6,SMB signing not required,Medium,Review effective client and server signing requirements.
-SRV01,7,Deprecated TLS versions and 3DES on RDP,Medium,Confirm that only approved protocol versions and cipher suites remain.
-SRV01,12,RDP firewall rules allow any source address,Low,Compare approved management networks with each enabled rule scope.

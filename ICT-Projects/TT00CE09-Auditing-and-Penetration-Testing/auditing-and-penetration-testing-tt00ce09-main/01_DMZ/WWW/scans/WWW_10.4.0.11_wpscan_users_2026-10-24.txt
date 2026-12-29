@@ -1,0 +1,60 @@
+_______________________________________________________________
+         __          _______   _____
+         \ \        / /  __ \ / ____|
+          \ \  /\  / /| |__) | (___   ___  __ _ _ __ ®
+           \ \/  \/ / |  ___/ \___ \ / __|/ _` | '_ \
+            \  /\  /  | |     ____) | (__| (_| | | | |
+             \/  \/   |_|    |_____/ \___|\__,_|_| |_|
+
+         WordPress Security Scanner by the WPScan Team
+                         Version 3.8.28
+       Sponsored by Automattic - https://automattic.com/
+       @_WPScan_, @ethicalhack3r, @erwan_lr, @firefart
+_______________________________________________________________
+
+# Command: wpscan --url http://10.4.0.11 --enumerate u
+
+[+] URL: http://10.4.0.11/ [10.4.0.11]
+[+] Started: Sat Oct 24 11:28:01 2026
+
+Interesting Finding(s):
+
+[+] Headers
+ | Interesting Entries:
+ |  - Server: Apache/2.4.53 (Debian)
+ |  - X-Powered-By: PHP/7.4.30
+ | Found By: Headers (Passive Detection)
+ | Confidence: 100%
+
+[+] XML-RPC seems to be enabled: http://10.4.0.11/xmlrpc.php
+ | Found By: Direct Access (Aggressive Detection)
+ | Confidence: 100%
+
+[+] WordPress readme found: http://10.4.0.11/readme.html
+ | Found By: Direct Access (Aggressive Detection)
+ | Confidence: 100%
+
+[+] The external WP-Cron seems to be enabled: http://10.4.0.11/wp-cron.php
+ | Found By: Direct Access (Aggressive Detection)
+ | Confidence: 60%
+
+[+] WordPress version 6.0 identified (Insecure, released on 2022-05-24).
+
+[+] WordPress theme in use: twentytwentytwo
+ | [!] The version is out of date, the latest version is 2.1
+ | Version: 1.2 (80% confidence)
+
+[+] Enumerating Users (via Passive and Aggressive Methods)
+ Brute Forcing Author IDs - Time: 00:00:00 (10 / 10) 100.00%
+
+[i] User(s) Identified:
+
+[+] admin
+ | Found By: Author Id Brute Forcing - Author Pattern (Aggressive Detection)
+ | Confirmed By: Login Error Messages (Aggressive Detection)
+
+[!] No WPScan API Token given, as a result vulnerability data has not been output.
+
+[+] Finished: Sat Oct 24 11:28:07 2026
+[+] Requests Done: 51
+[+] Elapsed time: 00:00:05

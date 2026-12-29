@@ -1,0 +1,28 @@
+# Nmap 7.99 scan initiated Fri Dec 11 20:53:43 2026 as: /usr/lib/nmap/nmap -Pn -sV -sC -p 3389 -oA WS01_10.1.0.10_nmap_2026-12-10 10.1.0.10
+Nmap scan report for 10.1.0.10
+Host is up (0.0015s latency).
+
+PORT     STATE SERVICE       VERSION
+3389/tcp open  ms-wbt-server
+|_ssl-date: TLS randomness does not represent time
+| rdp-ntlm-info: 
+|   Target_Name: AD-TTC60Z
+|   NetBIOS_Domain_Name: AD-TTC60Z
+|   NetBIOS_Computer_Name: WS01
+|   DNS_Domain_Name: ad.ttc60z.vle.fi
+|   DNS_Computer_Name: WS01.ad.ttc60z.vle.fi
+|   Product_Version: 10.0.26100
+|_  System_Time: 2026-12-11T18:53:41+00:00
+| ssl-cert: Subject: commonName=WS01.ad.ttc60z.vle.fi
+| Not valid before: 2026-09-01T07:33:17
+|_Not valid after:  2027-03-03T07:33:17
+1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :
+SF-Port3389-TCP:V=7.99%I=7%D=12/11%Time=6B1C46C2%P=x86_64-pc-linux-gnu%r(T
+SF:erminalServerCookie,13,"\x03\0\0\x13\x0e\xd0\0\0\x124\0\x02\?\x08\0\x02
+SF:\0\0\0");
+
+Host script results:
+|_clock-skew: -14s
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Fri Dec 11 20:54:01 2026 -- 1 IP address (1 host up) scanned in 17.97 seconds

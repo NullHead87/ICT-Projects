@@ -1,0 +1,10 @@
+# Nmap 7.99 scan initiated Tue Nov 10 17:06:11 2026 as: /usr/lib/nmap/nmap -sU --top-ports 50 --reason -oA fw_audit_v2_20261110_163632/05_udp_10_4_0_10 10.4.0.10
+Nmap scan report for 10.4.0.10
+Host is up, received echo-reply ttl 63 (0.0015s latency).
+Not shown: 47 filtered udp ports (admin-prohibited)
+PORT   STATE         SERVICE REASON
+53/udp open          domain  udp-response ttl 63
+67/udp open|filtered dhcps   no-response
+68/udp open|filtered dhcpc   no-response
+
+# Nmap done at Tue Nov 10 17:07:09 2026 -- 1 IP address (1 host up) scanned in 57.86 seconds

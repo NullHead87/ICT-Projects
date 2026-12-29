@@ -1,0 +1,10 @@
+# Nmap 7.99 scan initiated Tue Nov 10 16:49:02 2026 as: /usr/lib/nmap/nmap -sS -Pn -p- --open --reason -T4 -oA fw_audit_v2_20261110_163632/04_full_10_4_0_10 10.4.0.10
+Nmap scan report for 10.4.0.10
+Host is up, received user-set (0.0013s latency).
+Not shown: 65398 filtered tcp ports (no-response), 135 filtered tcp ports (admin-prohibited)
+Some closed ports may be reported as filtered due to --defeat-rst-ratelimit
+PORT   STATE SERVICE REASON
+22/tcp open  ssh     syn-ack ttl 63
+53/tcp open  domain  syn-ack ttl 63
+
+# Nmap done at Tue Nov 10 16:51:12 2026 -- 1 IP address (1 host up) scanned in 130.06 seconds

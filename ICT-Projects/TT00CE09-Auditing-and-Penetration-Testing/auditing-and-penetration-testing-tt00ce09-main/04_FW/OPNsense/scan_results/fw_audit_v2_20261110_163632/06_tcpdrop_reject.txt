@@ -1,0 +1,65 @@
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+17:22:07.051196 IP 10.2.0.170.2938 > 10.2.0.1.80: Flags [R], seq 395766917, win 0, length 0
+17:22:08.051248 IP 10.2.0.170.2939 > 10.2.0.1.80: Flags [R], seq 158462218, win 0, length 0
+17:22:08.083188 IP 10.2.0.170.1771 > 10.2.0.1.443: Flags [R], seq 1293720154, win 0, length 0
+17:22:19.203735 IP 10.2.0.170.1427 > 10.3.0.10.445: Flags [R], seq 307661188, win 0, length 0
+17:22:20.203767 IP 10.2.0.170.1428 > 10.3.0.10.445: Flags [R], seq 611522223, win 0, length 0
+17:22:20.235636 IP 10.2.0.170.1129 > 10.3.0.10.3389: Flags [R], seq 122562877, win 0, length 0
+17:22:21.235704 IP 10.2.0.170.1130 > 10.3.0.10.3389: Flags [R], seq 1544897796, win 0, length 0
+17:22:21.263994 IP 10.2.0.170.1574 > 10.4.0.10.22: Flags [R], seq 993914381, win 0, length 0
+17:22:22.263972 IP 10.2.0.170.1575 > 10.4.0.10.22: Flags [R], seq 1384753588, win 0, length 0
+17:22:22.307486 IP 10.4.0.10 > 10.2.0.170: ICMP host 10.4.0.10 unreachable - admin prohibited filter, length 48
+17:22:23.307832 IP 10.4.0.10 > 10.2.0.170: ICMP host 10.4.0.10 unreachable - admin prohibited filter, length 48
+17:22:23.331434 IP 10.4.0.10 > 10.2.0.170: ICMP host 10.4.0.10 unreachable - admin prohibited filter, length 48
+17:22:24.332213 IP 10.4.0.10 > 10.2.0.170: ICMP host 10.4.0.10 unreachable - admin prohibited filter, length 48
+17:22:24.367586 IP 10.4.0.10 > 10.2.0.170: ICMP host 10.4.0.10 unreachable - admin prohibited filter, length 48
+17:22:25.368713 IP 10.4.0.10 > 10.2.0.170: ICMP host 10.4.0.10 unreachable - admin prohibited filter, length 48
+17:22:25.396267 IP 10.4.0.10 > 10.2.0.170: ICMP host 10.4.0.10 unreachable - admin prohibited filter, length 48
+17:22:26.395433 IP 10.4.0.10 > 10.2.0.170: ICMP host 10.4.0.10 unreachable - admin prohibited filter, length 48
+17:22:26.440082 IP 10.2.0.170.1449 > 10.4.0.11.22: Flags [R], seq 1152246786, win 0, length 0
+17:22:27.439939 IP 10.2.0.170.1450 > 10.4.0.11.22: Flags [R], seq 1771789024, win 0, length 0
+17:22:27.471463 IP 10.2.0.170.2971 > 10.4.0.11.80: Flags [R], seq 960240273, win 0, length 0
+17:22:28.471906 IP 10.2.0.170.2972 > 10.4.0.11.80: Flags [R], seq 1623395981, win 0, length 0
+17:22:28.503908 IP 10.2.0.170.1236 > 10.4.0.11.443: Flags [R], seq 763105036, win 0, length 0
+17:22:29.503867 IP 10.2.0.170.1237 > 10.4.0.11.443: Flags [R], seq 1469364839, win 0, length 0
+17:22:29.544208 IP 10.4.0.11 > 10.2.0.170: ICMP host 10.4.0.11 unreachable - admin prohibited filter, length 48
+17:22:30.544716 IP 10.4.0.11 > 10.2.0.170: ICMP host 10.4.0.11 unreachable - admin prohibited filter, length 48
+17:22:30.587466 IP 10.4.0.11 > 10.2.0.170: ICMP host 10.4.0.11 unreachable - admin prohibited filter, length 48
+17:22:31.587748 IP 10.4.0.11 > 10.2.0.170: ICMP host 10.4.0.11 unreachable - admin prohibited filter, length 48
+17:22:31.715508 IP 10.2.0.170.48731 > 10.2.0.1.80: Flags [R], seq 2753645448, win 0, length 0
+17:22:31.758317 IP 10.2.0.170.48731 > 10.2.0.1.443: Flags [R], seq 2753645448, win 0, length 0
+17:22:33.064212 IP 10.2.0.1 > 10.2.0.170: ICMP time exceeded in-transit, length 68
+17:22:33.064278 IP 10.2.0.1 > 10.2.0.170: ICMP time exceeded in-transit, length 68
+17:22:33.064278 IP 10.2.0.1 > 10.2.0.170: ICMP time exceeded in-transit, length 68
+17:22:38.068428 IP 10.2.0.1 > 10.2.0.170: ICMP time exceeded in-transit, length 68
+17:22:38.068512 IP 10.2.0.1 > 10.2.0.170: ICMP time exceeded in-transit, length 68
+17:22:38.068512 IP 10.2.0.1 > 10.2.0.170: ICMP time exceeded in-transit, length 68
+17:22:38.069168 IP 10.4.0.10 > 10.2.0.170: ICMP host 10.4.0.10 unreachable - admin prohibited filter, length 68
+17:22:38.069319 IP 10.4.0.10 > 10.2.0.170: ICMP host 10.4.0.10 unreachable - admin prohibited filter, length 68
+17:22:38.069319 IP 10.4.0.10 > 10.2.0.170: ICMP host 10.4.0.10 unreachable - admin prohibited filter, length 68
+17:22:38.069319 IP 10.4.0.10 > 10.2.0.170: ICMP host 10.4.0.10 unreachable - admin prohibited filter, length 68
+17:22:38.069319 IP 10.4.0.10 > 10.2.0.170: ICMP host 10.4.0.10 unreachable - admin prohibited filter, length 68
+17:22:38.069319 IP 10.4.0.10 > 10.2.0.170: ICMP host 10.4.0.10 unreachable - admin prohibited filter, length 68
+17:22:38.070671 IP 10.2.0.1 > 10.2.0.170: ICMP time exceeded in-transit, length 68
+17:22:38.070763 IP 10.2.0.1 > 10.2.0.170: ICMP time exceeded in-transit, length 68
+17:22:38.070763 IP 10.2.0.1 > 10.2.0.170: ICMP time exceeded in-transit, length 68
+17:22:38.071251 IP 10.4.0.11 > 10.2.0.170: ICMP time exceeded in-transit, length 68
+17:22:38.071251 IP 10.4.0.11 > 10.2.0.170: ICMP time exceeded in-transit, length 68
+17:22:38.071251 IP 10.4.0.11 > 10.2.0.170: ICMP time exceeded in-transit, length 68
+17:22:38.071396 IP 10.2.0.170.33069 > 10.4.0.11.443: Flags [R], seq 1951428377, win 0, length 0
+17:22:38.071534 IP 10.2.0.170.51805 > 10.4.0.11.443: Flags [R], seq 1283551770, win 0, length 0
+17:22:38.071540 IP 10.2.0.170.41619 > 10.4.0.11.443: Flags [R], seq 3541764037, win 0, length 0
+17:22:38.071546 IP 10.2.0.170.40503 > 10.4.0.11.443: Flags [R], seq 239778416, win 0, length 0
+17:22:38.071549 IP 10.2.0.170.36645 > 10.4.0.11.443: Flags [R], seq 987035258, win 0, length 0
+17:22:38.071554 IP 10.2.0.170.53833 > 10.4.0.11.443: Flags [R], seq 2166799643, win 0, length 0
+17:22:38.071557 IP 10.2.0.170.37883 > 10.4.0.11.443: Flags [R], seq 369569272, win 0, length 0
+17:22:38.071561 IP 10.2.0.170.33753 > 10.4.0.11.443: Flags [R], seq 4158925259, win 0, length 0
+17:22:38.071564 IP 10.2.0.170.44831 > 10.4.0.11.443: Flags [R], seq 3639890447, win 0, length 0
+17:22:38.073124 IP 10.2.0.1 > 10.2.0.170: ICMP time exceeded in-transit, length 68
+17:22:38.073124 IP 10.2.0.1 > 10.2.0.170: ICMP time exceeded in-transit, length 68
+17:22:38.073124 IP 10.2.0.1 > 10.2.0.170: ICMP time exceeded in-transit, length 68
+
+59 packets captured
+59 packets received by filter
+0 packets dropped by kernel

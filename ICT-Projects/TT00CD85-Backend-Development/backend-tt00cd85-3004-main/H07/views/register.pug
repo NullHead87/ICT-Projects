@@ -1,0 +1,29 @@
+extends layout
+
+block content
+  h1 Registration Form
+  form(action="/register" method="POST")
+    div
+      label(for="name") Name
+      input(type="text" name="name" required)
+
+    div
+      label(for="username") Username
+      input(type="text" name="username" required)
+
+    div
+      label(for="email") Email
+      input(type="email" name="email" required)
+
+    div
+      label(for="password") Password
+      input(type="password" name="password" required)
+
+    div
+      label(for="role") Role
+      select(name="role")
+        option(value="user") User
+        option(value="admin") Admin
+
+    div
+      button(type="submit") Register

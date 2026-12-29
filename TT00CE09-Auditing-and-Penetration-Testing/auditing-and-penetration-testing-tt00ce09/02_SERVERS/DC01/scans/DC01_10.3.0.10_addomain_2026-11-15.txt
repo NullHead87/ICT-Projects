@@ -1,0 +1,10 @@
+﻿
+
+Name                    : ad
+DNSRoot                 : ad.ttc60z.vle.fi
+DomainMode              : Windows2016Domain
+PDCEmulator             : DC01.ad.ttc60z.vle.fi
+ReplicaDirectoryServers : {DC01.ad.ttc60z.vle.fi}
+
+
+

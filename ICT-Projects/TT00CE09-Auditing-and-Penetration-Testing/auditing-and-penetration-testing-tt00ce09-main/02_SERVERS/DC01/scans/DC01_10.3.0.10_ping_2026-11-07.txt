@@ -1,0 +1,8 @@
+PING 10.3.0.10 (10.3.0.10) 56(84) bytes of data.
+64 bytes from 10.3.0.10: icmp_seq=1 ttl=127 time=1.19 ms
+64 bytes from 10.3.0.10: icmp_seq=2 ttl=127 time=0.853 ms
+64 bytes from 10.3.0.10: icmp_seq=3 ttl=127 time=1.15 ms
+
+--- 10.3.0.10 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2018ms
+rtt min/avg/max/mdev = 0.853/1.064/1.189/0.150 ms

@@ -1,0 +1,4 @@
+# Nmap 7.99 scan initiated Fri Dec 11 20:53:43 2026 as: /usr/lib/nmap/nmap -Pn -sV -sC -p 3389 -oA WS01_10.1.0.10_nmap_2026-12-10 10.1.0.10
+Host: 10.1.0.10 ()	Status: Up
+Host: 10.1.0.10 ()	Ports: 3389/open/tcp//ms-wbt-server///
+# Nmap done at Fri Dec 11 20:54:01 2026 -- 1 IP address (1 host up) scanned in 17.97 seconds

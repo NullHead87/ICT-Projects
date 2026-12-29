@@ -1,0 +1,8 @@
+﻿
+
+ProductName  : Windows Server 2019 Standard
+CurrentBuild : 17763
+UBR          : 1217
+
+
+

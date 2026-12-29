@@ -1,0 +1,16 @@
+﻿
+
+ProductName    : Windows 10 Education
+EditionID      : Education
+DisplayVersion : 26H2
+CurrentBuild   : 26300
+UBR            : 10251
+InstallDate    : 1789828273
+
+Caption        : Microsoft Windows 11 Education
+Version        : 10.0.26300
+LastBootUpTime : 12/12/2026 5:09:38 PM
+
+
+
+

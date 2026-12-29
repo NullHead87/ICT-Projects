@@ -1,0 +1,21 @@
+
+--- 10.2.0.1 hping statistic ---
+2 packets transmitted, 3 packets received, -50% packet loss
+round-trip min/avg/max = 0.6/1.1/1.7 ms
+HPING 10.2.0.1 (eth0 10.2.0.1): S set, 40 headers + 0 data bytes
+len=46 ip=10.2.0.1 ttl=64 DF id=0 sport=443 flags=SA seq=0 win=65228 rtt=1.7 ms
+len=46 ip=10.2.0.1 ttl=64 DF id=0 sport=443 flags=SA seq=1 win=65228 rtt=0.6 ms
+len=52 ip=10.2.0.1 ttl=64 DF id=0 sport=443 flags=A seq=0 win=514 rtt=0.0 ms
+
+--- 10.2.0.1 hping statistic ---
+3 packets transmitted, 0 packets received, 100% packet loss
+round-trip min/avg/max = 0.0/0.0/0.0 ms
+HPING 10.2.0.1 (eth0 10.2.0.1): A set, 40 headers + 0 data bytes
+
+--- 10.3.0.10 hping statistic ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 1.7/1.8/1.9 ms
+HPING 10.3.0.10 (eth0 10.3.0.10): S set, 40 headers + 0 data bytes
+len=46 ip=10.3.0.10 ttl=127 DF id=53445 sport=445 flags=SA seq=0 win=65392 rtt=1.9 ms
+len=46 ip=10.3.0.10 ttl=127 DF id=53446 sport=445 flags=SA seq=1 win=65392 rtt=1.8 ms
+len=46 ip=10.3.0.10 ttl=127 DF id=53447 sport=445 flags=SA seq=2 win=65392 rtt=1.7 ms

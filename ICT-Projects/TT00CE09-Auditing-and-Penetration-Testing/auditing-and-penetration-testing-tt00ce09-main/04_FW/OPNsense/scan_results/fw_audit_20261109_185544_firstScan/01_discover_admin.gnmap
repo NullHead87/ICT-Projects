@@ -1,0 +1,26 @@
+# Nmap 7.99 scan initiated Mon Nov  9 18:55:44 2026 as: /usr/lib/nmap/nmap -sn -PR -oA fw_audit_20261109_185544/01_discover_admin 10.2.0.0/24
+Host: 10.2.0.1 (OPNsense.internal)	Status: Up
+Host: 10.2.0.2 ()	Status: Up
+Host: 10.2.0.101 ()	Status: Up
+Host: 10.2.0.108 ()	Status: Up
+Host: 10.2.0.117 ()	Status: Up
+Host: 10.2.0.118 ()	Status: Up
+Host: 10.2.0.132 ()	Status: Up
+Host: 10.2.0.134 ()	Status: Up
+Host: 10.2.0.135 ()	Status: Up
+Host: 10.2.0.136 ()	Status: Up
+Host: 10.2.0.137 ()	Status: Up
+Host: 10.2.0.138 ()	Status: Up
+Host: 10.2.0.167 ()	Status: Up
+Host: 10.2.0.168 ()	Status: Up
+Host: 10.2.0.169 ()	Status: Up
+Host: 10.2.0.171 ()	Status: Up
+Host: 10.2.0.172 ()	Status: Up
+Host: 10.2.0.173 ()	Status: Up
+Host: 10.2.0.174 ()	Status: Up
+Host: 10.2.0.175 ()	Status: Up
+Host: 10.2.0.176 ()	Status: Up
+Host: 10.2.0.177 ()	Status: Up
+Host: 10.2.0.178 ()	Status: Up
+Host: 10.2.0.170 ()	Status: Up
+# Nmap done at Mon Nov  9 18:55:48 2026 -- 256 IP addresses (24 hosts up) scanned in 3.66 seconds

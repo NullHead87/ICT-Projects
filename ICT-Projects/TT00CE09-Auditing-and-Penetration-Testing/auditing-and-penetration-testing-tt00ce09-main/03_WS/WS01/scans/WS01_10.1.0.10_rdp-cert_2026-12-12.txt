@@ -1,0 +1,4 @@
+subject=CN=WS01.ad.ttc60z.vle.fi
+issuer=CN=WS01.ad.ttc60z.vle.fi
+notBefore=Sep  1 07:33:17 2026 GMT
+notAfter=Mar  3 07:33:17 2027 GMT

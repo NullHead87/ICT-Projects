@@ -1,0 +1,7 @@
+﻿
+EnableLUA ConsentPromptBehaviorAdmin PromptOnSecureDesktop LocalAccountTokenFilterPolicy
+--------- -------------------------- --------------------- -----------------------------
+        1                          5                     1                              
+
+
+

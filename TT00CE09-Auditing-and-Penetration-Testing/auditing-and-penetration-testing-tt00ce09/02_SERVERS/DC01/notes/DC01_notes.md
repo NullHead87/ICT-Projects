@@ -1,0 +1,207 @@
+# DC01 (10.3.0.10) — notes
+
+## Test setup
+- Source machine: Kali-WS (hostname kali-vle), Admin-net
+- Source IP: 10.2.0.136/24 on eth0
+- Default gateway: 10.2.0.1 (route set by DHCP)
+- Date: 2026-11-07
+- Scan start time: all-ports nmap started 00:11 (+0200); ping ran shortly before it
+- Phase 3 (authenticated) date: 2026-11-10, account user1 (normal domain user: no access to ADMIN$ or C$)
+
+## Done
+- Recorded the Kali network setup
+- Ping: 3/3 replies, 0% packet loss, ttl=127
+  - Evidence: DC01_10.3.0.10_ping_2026-11-07.txt, DC01_10.3.0.10_ping_2026-11-07.png
+- All-ports TCP nmap: 19 open, 65516 filtered (no-response), scan took 104 seconds
+  - Open: 53, 88, 135, 139, 389, 445, 464, 593, 636, 3268, 3269, 3389, 9389, 49666, 49674, 49675, 49677, 49687, 49700
+  - Evidence: DC01_10.3.0.10_nmap-allports_2026-11-07.txt, DC01_10.3.0.10_nmap-allports_2026-11-07.xml, DC01_10.3.0.10_nmap-allports_2026-11-07.png
+- Version nmap (-sV -sC) on the 19 open ports, started 00:22 (+0200), took 95 seconds
+  - Host: DC01.ad.ttc60z.vle.fi, NetBIOS domain AD-TTC60Z, Windows build 10.0.17763
+  - SMB: 3.1.1 reported, message signing enabled and required
+  - RDP certificate: CN=DC01.ad.ttc60z.vle.fi, valid 2026-09-01 to 2027-03-03
+  - 636 and 3269 show tcpwrapped with no certificate details; check in step 2.5
+  - Clock skew about -45 s against Kali
+  - Evidence: DC01_10.3.0.10_nmap_2026-11-07.txt, DC01_10.3.0.10_nmap_2026-11-07.xml, DC01_10.3.0.10_nmap_2026-11-07.png
+- UDP nmap on selected ports, started 00:56 (+0200), took 3 seconds
+  - Open: 53, 88, 123, 389
+  - Open|filtered (not confirmed): 137, 138, 161, 500, 4500, 5355
+  - Evidence: DC01_10.3.0.10_nmap-udp_2026-11-07.txt, DC01_10.3.0.10_nmap-udp_2026-11-07.png
+- DNS tests with dig, run 00:57 (+0200) from Kali
+  - SOA and NS: dc01.ad.ttc60z.vle.fi; SRV records for LDAP (389) and Kerberos (88) point to dc01
+  - Zone transfer (AXFR) of ad.ttc60z.vle.fi: Transfer failed
+  - Recursion: example.com answered with the ra flag set, so DC01 resolves outside names for Admin-net
+  - Evidence: DC01_10.3.0.10_dns_2026-11-07.txt, DC01_10.3.0.10_dns_2026-11-07.png
+- SMB tests with nxc and nmap, nmap started 01:00 (+0200)
+  - nxc: Windows 10 / Server 2019 Build 17763 x64, signing:True, SMBv1:None, Null Auth:True
+  - nmap dialects: 2.0.2, 2.1, 3.0, 3.0.2, 3.1.1 (no SMBv1 listed); signing enabled and required
+  - smb-vuln-ms17-010: no output
+  - Evidence: DC01_10.3.0.10_nxc-smb_2026-11-07.txt, DC01_10.3.0.10_nxc-smb_2026-11-07.png, DC01_10.3.0.10_nmap-smb_2026-11-07.txt, DC01_10.3.0.10_nmap-smb_2026-11-07.png
+- Null and guest session tests
+  - smbclient: anonymous login successful, but no shares listed; reconnecting with SMB1 failed
+  - nxc null session: login accepted, share listing STATUS_ACCESS_DENIED; no users or password policy shown in this run
+  - nxc guest: STATUS_ACCOUNT_DISABLED
+  - Evidence: DC01_10.3.0.10_smb-anon_2026-11-07.txt, DC01_10.3.0.10_smb-anon_2026-11-07.png
+- Null session re-run for users and password policy: login accepted, no users or policy returned
+  - Evidence: DC01_10.3.0.10_smb-anon-detail_2026-11-07.txt, DC01_10.3.0.10_smb-anon-detail_2026-11-07.png
+- LDAP RootDSE read without login: domain, forest and DC functional level all 7; DC01.ad.ttc60z.vle.fi
+  - Evidence: DC01_10.3.0.10_ldap-rootdse_2026-11-07.txt, DC01_10.3.0.10_ldap-rootdse_2026-11-07.png
+- nxc LDAP on 389: signing:None, channel binding:No TLS cert
+  - Evidence: DC01_10.3.0.10_nxc-ldap_2026-11-07.txt, DC01_10.3.0.10_nxc-ldap_2026-11-07.png
+- Anonymous LDAP user search: result 1 Operations error, 000004DC (a successful bind is required), no users returned
+  - Evidence: DC01_10.3.0.10_ldap-anon_2026-11-07.txt, DC01_10.3.0.10_ldap-anon_2026-11-07.png
+- sslscan on LDAPS (636): TCP connected, every SSL/TLS protocol shown as disabled, certificate information cannot be retrieved
+  - Evidence: DC01_10.3.0.10_sslscan-ldaps_2026-11-07.txt, DC01_10.3.0.10_sslscan-ldaps_2026-11-07.png
+- sslscan on RDP (3389)
+  - Protocols: TLS 1.0, 1.1 and 1.2 enabled; TLS 1.3, SSLv2 and SSLv3 disabled
+  - Ciphers: TLS_RSA_WITH_3DES_EDE_CBC_SHA (112 bits) accepted on TLS 1.0, 1.1 and 1.2; no TLS Fallback SCSV; not vulnerable to Heartbleed
+  - Certificate: subject and issuer both DC01.ad.ttc60z.vle.fi (self-signed), RSA 2048, SHA-256, valid 2026-09-01 to 2027-03-03
+  - Evidence: DC01_10.3.0.10_sslscan-rdp_2026-11-07.txt, DC01_10.3.0.10_sslscan-rdp-ciphers_2026-11-07.png, DC01_10.3.0.10_sslscan-rdp-cert_2026-11-07.png
+- nmap rdp-enum-encryption, started 02:19 (+0200): CredSSP (NLA), CredSSP with Early User Auth and RDSTLS succeeded; no other security layer listed
+  - Evidence: DC01_10.3.0.10_nmap-rdp_2026-11-07.txt, DC01_10.3.0.10_nmap-rdp_2026-11-07.png
+- openssl s_client on LDAPS (636): TCP connected, write:errno=104, no peer certificate available, 0 bytes read
+  - Evidence: DC01_10.3.0.10_openssl-ldaps_2026-11-07.txt, DC01_10.3.0.10_openssl-ldaps_2026-11-07.png
+- impacket-rpcdump: MS-RPRN and MS-PAR (Print Spooler protocols) both listed
+  - Evidence: DC01_10.3.0.10_rpcdump-spooler_2026-11-07.txt, DC01_10.3.0.10_rpcdump-spooler_2026-11-07.png
+- 2026-11-10: the .txt and .xml scan files were moved from Kali to scans/ (19 files)
+- 2026-11-10: interim report.md written from unauthenticated results (Phase 1 and 2)
+- First Phase 3 run had an empty username (same as the null session); those files were deleted and the commands re-run as user1
+- nxc password policy (as user1)
+  - Minimum length 7, history None, maximum age Not Set, minimum age None, complexity on (flag 1)
+  - Lockout threshold None; lockout duration and reset counter 30 minutes
+- nxc users (as user1): 4 accounts, no passwords in descriptions
+  - Administrator: password last set 2023-01-05
+  - Guest: password never set
+  - krbtgt: password last set 2022-08-03
+  - user1: password last set 2022-08-03
+- nxc shares (as user1): ADMIN$, C$ (no access), IPC$, NETLOGON, SYSVOL (READ); only default shares
+- Evidence: DC01_10.3.0.10_nxc-passpol_2026-11-10.txt, DC01_10.3.0.10_nxc-users_2026-11-10.txt, DC01_10.3.0.10_nxc-shares_2026-11-10.txt, DC01_10.3.0.10_nxc-passpol-users-shares_2026-11-10.png
+- nxc LDAP checks (as user1)
+  - MachineAccountQuota: 10
+  - ADCS: search for enrollment services returned none
+  - adminCount=1: Administrator, krbtgt
+  - Password not required: Guest (disabled)
+  - Trusted for delegation: DC01$ only
+  - Evidence: DC01_10.3.0.10_nxc-ldap-auth_2026-11-10.txt, DC01_10.3.0.10_nxc-ldap-auth_2026-11-10.png
+- Impacket Kerberos listing (as user1, no tickets requested)
+  - GetUserSPNs: No entries found (no user accounts with SPNs)
+  - GetNPUsers: No entries found (no accounts without Kerberos pre-authentication)
+  - Evidence: DC01_10.3.0.10_kerberos-spn_2026-11-10.txt, DC01_10.3.0.10_kerberos-nopreauth_2026-11-10.txt, DC01_10.3.0.10_kerberos_2026-11-10.png
+- Phase 3 finished
+- 2026-11-10: report.md updated with Phase 3 results (8 findings, 6 items to validate, 10 compliant controls)
+- 2026-11-11: Phase 3 .txt files moved from Kali to scans/ (6 files); passwords masked in all of them
+  - Kali saved them as 2026-11-07 because $D was set in that terminal on 7 November; renamed to 2026-11-10, the day they were run (contents unchanged)
+- 2026-11-15: Phase 4 started on DC01 with the administrator account
+- CIS-CAT Lite (Assessor 4.68.0) uploaded from Kali to C:\Audit\tools\Assessor over the C$ share, because DC01 has no internet access
+  - Benchmarks offered by the Lite version: Google Chrome Group Policy v1.1.0, Windows 10 Enterprise v5.0.0, Windows 10 Stand-alone v5.0.0, Windows 11 Enterprise v5.1.1, Ubuntu Linux 24.04 LTS v2.0.0
+  - No Windows Server benchmark is offered (limitation)
+  - Evidence: DC01_10.3.0.10_cis-cat-benchmarks_2026-11-15.png
+- CIS-CAT Lite benchmark selected: CIS Microsoft Windows 10 Enterprise Benchmark v5.0.0, profile Level 1 (L1), Basic mode (closest match available for Server 2019 build 17763)
+  - Evidence: DC01_10.3.0.10_cis-cat-profile_2026-11-15.png
+- CIS-CAT Lite assessment run on DC01, ended 2026-11-15 21:07:21 (time shown by the tool), total time 17 seconds
+  - Score earned 0.0, maximum available 0.0, total 0.00%: no checks were scored
+  - Platform mismatch reported: "The Title: CIS Microsoft Windows 10 Enterprise Benchmark did not match the Hostname: DC01"
+  - Report written on DC01: C:\Audit\tools\Assessor\reports\DC01-CIS_Microsoft_Windows_10_Enterprise_Benchmark-20261115T210721Z.html
+  - Limitation: CIS-CAT Lite 4.68.0 has no Windows Server benchmark, so it gives no usable benchmark result for DC01
+  - Evidence: DC01_10.3.0.10_cis-cat-score_2026-11-15.png, DC01_10.3.0.10_cis-cat-mismatch_2026-11-15.png
+- CIS-CAT Lite: the teacher's slide shows Assessor 4.21.0, which listed "CIS Controls Assessment Module - Implementation Group 1 for Windows Server"; version 4.68.0 no longer lists it
+- Policy Analyzer v4.0.2004.13001 uploaded to C:\Audit\tools\PolicyAnalyzer and run on DC01 as administrator
+  - Baseline: MSFT-Win10-WS-v1809-FINAL.PolicyRules (shipped with the tool; Windows 10 1809 and Windows Server 2019 baseline, all GPOs in one rule set)
+  - Compared with "Compare to Effective State"; Policy Viewer shows 393 items
+  - Limitation: the rule set mixes Windows 10, Member Server and Domain Controller GPOs, so rows marked ***CONFLICT*** and Windows 10 only settings need the GPO named in the detail pane before they are judged
+- Policy Analyzer, account policy (baseline / DC01 effective state)
+  - MinimumPasswordLength 14 / 7
+  - PasswordHistorySize 24 / 0
+  - MaximumPasswordAge 60 / -1
+  - MinimumPasswordAge 1 / 0
+  - LockoutBadCount 10 / 0
+  - LockoutDuration 15 / not set; ResetLockoutCount 15 / not set
+  - EnableAdminAccount 0 / 1
+  - Same as baseline: PasswordComplexity 1, EnableGuestAccount 0, ClearTextPassword 0, LSAAnonymousNameLookup 0
+  - Evidence: DC01_10.3.0.10_policyanalyzer-accountpolicy_2026-11-15.png
+- Policy Analyzer, audit policy (baseline / DC01 effective state, source "DC01 - auditpol /backup")
+  - Credential Validation: Success and Failure / Success
+  - User Account Management: Success and Failure / Success
+  - Directory Service Access: Success and Failure / Success
+  - Account Lockout: Failure / Success
+  - No Auditing on DC01 where the baseline audits: Other Account Management Events, PNP Activity, Process Creation, Directory Service Changes, Group Membership, Other Logon/Logoff Events, Detailed File Share, File Share, Other Object Access Events, Removable Storage, MPSSVC Rule-Level Policy Change, Other Policy Change Events, Sensitive Privilege Use, Security System Extension
+  - Same as baseline: Computer Account Management, Security Group Management, Logon, Special Logon, Audit Policy Change, Authentication Policy Change, Other System Events, Security State Change, System Integrity
+  - Evidence: DC01_10.3.0.10_policyanalyzer-auditpolicy1_2026-11-15.png, DC01_10.3.0.10_policyanalyzer-auditpolicy2_2026-11-15.png
+- Policy Analyzer, registry settings (baseline / DC01 effective state)
+  - NTDS LDAPServerIntegrity 2 / 1 (LDAP signing not required)
+  - NTDS LdapEnforceChannelBinding 2 / not set
+  - Lsa RestrictAnonymous 1 / 0
+  - Lsa LmCompatibilityLevel 5 / not set
+  - Lsa MSV1_0 NTLMMinClientSec and NTLMMinServerSec 537395200 / 536870912
+  - LanmanWorkstation RequireSecuritySignature 1 / 0 (SMB client signing not required)
+  - LanmanServer SMB1 0 / not set
+  - Tcpip EnableICMPRedirect 0 / 1
+  - Winlogon ScRemoveOption 1 / 0; ConsentPromptBehaviorAdmin 2 / 5; ConsentPromptBehaviorUser 0 / 3
+  - WDigest UseLogonCredential 0 / not set
+  - Same as baseline: NoLMHash 1, RestrictAnonymousSAM 1, LimitBlankPasswordUse 1, LanmanServer requiresecuritysignature 1, RestrictNullSessAccess 1, LDAPClientIntegrity 1, Netlogon requiresignorseal, requirestrongkey, sealsecurechannel and signsecurechannel 1
+  - Device Guard settings (EnableVirtualizationBasedSecurity and others): not set on DC01; LsaCfgFlags is ***CONFLICT*** inside the baseline
+  - Evidence: DC01_10.3.0.10_policyanalyzer-lsa-smb_2026-11-15.png, DC01_10.3.0.10_policyanalyzer-ldap-netlogon_2026-11-15.png, DC01_10.3.0.10_policyanalyzer-deviceguard_2026-11-15.png
+- Policy Analyzer, user rights: differences shown for SeBackupPrivilege, SeLoadDriverPrivilege, SeRemoteShutdownPrivilege, SeRestorePrivilege, SeEnableDelegationPrivilege, SeInteractiveLogonRight, SeNetworkLogonRight; SeDenyNetworkLogonRight and SeDenyRemoteInteractiveLogonRight not set on DC01
+  - The SID lists are cut off in the screenshot, so the full values still need the CSV export or the secedit file
+  - Evidence: DC01_10.3.0.10_policyanalyzer-userrights_2026-11-15.png
+- CIS-CAT Lite was also tried with the other benchmarks; every run scored 0 of 0 (Pass 0, Fail 0, Error 0, Unknown 0)
+  - Windows 10 Enterprise (21:07), Windows 11 Enterprise (21:26 and 21:43), Windows 10 Stand-alone (21:32), Google Chrome Group Policy (21:37); times from the report file names
+  - Evidence: DC01_10.3.0.10_cis-cat-win10-enterprise_2026-11-15.html, DC01_10.3.0.10_cis-cat-win11-enterprise-run1_2026-11-15.html, DC01_10.3.0.10_cis-cat-win11-enterprise-run2_2026-11-15.html, DC01_10.3.0.10_cis-cat-win10-standalone_2026-11-15.html, DC01_10.3.0.10_cis-cat-chrome_2026-11-15.html (renamed from the tool's own file names, contents unchanged)
+- Policy Analyzer table saved as text (393 lines): DC01_10.3.0.10_policyanalyzer_2026-11-15.txt
+- 2026-11-15: Phase 4 files moved from DC01 to Kali and then to scans/ (51 files: 45 check outputs, 5 CIS-CAT reports, 1 Policy Analyzer table); checked for passwords and hashes, none found
+  - Not collected in this batch: gporeport (collected later, see below) and bitlocker (manage-bde -status); the BitLocker feature is not in the installed features list
+  - Empty files (nothing to report): wsus-client, fgpp, adusers-stale, laps-schema, sysvol-cpassword, certstore, wef-subscriptions, log-agents
+- Phase 4 manual checks on DC01 (administrator PowerShell), evidence files DC01_10.3.0.10_[name]_2026-11-15.txt
+- System and patches (os, systeminfo, hotfix, wsus-client)
+  - Windows Server 2019 Standard, build 17763.1217, role Primary Domain Controller, installed 2022-08-03, last boot 2026-09-02
+  - 7 hotfixes; the newest (KB4551853) was installed 2020-06-02
+  - No Windows Update policy key, so no WSUS server is configured for DC01
+- Roles, services, software and tasks (features, services, software, schtasks)
+  - Roles: AD Domain Services, DNS Server, File Server; Windows Defender Antivirus installed
+  - Print Spooler: Running, start type Automatic (spooler)
+  - Software: Visual C++ 2015-2019 runtimes and VMware Tools 11.0.5, installed 2020-05-27
+  - One non-Microsoft task path entry: CreateExplorerShellUnelevatedTask
+- Listening ports (listening, udp-listen)
+  - TCP 5985 (WinRM) and 47001 listen on DC01 but were not open from Kali in Phase 1
+  - UDP 137, 138 and 5355 listen; UDP 161, 500 and 4500 do not
+- Domain and accounts (addomain, adforest, passpolicy, fgpp, privgroups, adusers, adusers-stale, krbtgt, adcomputers, adrecyclebin, laps-schema)
+  - Domain and forest mode Windows2016; DC01 is the only domain controller
+  - Password policy: length 7, history 0, maximum age 0 (never expires), minimum age 0, complexity on, lockout threshold 0; no fine-grained policies
+  - Domain Admins, Enterprise Admins, Schema Admins and Administrators: Administrator only; Protected Users and the operator groups are empty
+  - 4 users: Administrator (last logon 2026-11-10), Guest (disabled), krbtgt (disabled, password set 2022-08-03), user1; no enabled account unused for 90 days
+  - 7 computer accounts; WS02, WS03 and WS04 last logged on in August 2022
+  - AD Recycle Bin not enabled; no LAPS attributes in the schema
+- Group Policy (gpo-list, gpresult, secedit, applocker, sysvol-cpassword)
+  - 6 GPOs: DCs, Default Domain Controllers Policy, Default Domain Policy, Servers-all, Test1, WS-all
+  - Applied to DC01: Default Domain Controllers Policy and Default Domain Policy only
+  - AppLocker: empty policy; SYSVOL: no cpassword entries
+  - User rights (secedit): SeMachineAccountPrivilege = Authenticated Users; SeNetworkLogonRight includes Everyone; SeRemoteInteractiveLogonRight = Administrators only
+- Audit policy (auditpol): matches the Policy Analyzer result; Process Creation, Directory Service Changes, Sensitive Privilege Use, File Share and Other Account Management Events are No Auditing; Credential Validation, Kerberos and User Account Management are Success only
+- Protocol hardening (registry, smbconfig, smbshares, certstore, schannel)
+  - LDAPServerIntegrity 1; LdapEnforceChannelBinding, LmCompatibilityLevel, RunAsPPL and WDigest UseLogonCredential not set
+  - RestrictAnonymous 0, RestrictAnonymousSAM 1, EveryoneIncludesAnonymous 0, NoLMHash 1
+  - RDP UserAuthentication 1 (NLA on), SecurityLayer 2
+  - SMB: SMB1 disabled, signing required, EncryptData False; only default shares
+  - Certificate store LocalMachine\My is empty
+  - SCHANNEL: no protocol, cipher or hash settings defined, so OS defaults apply
+- Protection (defender, firewall, firewall-rules)
+  - Defender: service, antivirus and real-time protection on; signatures updated 2026-11-15
+  - Firewall: Domain, Private and Public enabled, default inbound Block, outbound Allow, LogBlocked False
+  - About 110 enabled inbound allow rules, including Remote Desktop (any profile), WinRM and the Spooler RPC rules
+- Logging and time (eventlogs, eventlog-oldest, logon-events, wef-subscriptions, log-agents, w32tm)
+  - Security log 128 MB, circular, 191677 records; oldest event 2026-10-31, about 15 days back
+  - Logon events (4624) are recorded; no event forwarding subscriptions and no log agent service found
+  - Time source: Free-running System Clock (LOCL), no external source
+- DNS (dns-zones, dns-recursion): ad.ttc60z.vle.fi and _msdcs are AD-integrated with secure updates and no zone transfer; recursion enabled
+- GPO report (Get-GPOReport -All) collected afterwards and moved to scans/; no cpassword or other password values in it
+  - Default Domain Policy (linked to the domain): password policy, lockout threshold 0, Kerberos policy with default lifetimes, anonymous SID/Name translation disabled, no LM hash storage
+  - Default Domain Controllers Policy (linked to the Domain Controllers OU): user rights assignments and the domain controller security options
+  - DCs, Servers-all, Test1 and WS-all: no settings defined (computer and user revisions 0), so no hardening is applied through Group Policy
+  - Evidence: DC01_10.3.0.10_gporeport_2026-11-15.html
+  - Default Domain Controllers Policy sets "Domain controller: LDAP server signing requirements" to None, which is the source of LDAPServerIntegrity 1
+- 2026-11-15: report.md updated with Phase 4 results (14 findings, 4 items to validate, 15 compliant controls, 6 limitations); added baseline assessment, checklist status and a validation line for each finding
+- Still to do: delete C:\Audit (evidence and tools) from DC01
+- 2026-11-16: teacher's copy of CIS-CAT Lite (Assessor v4.67.0, package dated 2026-09-30) checked on the PC without running it: same five benchmarks as v4.68.0, no Windows Server benchmark, so it was not run on DC01
+- 2026-11-16 00:46: SMBMap v1.10.7 run from Kali as user1 (read-only account)
+  - ADMIN$ and C$: NO ACCESS; IPC$, NETLOGON and SYSVOL: READ ONLY
+  - Same result as nxc --shares on 2026-11-10 and Get-SmbShare on DC01
+  - Evidence: DC01_10.3.0.10_smbmap_2026-11-16.png (the .txt file is still on Kali)

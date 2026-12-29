@@ -1,0 +1,8 @@
+# Nmap 7.99 scan initiated Tue Nov 10 16:39:23 2026 as: /usr/lib/nmap/nmap -sA -p 1-1024 --reason -oA fw_audit_v2_20261110_163632/03_ack_gw 10.2.0.1
+Nmap scan report for OPNsense.internal (10.2.0.1)
+Host is up, received arp-response (0.00012s latency).
+All 1024 scanned ports on OPNsense.internal (10.2.0.1) are in ignored states.
+Not shown: 1024 filtered tcp ports (no-response)
+MAC Address: 00:50:56:88:7C:14 (VMware)
+
+# Nmap done at Tue Nov 10 16:39:45 2026 -- 1 IP address (1 host up) scanned in 21.79 seconds

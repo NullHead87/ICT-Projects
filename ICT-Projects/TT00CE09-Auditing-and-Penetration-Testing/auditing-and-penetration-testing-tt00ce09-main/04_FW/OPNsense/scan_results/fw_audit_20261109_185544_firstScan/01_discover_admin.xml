@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.99 scan initiated Mon Nov  9 18:55:44 2026 as: /usr/lib/nmap/nmap -sn -PR -oA fw_audit_20261109_185544/01_discover_admin 10.2.0.0/24 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -sn -PR -oA fw_audit_20261109_185544/01_discover_admin 10.2.0.0/24" start="1794243344" startstr="Mon Nov  9 18:55:44 2026" version="7.99" xmloutputversion="1.05">
+<verbose level="0"/>
+<debugging level="0"/>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.1" addrtype="ipv4"/>
+<address addr="00:50:56:88:7C:14" addrtype="mac" vendor="VMware"/>
+<hostnames>
+<hostname name="OPNsense.internal" type="PTR"/>
+</hostnames>
+<times srtt="957" rttvar="5000" to="100000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.2" addrtype="ipv4"/>
+<address addr="00:50:56:98:7D:D7" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="1801" rttvar="4021" to="100000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.101" addrtype="ipv4"/>
+<address addr="00:50:56:88:3B:1A" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="3314" rttvar="5000" to="100000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.108" addrtype="ipv4"/>
+<address addr="00:50:56:88:25:80" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="1232" rttvar="5000" to="100000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.117" addrtype="ipv4"/>
+<address addr="00:50:56:88:5F:09" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="177" rttvar="5000" to="100000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.118" addrtype="ipv4"/>
+<address addr="00:50:56:88:F5:BA" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="185" rttvar="5000" to="100000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.132" addrtype="ipv4"/>
+<address addr="00:50:56:88:F7:39" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="6996" rttvar="6996" to="100000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.134" addrtype="ipv4"/>
+<address addr="00:50:56:88:82:69" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="5338" rttvar="5338" to="100000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.135" addrtype="ipv4"/>
+<address addr="00:50:56:88:89:A6" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="5490" rttvar="5490" to="100000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.136" addrtype="ipv4"/>
+<address addr="00:50:56:88:3B:52" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="5386" rttvar="5386" to="100000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.137" addrtype="ipv4"/>
+<address addr="00:50:56:88:4A:BD" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="5643" rttvar="5643" to="100000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.138" addrtype="ipv4"/>
+<address addr="00:50:56:88:5B:B8" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="5813" rttvar="5813" to="100000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.167" addrtype="ipv4"/>
+<address addr="00:50:56:88:7A:7C" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="5671" rttvar="5671" to="100000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.168" addrtype="ipv4"/>
+<address addr="00:50:56:88:F6:47" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="5530" rttvar="5530" to="100000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.169" addrtype="ipv4"/>
+<address addr="00:50:56:88:86:EE" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="4911" rttvar="5000" to="100000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.171" addrtype="ipv4"/>
+<address addr="00:50:56:88:F2:F5" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="4777" rttvar="5000" to="100000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.172" addrtype="ipv4"/>
+<address addr="00:50:56:88:ED:A1" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="5591" rttvar="5591" to="100000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.173" addrtype="ipv4"/>
+<address addr="00:50:56:88:A1:A4" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="5565" rttvar="5565" to="100000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.174" addrtype="ipv4"/>
+<address addr="00:50:56:88:43:75" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="168884" rttvar="246279" to="1154000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.175" addrtype="ipv4"/>
+<address addr="00:50:56:88:D6:00" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="5673" rttvar="5673" to="100000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.176" addrtype="ipv4"/>
+<address addr="00:50:56:88:4D:06" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="5021" rttvar="5021" to="100000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.177" addrtype="ipv4"/>
+<address addr="00:50:56:88:1C:4A" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="5708" rttvar="5708" to="100000"/>
+</host>
+<host><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.2.0.178" addrtype="ipv4"/>
+<address addr="00:50:56:88:30:47" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<times srtt="5298" rttvar="5298" to="100000"/>
+</host>
+<host><status state="up" reason="localhost-response" reason_ttl="0"/>
+<address addr="10.2.0.170" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+</host>
+<runstats><finished time="1794243348" timestr="Mon Nov  9 18:55:48 2026" summary="Nmap done at Mon Nov  9 18:55:48 2026; 256 IP addresses (24 hosts up) scanned in 3.66 seconds" elapsed="3.66" exit="success"/><hosts up="24" down="232" total="256"/>
+</runstats>
+</nmaprun>

@@ -1,0 +1,7 @@
+# Nmap 7.99 scan initiated Fri Dec 11 20:49:40 2026 as: /usr/lib/nmap/nmap -Pn -sU --top-ports 50 --reason -oN WS01_10.1.0.10_nmap-udp_2026-12-10.txt 10.1.0.10
+Nmap scan report for 10.1.0.10
+Host is up, received user-set.
+All 50 scanned ports on 10.1.0.10 are in ignored states.
+Not shown: 50 open|filtered udp ports (no-response)
+
+# Nmap done at Fri Dec 11 20:49:51 2026 -- 1 IP address (1 host up) scanned in 11.66 seconds

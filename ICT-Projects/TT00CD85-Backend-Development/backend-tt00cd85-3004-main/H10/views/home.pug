@@ -1,0 +1,30 @@
+extends layout
+
+block content
+  .hero
+    .panel
+      .eyebrow Future fleet control
+      h1.glow Ajoneuvot ja käyttäjät yhdessä näkymässä
+      p Tämä käyttöliittymä kokoaa ajoneuvot, omistajat ja lisäystoiminnot yhteen futuristiseen hallintapaneeliin. Tarkoitus on, että sovellus ei ainoastaan toimi, vaan myös jää mieleen.
+      .actions
+        a.btn.btn-primary(href="/vehicles") Näytä ajoneuvot
+        a.btn.btn-secondary(href="/users") Näytä käyttäjät
+        a.btn.btn-secondary(href="/vehicles/new") Lisää ajoneuvo
+        a.btn.btn-secondary(href="/users/new") Lisää käyttäjä
+      p.footer-note API-reitit toimivat edelleen erillään käyttöliittymästä osoitteissa /api/vehicles ja /api/users.
+    .panel
+      .eyebrow System overview
+      h2 Hallintapaneeli
+      .stats
+        .stat-card
+          .stat-number CRUD
+          .stat-label Ajoneuvot API:n kautta
+        .stat-card
+          .stat-number SQL
+          .stat-label PostgreSQL + Sequelize
+        .stat-card
+          .stat-number UI
+          .stat-label Pug-renderöinti erillisillä reiteillä
+        .stat-card
+          .stat-number 1:N
+          .stat-label Käyttäjä–ajoneuvo-suhde

@@ -1,0 +1,25 @@
+# Nmap 7.99 scan initiated Tue Nov 10 16:56:16 2026 as: /usr/lib/nmap/nmap -sU --top-ports 50 --reason -oA fw_audit_v2_20261110_163632/05_udp_10_1_0_100 10.1.0.100
+Nmap scan report for 10.1.0.100
+Host is up, received echo-reply ttl 63 (0.0013s latency).
+Not shown: 32 open|filtered udp ports (no-response)
+PORT      STATE  SERVICE        REASON
+7/udp     closed echo           port-unreach ttl 63
+135/udp   closed msrpc          port-unreach ttl 63
+445/udp   closed microsoft-ds   port-unreach ttl 63
+500/udp   closed isakmp         port-unreach ttl 63
+514/udp   closed syslog         port-unreach ttl 63
+520/udp   closed route          port-unreach ttl 63
+593/udp   closed http-rpc-epmap port-unreach ttl 63
+1025/udp  closed blackjack      port-unreach ttl 63
+1027/udp  closed unknown        port-unreach ttl 63
+1645/udp  closed radius         port-unreach ttl 63
+1646/udp  closed radacct        port-unreach ttl 63
+1701/udp  closed L2TP           port-unreach ttl 63
+2048/udp  closed dls-monitor    port-unreach ttl 63
+2049/udp  closed nfs            port-unreach ttl 63
+2222/udp  closed msantipiracy   port-unreach ttl 63
+3283/udp  closed netassistant   port-unreach ttl 63
+5060/udp  closed sip            port-unreach ttl 63
+49153/udp closed unknown        port-unreach ttl 63
+
+# Nmap done at Tue Nov 10 16:56:32 2026 -- 1 IP address (1 host up) scanned in 16.68 seconds

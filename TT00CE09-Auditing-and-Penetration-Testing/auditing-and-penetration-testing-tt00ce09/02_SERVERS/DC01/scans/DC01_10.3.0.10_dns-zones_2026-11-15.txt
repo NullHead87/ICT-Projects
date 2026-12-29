@@ -1,0 +1,10 @@
+﻿
+ZoneName                ZoneType IsDsIntegrated DynamicUpdate SecureSecondaries       
+--------                -------- -------------- ------------- -----------------       
+_msdcs.ad.ttc60z.vle.fi Primary            True Secure        NoTransfer              
+0.in-addr.arpa          Primary           False None          TransferToZoneNameServer
+127.in-addr.arpa        Primary           False None          TransferToZoneNameServer
+255.in-addr.arpa        Primary           False None          TransferToZoneNameServer
+ad.ttc60z.vle.fi        Primary            True Secure        NoTransfer              
+
+

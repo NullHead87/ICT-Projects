@@ -1,0 +1,7 @@
+# Nmap 7.99 scan initiated Tue Nov 10 17:00:48 2026 as: /usr/lib/nmap/nmap -sU --top-ports 50 --reason -oA fw_audit_v2_20261110_163632/05_udp_10_3_0_11 10.3.0.11
+Nmap scan report for 10.3.0.11
+Host is up, received echo-reply ttl 127 (0.0010s latency).
+All 50 scanned ports on 10.3.0.11 are in ignored states.
+Not shown: 50 open|filtered udp ports (no-response)
+
+# Nmap done at Tue Nov 10 17:00:50 2026 -- 1 IP address (1 host up) scanned in 2.70 seconds

@@ -1,0 +1,10 @@
+﻿
+
+Name           : ad.ttc60z.vle.fi
+ForestMode     : Windows2016Forest
+Domains        : {ad.ttc60z.vle.fi}
+GlobalCatalogs : {DC01.ad.ttc60z.vle.fi}
+SchemaMaster   : DC01.ad.ttc60z.vle.fi
+
+
+

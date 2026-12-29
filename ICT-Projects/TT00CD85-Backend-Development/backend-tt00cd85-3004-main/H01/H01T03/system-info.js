@@ -1,0 +1,14 @@
+import os from "os";
+
+function getSystemInfo() {
+  return {
+    uptimeSeconds: os.uptime(),
+    totalMemoryMB: Math.round(os.totalmem() / (1024 * 1024)),
+    platform: os.platform(),
+    architecture: os.arch(),
+    cpuCount: os.cpus().length
+  };
+}
+
+const info = getSystemInfo();
+console.log(info);

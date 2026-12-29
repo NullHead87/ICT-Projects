@@ -1,0 +1,4 @@
+# Nmap 7.99 scan initiated Tue Nov 10 17:06:11 2026 as: /usr/lib/nmap/nmap -sU --top-ports 50 --reason -oA fw_audit_v2_20261110_163632/05_udp_10_4_0_10 10.4.0.10
+Host: 10.4.0.10 ()	Status: Up
+Host: 10.4.0.10 ()	Ports: 53/open/udp//domain///, 67/open|filtered/udp//dhcps///, 68/open|filtered/udp//dhcpc///	Ignored State: filtered (47)
+# Nmap done at Tue Nov 10 17:07:09 2026 -- 1 IP address (1 host up) scanned in 57.86 seconds
