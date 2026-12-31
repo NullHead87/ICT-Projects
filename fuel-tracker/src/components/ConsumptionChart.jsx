@@ -1,3 +1,4 @@
+import { t } from '../i18n.js'
 import { useSelector } from 'react-redux'
 import {
   ResponsiveContainer,
@@ -22,7 +23,7 @@ export default function ConsumptionChart() {
     }))
 
   if (list.length === 0) {
-    return <p className="muted-text">Ei vielä riittävästi dataa käyrää varten.</p>
+    return <p className="muted-text">{t('Ei vielä riittävästi dataa käyrää varten.')}</p>
   }
 
   return (
@@ -38,7 +39,7 @@ export default function ConsumptionChart() {
           <Tooltip />
           <Line
             type="monotone"
-            dataKey="consumption"
+            dataKey="consumption" name={t('Kulutus')}
             stroke="#61dafb"
             strokeWidth={2}
             dot={{ r: 3 }}

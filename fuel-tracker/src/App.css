@@ -351,3 +351,31 @@ a {
   color: inherit;
   text-underline-offset: 4px;
 }
+
+#lang {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  cursor: pointer;
+  background: #151820;
+  color: #61dafb;
+  border: 1px solid #416579;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font: inherit;
+}
+.site-header .portfolio-link {
+  display: inline-block;
+  margin-inline: 50px;
+}
+@media (max-width: 500px) {
+  .site-header-inner .site-title {
+    font-size: 24px;
+  }
+  .nav-bar {
+    flex-wrap: wrap;
+  }
+  .text-input {
+    min-width: 0;
+  }
+}

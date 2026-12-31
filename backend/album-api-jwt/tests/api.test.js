@@ -29,7 +29,10 @@ async function getToken() {
 
 beforeAll(async () => {
   process.env.JWT_SECRET = "test-only-secret";
-  mongo = await MongoMemoryServer.create();
+  // Tests connect over loopback TCP only. Some containers disallow Unix sockets.
+  mongo = await MongoMemoryServer.create({
+    instance: { args: process.platform === "win32" ? [] : ["--nounixsocket"] }
+  });
   await mongoose.connect(mongo.getUri());
 }, 120000);
 

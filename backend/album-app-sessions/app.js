@@ -14,12 +14,19 @@ if (process.env.NODE_ENV === "production") {
   app.set("trust proxy", 1);
 }
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 const MONGO_URI = process.env.MONGO_URI;
 const SESSION_SECRET = process.env.SESSION_SECRET;
 
-if (!MONGO_URI || !SESSION_SECRET) {
-  console.error("Missing environment variables");
+if (!/^mongodb(?:\+srv)?:\/\//.test(MONGO_URI ?? "") || (SESSION_SECRET?.trim().length ?? 0) < 32) {
+  console.error("Set MONGO_URI and a random SESSION_SECRET of at least 32 characters in .env");
+  process.exit(1);
+}
+
+try {
+  await mongoose.connect(MONGO_URI);
+} catch {
+  console.error("Check MongoDB availability and MONGO_URI.");
   process.exit(1);
 }
 
@@ -40,7 +47,7 @@ app.use(
       secure: process.env.NODE_ENV === "production"
     },
     store: MongoStore.create({
-      mongoUrl: MONGO_URI
+      client: mongoose.connection.getClient()
     })
   })
 );
@@ -56,14 +63,6 @@ app.use((req, res, next) => {
 app.use("/", userRoutes);
 app.use("/", albumRoutes);
 
-mongoose
-  .connect(MONGO_URI)
-  .then(() => {
-    console.log("Connected to MongoDB");
-    app.listen(PORT, () => {
-      console.log(`Server running at http://localhost:${PORT}`);
-    });
-  })
-  .catch((error) => {
-    console.error("MongoDB connection error:", error.message);
-  });
+app.listen(PORT, "127.0.0.1", () => {
+  console.log(`Server running at http://127.0.0.1:${PORT}`);
+});

@@ -11,7 +11,13 @@ if (!username) {
   process.exit(1);
 }
 
-await mongoose.connect(process.env.MONGO_URI);
-const result = await User.updateOne({ username }, { role: "admin" });
-console.log(result.matchedCount ? `${username} is now an administrator` : "User not found");
-await mongoose.disconnect();
+try {
+  await mongoose.connect(process.env.MONGO_URI);
+  const result = await User.updateOne({ username }, { role: "admin" });
+  console.log(result.matchedCount ? "Administrator role assigned" : "User not found");
+} catch {
+  console.error("Could not update the account. Check MongoDB and MONGO_URI.");
+  process.exitCode = 1;
+} finally {
+  await mongoose.disconnect();
+}

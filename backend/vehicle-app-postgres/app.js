@@ -3,7 +3,7 @@ import "express-async-errors";
 import express from "express";
 
 const app = express();
-const { PORT } = process.env;
+const { PORT = 5001 } = process.env;
 
 import sequelize from "./db/postgres.js";
 import vehicles from "./routes/vehicles.js";
@@ -23,10 +23,12 @@ app.use("/api/users", users);
 
 app.use(errorHandler);
 
-const eraseDatabaseOnSync = process.env.ERASE === "true";
-
-sequelize.sync({ force: eraseDatabaseOnSync }).then(() => {
-  app.listen(PORT, () => {
-    console.log(`Server is listening on port ${PORT}...`);
+try {
+  await sequelize.sync();
+  app.listen(PORT, "127.0.0.1", () => {
+    console.log(`Server running at http://127.0.0.1:${PORT}`);
   });
-});
+} catch {
+  console.error("Check PostgreSQL availability, DATABASE_URL and DB_SSL.");
+  process.exit(1);
+}

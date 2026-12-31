@@ -1,3 +1,4 @@
+import { t, lang } from '../i18n.js'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { logout } from '../features/auth/authSlice.js'
@@ -17,9 +18,9 @@ export default function Layout({ children }) {
     <div className="app-shell">
       <header className="site-header">
         <div className="site-header-inner">
-          <a className="portfolio-link" href="https://kjankala.fi/">Takaisin portfolioon</a>
+          <a className="portfolio-link" href={`https://kjankala.fi/?lang=${lang}#more`}>{t('Takaisin portfolioon')}</a>
           <h1 className="site-title">Fuel Tracker</h1>
-          <p className="site-subtitle">Seuraa autojesi kulutusta ja kustannuksia</p>
+          <p className="site-subtitle">{t('Seuraa autojesi kulutusta ja kustannuksia')}</p>
           <nav className="site-nav">
             {isAuthenticated && (
               <>
@@ -29,7 +30,7 @@ export default function Layout({ children }) {
                     location.pathname === '/summary' ? 'nav-link nav-link-active' : 'nav-link'
                   }
                 >
-                  Yhteenveto
+                  {t('Yhteenveto')}
                 </Link>
                 <Link
                   to="/refuels"
@@ -37,7 +38,7 @@ export default function Layout({ children }) {
                     location.pathname === '/refuels' ? 'nav-link nav-link-active' : 'nav-link'
                   }
                 >
-                  Lisää tankkaus
+                  {t('Lisää tankkaus')}
                 </Link>
               </>
             )}
@@ -48,12 +49,12 @@ export default function Layout({ children }) {
                   location.pathname === '/login' ? 'nav-link nav-link-active' : 'nav-link'
                 }
               >
-                Aloitus
+                {t('Aloitus')}
               </Link>
             )}
             {isAuthenticated && (
               <button className="nav-button" onClick={handleLogout}>
-                Lopeta demo
+                {t('Lopeta demo')}
               </button>
             )}
           </nav>

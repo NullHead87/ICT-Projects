@@ -1,3 +1,5 @@
+import { t, fuelCar } from '../i18n.js'
+import { localDate, validateFill } from '../lib/validation.js'
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { addCar, addRefuel, setSelectedCar } from '../features/fuel/fuelSlice.js'
@@ -7,7 +9,9 @@ export default function RefuelForm() {
   const cars = useSelector(state => state.fuel.cars)
   const selectedCar = useSelector(state => state.fuel.selectedCar)
 
-  const today = new Date().toISOString().slice(0, 10)
+  const refuels = useSelector(state => state.fuel.refuels)
+  const [error, setError] = useState('')
+  const today = localDate()
 
   const [date, setDate] = useState(today)
   const [odometer, setOdometer] = useState('')
@@ -21,25 +25,30 @@ export default function RefuelForm() {
     dispatch(addCar(trimmed))
     dispatch(setSelectedCar(trimmed))
     setNewCarName('')
+    setError('')
   }
 
   const handleSubmit = e => {
     e.preventDefault()
-    if (!selectedCar) return
-    const odometerNumber = parseFloat(odometer)
-    const litersNumber = parseFloat(liters)
-    const priceNumber = parseFloat(pricePerLiter)
-    if (!(odometerNumber >= 0 && litersNumber > 0 && priceNumber > 0)) return
-    dispatch(
-      addRefuel({
-        date,
-        car: selectedCar,
-        odometerKm: odometerNumber,
-        liters: litersNumber,
-        pricePerLiter: priceNumber,
-        cost: litersNumber * priceNumber
-      })
-    )
+    const row = {
+      car: selectedCar,
+      date,
+      odometerKm: odometer === '' ? NaN : Number(odometer),
+      liters: Number(liters),
+      pricePerLiter: Number(pricePerLiter)
+    }
+    const issue = validateFill(row, refuels)
+    if (issue) {
+      setError({
+        date: 'Tarkista päivämäärä. Se ei voi olla tulevaisuudessa.',
+        values: 'Tarkista mittarilukema, litrat ja hinta.',
+        duplicate: 'Tällä autolla on jo sama mittarilukema.',
+        order: 'Mittarilukema ei sovi valittuun päivämäärään.'
+      }[issue])
+      return
+    }
+    setError('')
+    dispatch(addRefuel({ ...row, cost: row.liters * row.pricePerLiter }))
     setDate(today)
     setOdometer('')
     setLiters('')
@@ -48,19 +57,19 @@ export default function RefuelForm() {
 
   return (
     <div className="card">
-      <h3 className="card-title">Uusi tankkaus</h3>
+      <h3 className="card-title">{t('Uusi tankkaus')}</h3>
 
       <div className="car-row">
         <label className="field-label">
-          Valitse auto
+          {t('Valitse auto')}
           <select
             value={selectedCar || ''}
-            onChange={e => dispatch(setSelectedCar(e.target.value))}
+            onChange={e => { setError(''); dispatch(setSelectedCar(e.target.value)) }}
             className="text-input"
           >
             {cars.map(car => (
               <option key={car} value={car}>
-                {car}
+                {fuelCar(car)}
               </option>
             ))}
           </select>
@@ -69,36 +78,38 @@ export default function RefuelForm() {
 
       <div className="car-row">
         <label className="field-label">
-          Lisää uusi auto
+          {t('Lisää uusi auto')}
           <div className="inline-row">
             <input
               type="text"
               value={newCarName}
               onChange={e => setNewCarName(e.target.value)}
               className="text-input"
-              placeholder="Esim. BMW X3"
+              placeholder={t('Esim. BMW X3')}
             />
             <button type="button" onClick={handleAddCar} className="btn btn-secondary">
-              Lisää
+              {t('Lisää')}
             </button>
           </div>
         </label>
       </div>
 
-      <form onSubmit={handleSubmit} className="refuel-form">
+      <p className="hint-text">{t('Täytä tankki joka kerta, jotta kulutus lasketaan oikein.')}</p>
+      {error && <p role="alert" className="error-text">{t(error)}</p>}
+      <form onChange={() => setError('')} onSubmit={handleSubmit} className="refuel-form">
         <label className="field-label">
-          Päivämäärä
+          {t('Päivämäärä')}
           <input
-            type="date"
+            type="date" required max={today}
             value={date}
             onChange={e => setDate(e.target.value)}
             className="text-input"
           />
         </label>
         <label className="field-label">
-          Mittarilukema (km)
+          {t('Mittarilukema (km)')}
           <input
-            type="number"
+            type="number" required
             value={odometer}
             onChange={e => setOdometer(e.target.value)}
             className="text-input"
@@ -106,9 +117,9 @@ export default function RefuelForm() {
           />
         </label>
         <label className="field-label">
-          Litrat (L)
+          {t('Litrat (L)')}
           <input
-            type="number"
+            type="number" required
             value={liters}
             onChange={e => setLiters(e.target.value)}
             className="text-input"
@@ -117,9 +128,9 @@ export default function RefuelForm() {
           />
         </label>
         <label className="field-label">
-          Hinta per litra (€)
+          {t('Hinta per litra (€)')}
           <input
-            type="number"
+            type="number" required
             value={pricePerLiter}
             onChange={e => setPricePerLiter(e.target.value)}
             className="text-input"
@@ -128,7 +139,7 @@ export default function RefuelForm() {
           />
         </label>
         <button type="submit" className="btn btn-primary full-width">
-          Tallenna tankkaus
+          {t('Tallenna tankkaus')}
         </button>
       </form>
     </div>

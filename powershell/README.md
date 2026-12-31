@@ -12,5 +12,5 @@ Two scripts developed from the exercises of a scripting and automation course at
 .\Export-LocalUserReport.ps1 -Path .\localusers.csv
 ```
 
-The original exercise created accounts without a password. This version requires one.
+The original exercise created accounts without a password. This version prompts separately for each account after confirmation. Use unique passwords. Duplicate generated names are skipped, including in the dry run.
 Creating users and registering an event source need an elevated session.

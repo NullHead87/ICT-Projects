@@ -1,3 +1,4 @@
+import { t, fuelCar } from '../i18n.js'
 import { useDispatch, useSelector } from 'react-redux'
 import { withDistances } from '../lib/consumption.js'
 import { removeRefuel } from '../features/fuel/fuelSlice.js'
@@ -12,25 +13,25 @@ export default function RefuelList() {
   if (list.length === 0) {
     return (
       <div className="card">
-        <h3 className="card-title">Tankkaukset</h3>
-        <p className="muted-text">Ei tankkauksia valitulle autolle.</p>
+        <h3 className="card-title">{t('Tankkaukset')}</h3>
+        <p className="muted-text">{t('Ei tankkauksia valitulle autolle.')}</p>
       </div>
     )
   }
 
   return (
     <div className="card">
-      <h3 className="card-title">Tankkaukset – {selectedCar}</h3>
+      <h3 className="card-title">{t('Tankkaukset – ')}{fuelCar(selectedCar)}</h3>
       <div className="table-wrapper">
         <table className="refuel-table">
           <thead>
             <tr>
-              <th>Pvm</th>
-              <th>Mittari (km)</th>
-              <th>Ajo (km)</th>
-              <th>Litrat</th>
+              <th>{t('Pvm')}</th>
+              <th>{t('Mittari (km)')}</th>
+              <th>{t('Ajo (km)')}</th>
+              <th>{t('Litrat')}</th>
               <th>€/L</th>
-              <th>Kustannus €</th>
+              <th>{t('Kustannus €')}</th>
               <th>L/100km</th>
               <th></th>
             </tr>
@@ -50,7 +51,7 @@ export default function RefuelList() {
                     className="btn btn-danger btn-small"
                     onClick={() => dispatch(removeRefuel(ref.id))}
                   >
-                    Poista
+                    {t('Poista')}
                   </button>
                 </td>
               </tr>
