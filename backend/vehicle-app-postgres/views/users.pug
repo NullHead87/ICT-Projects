@@ -1,0 +1,25 @@
+extends layout
+
+block content
+  .page-header
+    .eyebrow User registry
+    h1.glow #{title}
+    p Jokaisen käyttäjän alta näkyvät hänelle kuuluvat ajoneuvot.
+  .panel
+    .actions
+      a.btn.btn-primary(href="/users/new") Lisää uusi käyttäjä
+      a.btn.btn-secondary(href="/vehicles") Siirry ajoneuvoihin
+    if users.length
+      .cards
+        each user in users
+          .user-card
+            .card-title= user.name
+            p.muted @#{user.username}
+            if user.vehicles && user.vehicles.length
+              ul.inline-list
+                each vehicle in user.vehicles
+                  li #{vehicle.make} #{vehicle.model} — #{vehicle.license_plate}
+            else
+              p.muted Käyttäjällä ei ole vielä ajoneuvoja.
+    else
+      p Yhtään käyttäjää ei löytynyt vielä.

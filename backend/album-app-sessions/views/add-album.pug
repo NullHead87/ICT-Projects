@@ -1,0 +1,32 @@
+extends layout
+
+block content
+  if user && user.role !== "admin"
+    h2 Access Denied
+    p Only admins can add albums.
+    a(href="/") Back to home
+  else
+    h1 Add Album
+    form(action="/albums" method="POST")
+      div
+        label(for="artist") Artist
+        input(type="text" name="artist" required)
+
+      div
+        label(for="title") Title
+        input(type="text" name="title" required)
+
+      div
+        label(for="year") Year
+        input(type="number" name="year" required)
+
+      div
+        label(for="genre") Genre
+        input(type="text" name="genre" required)
+
+      div
+        label(for="tracks") Tracks
+        input(type="number" name="tracks" required)
+
+      div
+        button(type="submit") Add Album

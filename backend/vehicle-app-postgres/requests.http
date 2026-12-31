@@ -1,0 +1,94 @@
+### Vehicle 1 to user
+POST http://localhost:5001/api/vehicles/
+Content-Type: application/json
+
+{
+  "make": "Nissan",
+  "model": "Skyline",
+  "type": "Coupe",
+  "license_plate": "2fast4u",
+  "commissioned": true,
+  "userId": "d13d533d-763d-47de-968a-2872defb2b94"
+}
+
+### Vehicle 2 to user
+POST http://localhost:5001/api/vehicles/
+Content-Type: application/json
+
+{
+  "make": "Audi",
+  "model": "A6",
+  "type": "Passenger car",
+  "license_plate": "AAA-126",
+  "commissioned": true,
+  "userId": "bc5503e1-30b9-498c-866b-4e19fbd2eeb0"
+}
+
+### GET all users
+GET http://localhost:5001/api/users/
+
+### POST user
+POST http://localhost:5001/api/users/
+Content-Type: application/json
+
+{
+  "name": "Ken Guru",
+  "username": "ken"
+}
+
+### POST user 2
+POST http://localhost:5001/api/users/
+Content-Type: application/json
+
+{
+  "name": "Tino Saurus",
+  "username": "tino"
+}
+
+### POST vehicle 1
+POST http://localhost:5001/api/vehicles/
+Content-Type: application/json
+
+{
+  "type": "Wagon",
+  "make": "Audi",
+  "model": "A6",
+  "commissioned": false,
+  "license_plate": "DEF-124"
+}
+
+### POST vehicle 2
+POST http://localhost:5001/api/vehicles/
+Content-Type: application/json
+
+{
+  "type": "Sedan",
+  "make": "VW",
+  "model": "Passat",
+  "commissioned": true,
+  "license_plate": "ABC-123"
+}
+
+### POST vehicle 3
+POST http://localhost:5001/api/vehicles/
+Content-Type: application/json
+
+{
+  "type": "Coupe",
+  "make": "Nissan",
+  "model": "Skyline",
+  "commissioned": true,
+  "license_plate": "2fast4u"
+}
+
+### GET vehicles
+GET http://localhost:5001/api/vehicles/
+
+### GET one vehicle
+GET http://localhost:5001/api/vehicles/PASTE_ID_HERE
+
+### PUT chance commissioned
+PUT http://localhost:5001/api/vehicles/PASTE_ID_HERE
+
+### DELETE vehicle
+DELETE http://localhost:5001/api/vehicles/ac742a55-c941-4c99-a3f0-84a07e508de4

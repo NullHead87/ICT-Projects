@@ -1,0 +1,30 @@
+@host = http://localhost:3000
+@token = PASTE_TOKEN_FROM_LOGIN
+
+### Register
+POST {{host}}/register
+Content-Type: application/json
+
+{ "name": "Test User", "email": "test@example.com", "password": "change-me", "password_confirmation": "change-me" }
+
+### Log in
+POST {{host}}/login
+Content-Type: application/json
+
+{ "email": "test@example.com", "password": "change-me" }
+
+### List albums (public)
+GET {{host}}/albums?sort=year&page=1&limit=5
+
+### Create album without a token (401)
+POST {{host}}/albums
+Content-Type: application/json
+
+{ "artist": "Toto", "title": "Toto IV", "trackCount": 10, "year": 1982, "genre": "Rock" }
+
+### Create album with a token (201)
+POST {{host}}/albums
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "artist": "Toto", "title": "Toto IV", "trackCount": 10, "year": 1982, "genre": "Rock" }
