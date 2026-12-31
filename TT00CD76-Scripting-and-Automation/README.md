@@ -1,7 +1,14 @@
-# Scripting and Automation
+# Skriptaus ja automaatio
 
-[tt00cd76](tt00cd76/) — Selected files from the GitLab export.
+Kurssilla harjoittelin tiedostojen käsittelyä, komentorivin syötteitä ja toistuvien ylläpitotehtävien automatisointia.
 
-[PowerShell](Portfolio/PowerShell/README.md) · [Bash](Portfolio/Bash/README.md)
+## Mistä aloittaa?
 
-[All courses](../README.md)
+- **[PowerShell-funktio](tt00cd76-master/powershell/powershell-4/task1.ps1)** — Tiedostojen suodatus päätteen perusteella.
+- **[Bash ja taulukot](tt00cd76-master/shell/shell-3/task3.md)** — Syötteiden kerääminen ja tulostaminen.
+- **[PowerShell-harjoitukset](tt00cd76-master/powershell/)** — Kaikki tehtäväsarjat.
+- **[Shell-harjoitukset](tt00cd76-master/shell/)** — Tehtävät ja ratkaisut Markdown-muodossa.
+
+Osa skripteistä muuttaa tiedostoja tai paikallisia käyttäjätilejä. Tarkista polut ja komennot ennen käyttöä erillisessä harjoitusympäristössä.
+
+[Kaikki kurssitiedostot](tt00cd76-master/) · [Takaisin etusivulle](../README.md)

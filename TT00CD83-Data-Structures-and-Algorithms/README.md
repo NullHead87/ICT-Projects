@@ -1,7 +1,13 @@
-# Data Structures and Algorithms
+# Tietorakenteet ja algoritmit
 
-[dsa-assignments-spring-2026](dsa-assignments-spring-2026/) — Selected files from the GitLab export.
+Vertailin Pythonilla, miten opiskelijatietueen haku tunnisteella eroaa listassa ja sanakirjassa.
 
-[Python-DSA](Portfolio/Python-DSA/README.md)
+## Mistä aloittaa?
 
-[All courses](../README.md)
+- **[Hakuvertailu](dsa-assignments-spring-2026-main/optional_project/project.py)** — Testiaineiston muodostus, haku ja ajan mittaaminen.
+- **[Viikkoharjoitukset](dsa-assignments-spring-2026-main/weekly_exercises/)** — Pienemmät ohjelmointitehtävät.
+- **[Tehtäväsarjat](dsa-assignments-spring-2026-main/assignments/)** — Jupyter-muistikirjat.
+
+Ohjelma mittaa saman haun 1 000 kertaa. Tulosta tulkittaessa kannattaa huomioida, mistä kohdasta listaa tietue löytyy ja mitä tietorakenteen luominen maksaa.
+
+[Kaikki kurssitiedostot](dsa-assignments-spring-2026-main/) · [Takaisin etusivulle](../README.md)

@@ -1,18 +1,37 @@
-# ICT Projects · Kari Jänkälä
+# Kari Jänkälä · ICT-projektit
 
-Selected work from my ICT engineering studies at JAMK. I specialise in cybersecurity, with an interest in audit reporting, risk management and software development.
+Opiskelen tieto- ja viestintätekniikkaa Jyväskylän ammattikorkeakoulussa ja suuntaudun kyberturvallisuuteen. Minua kiinnostaa, miten teknisestä havainnosta päästään perusteltuun korjaukseen ja miten sen vaikutusta seurataan.
 
-| Course | Project | Highlights |
-| --- | --- | --- |
-| [Auditing and Penetration Testing](TT00CE09-Auditing-and-Penetration-Testing/README.md) | [auditing-and-penetration-testing-tt00ce09](TT00CE09-Auditing-and-Penetration-Testing/auditing-and-penetration-testing-tt00ce09/) | [WSUS](TT00CE09-Auditing-and-Penetration-Testing/auditing-and-penetration-testing-tt00ce09/WSUS-Audit.pdf) · [SRV01](TT00CE09-Auditing-and-Penetration-Testing/auditing-and-penetration-testing-tt00ce09/SRV01-Audit.pdf) · [Network controls](TT00CE09-Auditing-and-Penetration-Testing/auditing-and-penetration-testing-tt00ce09/Network-Security/Controls.csv) |
-| [Cyber Security Management](TT00CE07-Cyber-Security-Management/README.md) | [Pilvikeskus-ISMS](TT00CE07-Cyber-Security-Management/Pilvikeskus-ISMS/) | [ISMS overview](TT00CE07-Cyber-Security-Management/Pilvikeskus-ISMS/README.md) |
-| [Cryptography](Cryptography/README.md) | [TRNG](Cryptography/TRNG/) | [Finnish report](Cryptography/TRNG/TRNG-Report-FI.pdf) |
-| [Project Management · ECSP1](TT00CD82-Project-Management/README.md) | [core](TT00CD82-Project-Management/core/) | [Plan](TT00CD82-Project-Management/core/Project-Plan.pdf) · [Requirements](TT00CD82-Project-Management/core/Requirements.pdf) · [Budget](TT00CD82-Project-Management/core/Budget.pdf) |
-| [Scripting and Automation](TT00CD76-Scripting-and-Automation/README.md) | [tt00cd76](TT00CD76-Scripting-and-Automation/tt00cd76/) | [PowerShell](TT00CD76-Scripting-and-Automation/Portfolio/PowerShell/README.md) · [Bash](TT00CD76-Scripting-and-Automation/Portfolio/Bash/README.md) |
-| [Frontend Development](Frontend-Development/README.md) | [frontend-exercises](Frontend-Development/frontend-exercises/) | [Fuel-Tracker](Frontend-Development/Portfolio/Fuel-Tracker/README.md) |
-| [Backend Development](TT00CD85-Backend-Development/README.md) | [backend-tt00cd85-3004](TT00CD85-Backend-Development/backend-tt00cd85-3004/) | [Todo-API](TT00CD85-Backend-Development/Portfolio/Todo-API/README.md) |
-| [Data Structures and Algorithms](TT00CD83-Data-Structures-and-Algorithms/README.md) | [dsa-assignments-spring-2026](TT00CD83-Data-Structures-and-Algorithms/dsa-assignments-spring-2026/) | [Python-DSA](TT00CD83-Data-Structures-and-Algorithms/Portfolio/Python-DSA/README.md) |
+## Kolme työnäytettä
 
-The six GitLab projects are curated snapshots. Group evidence, credentials and private records are excluded. The ISMS overview and randomness report are separate coursework.
+### 1. Miten Windows-palvelinten päivitykset saadaan ajan tasalle?
 
-Folders named **Portfolio** contain adapted examples. [Verification notes](TESTING.md) cover those versions only.
+Auditoin ryhmätyössä kaksi Windows-palvelinta. Vertailin päivityspalvelun asetuksia ja palvelimilta puuttuvia päivityksiä. Raporteissa erotan vahvistetut havainnot jatkoselvitystä vaativista kysymyksistä.
+
+[WSUS-raportti](TT00CE09-Auditing-and-Penetration-Testing/auditing-and-penetration-testing-tt00ce09-main/02_SERVERS/WSUS/report.md) · [SRV01-raportti](TT00CE09-Auditing-and-Penetration-Testing/auditing-and-penetration-testing-tt00ce09-main/02_SERVERS/SRV01/report.md) · [Koko ryhmän työnjako ja raportit](TT00CE09-Auditing-and-Penetration-Testing/)
+
+### 2. Kuka vastaa pilvipalvelun tietoturvariskeistä?
+
+Suunnittelimme parityönä Pilvikeskus Oy:n tietoturvan hallintajärjestelmän. Raportin sivulta 15 alkava riskirekisteri ja sivun 39 kehityssuunnitelma näyttävät, miten riskit ohjaavat työn priorisointia.
+
+[Avaa ISMS-suunnitelma (PDF, 47 s.)](TT00CE07-Cyber-Security-Management/TT00CE07_Final_ISMS_AG3021%281%29.pdf) · [Etsi aihe sivunumeron mukaan](TT00CE07-Cyber-Security-Management/)
+
+### 3. Miten käyttäjän lisäämä tehtävä tallentuu?
+
+Rakensin tehtävälistan selaimesta palvelimelle asti. Yhden pyynnön kulkua voi seurata suoraan lähdekoodista.
+
+[Käyttöliittymä](TT00CD85-Backend-Development/backend-tt00cd85-3004-main/harjoitusty%C3%B6/public/script.js) → [REST-reitit](TT00CD85-Backend-Development/backend-tt00cd85-3004-main/harjoitusty%C3%B6/routes/todos.js) → [Tallennus](TT00CD85-Backend-Development/backend-tt00cd85-3004-main/harjoitusty%C3%B6/controllers/todoController.js)
+
+## Kaikki kurssit
+
+| Kurssi | Sisältö |
+| --- | --- |
+| [Tietoturva-auditointi](TT00CE09-Auditing-and-Penetration-Testing/) | Kahdeksan järjestelmän arviointi ja korjausehdotukset |
+| [Kyberturvallisuuden hallinta](TT00CE07-Cyber-Security-Management/) | Riskienhallinta, vastuut ja jatkuvuus |
+| [Projektinhallinta](TT00CD82-Project-Management/) | Verkkokaupan vaatimukset, projektisuunnitelma ja budjetti |
+| [Skriptaus ja automaatio](TT00CD76-Scripting-and-Automation/) | PowerShell ja Bash |
+| [Käyttöliittymäkehitys](Frontend-Development/) | Fuel Tracker · React ja Redux Toolkit |
+| [Palvelinkehitys](TT00CD85-Backend-Development/) | Todo API · Node.js ja Express |
+| [Tietorakenteet ja algoritmit](TT00CD83-Data-Structures-and-Algorithms/) | Python ja hakunopeuksien vertailu |
+
+> **Yksityinen opintoarkisto.** Mukana on alkuperäisiä ympäristöasetuksia, opiskelijatietoja ja auditoinnin todistusaineistoa. Pidä arkisto yksityisenä. Ulkoisten palvelujen ja kurssitunnusten toimivuutta ei ole varmistettu.
