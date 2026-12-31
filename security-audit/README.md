@@ -15,14 +15,33 @@ against a custom checklist. The audit was authorised, read-only and did not incl
 | SRV01, Windows Server 2019 | Auditor | 14 | 3 / 8 / 3 | [srv01.md](reports/srv01.md) |
 | WS01, Windows 11 | Auditor together with a teammate | 13 | 2 / 8 / 3 | [ws01.md](reports/ws01.md) |
 
-The other systems were audited by the other group members and are not included here.
+I audited the two servers independently and worked with a teammate on WS01.
+Together, these reports cover 38 findings — 25 on the servers and 13 on the workstation.
+The other team members audited the remaining systems.
 
-## Method
+## How we collected and assessed evidence
 
-1. Scan from the network (Nmap, sslscan) and with credentials (Nessus Essentials).
-2. Check every scanner result on the host with PowerShell and built-in Windows tools.
-3. Separate confirmed findings from items that need more information.
-4. Rate the risk, recommend a fix and record what was not tested.
+**Windows servers (WSUS and SRV01).** I ran credentialed Nessus Essentials scans on both
+servers and used Nmap to review network services. I compared the results with local
+settings and software versions using PowerShell and built-in Windows tools.
+
+**Windows workstation (WS01).** My teammate and I combined network checks with Nmap
+and sslscan, a local CIS-CAT Lite assessment and a manual configuration review.
+We used Nessus only on the servers.
+
+For each finding, the reports describe the evidence, the risk and the recommended action.
+They also identify what we could not verify.
+
+### PowerShell automation on WS01
+
+I wrote a PowerShell script to collect local evidence across 26 areas, including
+Windows updates, disk encryption, firewall settings and event logging. It also generated
+a Group Policy report and packaged the files in a ZIP archive for review.
+
+This saved me from running each check by hand and kept the evidence organised by topic.
+We reviewed the results ourselves to determine which observations warranted a finding.
+The script and raw evidence are kept private. The [WS01 report](reports/ws01.md)
+documents the assessment and its limitations.
 
 ## Example: CVE-2025-59287 on the WSUS server
 
