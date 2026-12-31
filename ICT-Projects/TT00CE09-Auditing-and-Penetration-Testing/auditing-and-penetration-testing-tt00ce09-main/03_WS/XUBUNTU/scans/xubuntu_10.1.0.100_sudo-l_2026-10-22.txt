@@ -1,7 +1,0 @@
-Matching Defaults entries for user on user-virtual-machine:
-    env_reset, mail_badpass,
-    secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin\:/snap/bin,
-    use_pty
-
-User user may run the following commands on user-virtual-machine:
-    (ALL : ALL) ALL

@@ -1,4 +1,0 @@
-# Nmap 7.99 scan initiated Tue Nov 10 17:00:51 2026 as: /usr/lib/nmap/nmap -sV --script vuln,firewall-bypass -Pn --reason -oA fw_audit_v2_20261110_163632/05_vuln_10_3_0_11 10.3.0.11
-Host: 10.3.0.11 ()	Status: Up
-Host: 10.3.0.11 ()	Ports: 80/open/tcp//http//Microsoft IIS httpd 10.0/, 135/open/tcp//msrpc//Microsoft Windows RPC/, 139/open/tcp//netbios-ssn//Microsoft Windows netbios-ssn/, 445/open/tcp//microsoft-ds?///, 3389/open/tcp//ms-wbt-server//Microsoft Terminal Services/	Ignored State: filtered (995)
-# Nmap done at Tue Nov 10 17:03:18 2026 -- 1 IP address (1 host up) scanned in 147.65 seconds

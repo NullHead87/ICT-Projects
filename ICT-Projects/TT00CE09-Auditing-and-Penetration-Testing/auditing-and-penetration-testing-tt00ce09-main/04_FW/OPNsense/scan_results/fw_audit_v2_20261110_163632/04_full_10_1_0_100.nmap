@@ -1,8 +1,0 @@
-# Nmap 7.99 scan initiated Tue Nov 10 16:43:03 2026 as: /usr/lib/nmap/nmap -sS -Pn -p- --open --reason -T4 -oA fw_audit_v2_20261110_163632/04_full_10_1_0_100 10.1.0.100
-Nmap scan report for 10.1.0.100
-Host is up, received user-set (0.0011s latency).
-Not shown: 65534 closed tcp ports (reset)
-PORT   STATE SERVICE REASON
-22/tcp open  ssh     syn-ack ttl 63
-
-# Nmap done at Tue Nov 10 16:43:06 2026 -- 1 IP address (1 host up) scanned in 3.51 seconds

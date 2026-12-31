@@ -1,4 +1,0 @@
-# Nmap 7.99 scan initiated Tue Nov 10 16:43:06 2026 as: /usr/lib/nmap/nmap -sS -Pn -p- --open --reason -T4 -oA fw_audit_v2_20261110_163632/04_full_10_3_0_1 10.3.0.1
-Host: 10.3.0.1 ()	Status: Up
-Host: 10.3.0.1 ()	Ports: 53/open/tcp//domain///, 80/open/tcp//http///, 443/open/tcp//https///	Ignored State: filtered (65532)
-# Nmap done at Tue Nov 10 16:44:34 2026 -- 1 IP address (1 host up) scanned in 87.91 seconds

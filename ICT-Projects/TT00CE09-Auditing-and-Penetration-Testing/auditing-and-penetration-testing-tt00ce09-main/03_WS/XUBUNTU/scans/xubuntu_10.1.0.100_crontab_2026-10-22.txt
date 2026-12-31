@@ -1,2 +1,0 @@
-no crontab for user
-no crontab for root

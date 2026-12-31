@@ -1,4 +1,0 @@
-# Nmap 7.99 scan initiated Tue Nov 10 17:07:09 2026 as: /usr/lib/nmap/nmap -sV --script vuln,firewall-bypass -Pn --reason -oA fw_audit_v2_20261110_163632/05_vuln_10_4_0_10 10.4.0.10
-Host: 10.4.0.10 ()	Status: Up
-Host: 10.4.0.10 ()	Ports: 22/open/tcp//ssh//OpenSSH 8.0 (protocol 2.0)/, 53/open/tcp//domain//ISC BIND 9.11.36 (RedHat Enterprise Linux 8)/	Ignored State: filtered (998)
-# Nmap done at Tue Nov 10 17:07:32 2026 -- 1 IP address (1 host up) scanned in 23.13 seconds

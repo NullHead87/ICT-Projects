@@ -1,4 +1,0 @@
-# Nmap 7.99 scan initiated Tue Nov 10 16:59:37 2026 as: /usr/lib/nmap/nmap -sV --script vuln,firewall-bypass -Pn --reason -oA fw_audit_v2_20261110_163632/05_vuln_10_3_0_10 10.3.0.10
-Host: 10.3.0.10 ()	Status: Up
-Host: 10.3.0.10 ()	Ports: 53/open/tcp//domain//(generic dns response: SERVFAIL)/, 88/open/tcp//kerberos-sec//Microsoft Windows Kerberos (server time: 2026-11-10 14:59:04Z)/, 135/open/tcp//msrpc//Microsoft Windows RPC/, 139/open/tcp//netbios-ssn//Microsoft Windows netbios-ssn/, 389/open/tcp//ldap///, 445/open/tcp//microsoft-ds?///, 464/open/tcp//kpasswd5?///, 593/open/tcp//ncacn_http//Microsoft Windows RPC over HTTP 1.0/, 636/open/tcp//tcpwrapped///, 3268/open/tcp//ldap///, 3269/open/tcp//tcpwrapped///, 3389/open/tcp//ms-wbt-server//Microsoft Terminal Services/	Ignored State: filtered (988)
-# Nmap done at Tue Nov 10 17:00:48 2026 -- 1 IP address (1 host up) scanned in 70.84 seconds

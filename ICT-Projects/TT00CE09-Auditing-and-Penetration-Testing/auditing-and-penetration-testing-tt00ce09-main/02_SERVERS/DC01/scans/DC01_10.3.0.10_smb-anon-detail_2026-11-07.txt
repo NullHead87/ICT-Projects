@@ -1,4 +1,0 @@
-SMB                      10.3.0.10       445    DC01             [*] Windows 10 / Server 2019 Build 17763 x64 (name:DC01) (domain:ad.ttc60z.vle.fi) (signing:True) (SMBv1:None) (Null Auth:True)
-SMB                      10.3.0.10       445    DC01             [+] ad.ttc60z.vle.fi\: 
-SMB                      10.3.0.10       445    DC01             [*] Windows 10 / Server 2019 Build 17763 x64 (name:DC01) (domain:ad.ttc60z.vle.fi) (signing:True) (SMBv1:None) (Null Auth:True)
-SMB                      10.3.0.10       445    DC01             [+] ad.ttc60z.vle.fi\: 

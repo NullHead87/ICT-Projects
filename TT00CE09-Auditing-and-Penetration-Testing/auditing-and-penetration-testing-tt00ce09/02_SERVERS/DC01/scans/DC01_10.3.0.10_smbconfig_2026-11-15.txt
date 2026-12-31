@@ -1,8 +1,0 @@
-﻿
-
-EnableSMB1Protocol       : False
-RequireSecuritySignature : True
-EncryptData              : False
-
-
-

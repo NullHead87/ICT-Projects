@@ -1,9 +1,0 @@
-# Nmap 7.99 scan initiated Tue Nov 17 21:44:35 2026 as: /usr/lib/nmap/nmap --script=vuln -p 22,53 -oN NS1_10.4.0.10_nmap_vuln.txt 10.4.0.10
-Nmap scan report for 10.4.0.10
-Host is up (0.0023s latency).
-
-PORT   STATE SERVICE
-22/tcp open  ssh
-53/tcp open  domain
-
-# Nmap done at Tue Nov 17 21:45:00 2026 -- 1 IP address (1 host up) scanned in 25.00 seconds

@@ -1,8 +1,0 @@
-﻿
-Start
------
-    3
-If empty: no removable storage policy
-
-
-

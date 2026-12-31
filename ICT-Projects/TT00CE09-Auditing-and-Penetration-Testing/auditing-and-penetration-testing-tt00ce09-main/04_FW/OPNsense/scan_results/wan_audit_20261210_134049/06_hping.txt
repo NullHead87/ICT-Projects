@@ -1,5 +1,0 @@
-wan_audit.sh: line 68: hping3: command not found
-wan_audit.sh: line 68: hping3: command not found
-wan_audit.sh: line 68: hping3: command not found
-wan_audit.sh: line 68: hping3: command not found
-wan_audit.sh: line 68: hping3: command not found

@@ -1,4 +1,0 @@
-# Nmap 7.99 scan initiated Tue Nov 10 17:07:32 2026 as: /usr/lib/nmap/nmap -sU --top-ports 50 --reason -oA fw_audit_v2_20261110_163632/05_udp_10_4_0_11 10.4.0.11
-Host: 10.4.0.11 ()	Status: Up
-Host: 10.4.0.11 ()	Ports: 7/filtered/udp//echo///, 53/filtered/udp//domain///, 69/filtered/udp//tftp///, 137/filtered/udp//netbios-ns///, 138/filtered/udp//netbios-dgm///, 161/filtered/udp//snmp///, 445/filtered/udp//microsoft-ds///, 518/filtered/udp//ntalk///, 626/filtered/udp//serialnumberd///, 999/filtered/udp//applix///, 1025/filtered/udp//blackjack///, 1433/filtered/udp//ms-sql-s///, 1645/filtered/udp//radius///, 1701/filtered/udp//L2TP///, 1812/filtered/udp//radius///, 1900/filtered/udp//upnp///, 2222/filtered/udp//msantipiracy///, 4500/filtered/udp//nat-t-ike///, 5060/filtered/udp//sip///, 32768/filtered/udp//omad///	Ignored State: open|filtered (30)
-# Nmap done at Tue Nov 10 17:07:48 2026 -- 1 IP address (1 host up) scanned in 15.87 seconds

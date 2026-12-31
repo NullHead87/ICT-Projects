@@ -1,4 +1,0 @@
-# Nmap 7.99 scan initiated Tue Nov 10 16:36:42 2026 as: /usr/lib/nmap/nmap -p- -sS -T4 --open --reason -oA fw_audit_v2_20261110_163632/02_fw_tcp_all 10.2.0.1
-Host: 10.2.0.1 (OPNsense.internal)	Status: Up
-Host: 10.2.0.1 (OPNsense.internal)	Ports: 53/open/tcp//domain///, 80/open/tcp//http///, 443/open/tcp//https///	Ignored State: filtered (65532)
-# Nmap done at Tue Nov 10 16:38:09 2026 -- 1 IP address (1 host up) scanned in 87.29 seconds

@@ -1,9 +1,0 @@
-﻿
-
-AMServiceEnabled              : True
-AntivirusEnabled              : True
-RealTimeProtectionEnabled     : True
-AntivirusSignatureLastUpdated : 15.11.2026 5.32.20
-
-
-

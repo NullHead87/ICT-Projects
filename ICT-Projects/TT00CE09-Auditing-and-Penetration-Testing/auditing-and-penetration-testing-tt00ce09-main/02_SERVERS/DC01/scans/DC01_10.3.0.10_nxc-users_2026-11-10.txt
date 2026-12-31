@@ -1,8 +1,0 @@
-SMB                      10.3.0.10       445    DC01             [*] Windows 10 / Server 2019 Build 17763 x64 (name:DC01) (domain:ad.ttc60z.vle.fi) (signing:True) (SMBv1:None) (Null Auth:True)
-SMB                      10.3.0.10       445    DC01             [+] ad.ttc60z.vle.fi\user1:******** 
-SMB                      10.3.0.10       445    DC01             -Username-                    -Last PW Set-       -BadPW- -Description-                                               
-SMB                      10.3.0.10       445    DC01             Administrator                 2023-01-05 07:50:37 0       Built-in account for administering the computer/domain 
-SMB                      10.3.0.10       445    DC01             Guest                         <never>             0       Built-in account for guest access to the computer/domain 
-SMB                      10.3.0.10       445    DC01             krbtgt                        2022-08-03 11:56:39 0       Key Distribution Center Service Account 
-SMB                      10.3.0.10       445    DC01             user1                         2022-08-03 12:09:24 0        
-SMB                      10.3.0.10       445    DC01             [*] Enumerated 4 local users: AD-TTC60Z

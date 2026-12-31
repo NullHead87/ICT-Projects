@@ -1,1 +1,0 @@
-﻿<AppLockerPolicy Version="1" />
